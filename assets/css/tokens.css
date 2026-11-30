@@ -29,6 +29,7 @@
   --c-text: #383838;      /* Pantone 447 C */
   --c-surface: #cac5bd98; /* Pantone Warm Gray 1 C */
   --c-line: #c0b8b1;      /* Pantone Warm Gray 3 C */
+  --c-line-alpha: #c0b8b1ad;
   --c-muted: #7d776f;     /* Pantone Warm Gray 9 C · solo texto de 24 px o más */
   --c-sage: #b3b7ae;      /* Pantone 421 C */
 

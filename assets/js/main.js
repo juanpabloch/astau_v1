@@ -48,17 +48,48 @@
         })
         .join("");
 
+      var inlineHeaderLogoSvg =
+        '<svg class="header__logo-color" viewBox="50.45 45.86 250.21 333.28" width="93" height="124" role="img" aria-label="ASTAU">' +
+        '<mask id="astau-hdr-logo-mask" maskUnits="userSpaceOnUse" x="50.45" y="45.86" width="250.21" height="333.28">' +
+        '<path fill="#fff" d="M280.59,210.95c.75,9.28-5.24,23.38-11.3,30.73-12.73,1.67-24.79-1.23-36.01-6.39-9.67-4.44-13.8-12.04-17.64-21.15l-5.34-12.67-5.92-13.95c-6.3-4.18-9.28-9.74-12.04-16.3l-3.13-7.44c-7.91-18.78-7.63-40.68-25.73-59.47l-11.38-11.82c-.93-.97-.84-5.03.19-5.81,3.27-2.49,17.51,1.72,21.88,6.48,4.61,5.04,6.32,10.59,8.66,16.27l11.85,28.78,3.25,7.48c8.83,20.33,19.05,37.58,32,55.45,3.15,4.35,7.67,8.05,11.3,12.04,2.16,2.37,4.23,4.26,6.68,6.16l18.22,14.2c9.73-6.5,4.87-19.51,14.48-22.6Z"/>' +
+        '<path fill="#fff" d="M86.91,247.08c-2.47-4.99,8.57-9.66,16.64-18.69l12.31-13.76c4.98-5.57,9-12.87,13.25-19.45l10.51-16.27c-.19-2.99.86-5.62,3.95-6.64,3.16-4.32,5.89-10.43,3.73-15.46-1.81-4.23,1.62-9.2,6.54-9.36,6.85-.22,14.34,5.14,14.14,12.39l-2.72,10.96c-.76,3.08-3.84,7.11-5.49,10.16-9.49,17.47-17.41,21.98-23.14,30.06-8.58,12.11-18.12,21.66-30.96,28.98-5.65,3.21-11,6.86-18.75,7.09Z"/>' +
+        '<path fill="#fff" d="M107.43,260.9c11.12,1.64,11.71,9.44,27.13,9.75,6.27.13,12.5,4.53,18.4,5.85l11.03,2.47c4.77,1.07,11.15-.33,16.29-.05,6.02.33,11.33-.67,16.59-3.02,4.23.57,7.21-.94,11.1-2.62,3.46-1.5,7.39-2.61,10.58-4.5l9.37-5.53c2.89-1.7,7.2-3.18,9.36-5.38l4.15-4.23c1.06-1.08,5.25-.1,6.12,1.18,1.46,2.15-.48,6.03-2.59,7.08l-14.91,7.41-11.86,6.5c-3.17,1.74-10.16,2.22-14.31,3.46-4.86,1.45-10.31,3.76-14.93,4.06l-16.09,1.07c-11.63.77-21.86-1.66-32.52-5.05-6.85-2.18-13.55-4.27-19.39-8.64-5.28-2.17-9.78-4.51-13.52-9.79Z"/>' +
+        '<path fill="#fff" d="M97.96,106.7l.45,3.33c-5.22,11.58-18.07,16.72-15.76,28.27l-4.66,10.15c-1.82,3.97-2.87,8.93-4.41,12.8-2.28,5.75-3.12,9.67-2.77,15.94.96,16.93,4.26,34.27,11.96,49.46,1.99,3.94,3.33,7.12,2.03,11.61-7.58-4.05-9.56-10.51-12.09-17.46-5.91-16.24-9.15-44.82-5-60.51,5.72-21.63,13.84-39.09,30.23-53.58Z"/>' +
+        '<path fill="#fff" d="M280.15,201.46c.12-.02.8-8.9-.4-18.72l-2.34-19.21c-.56-4.58-2.51-8.63-4.29-12.76l-4-9.27c-5.45-12.63-14.71-22.31-25.14-31.33-4.41-3.81-8.48-8.07-9.36-14.21,11.31,3.29,18.18,11.81,23.66,21.41l6.83,6.63c3.64,6.96,7.86,13.03,10.95,19.97,4.04,9.04,6.62,19.04,8.08,29.07,1.23,8.43-1.27,27.97-2.37,28.15l-1.64.27Z"/>' +
+        '<path fill="#fff" d="M98.41,110.03l-.45-3.33c3.07-2.71,6.1-7.22,9.44-9.82,3.61-2.81,6.32-4.78,9.71-7.85,9.75-8.83,16.52-6.24,15.08-4.12-.73,1.07-8.9,5.3-17.17,11.83l-8.2,6.48-8.41,6.81Z"/>' +
+        '<path fill="#fff" d="M189,79.01c-4.58-.68-9.49-1.04-13.69-1.44-1.94-7.03,23.27-3.79,29.82,3.83l-16.13-2.39Z"/>' +
+        '<path fill="#fff" d="M222.21,90.03c-3.19-.08-7.24-2.14-10.54-5.12,3.29-2.87,9.49-1.36,10.54,5.12Z"/>' +
+        '<path fill="#fff" d="M92.72,361.51c-2.42-4.23.25-9.63,4.75-10.04l9.67-.88c-.06-1.75-2.22-4.69-4.14-5.05-4.87-.9-5.96,6.51-10.77,3.15,1.4-4.9,5.17-6.92,8.9-7.16,3.62-.23,9.98,1.1,10.1,5.89l.44,17.39-5.48-1.7c-3.74,2.3-10.41,3.77-13.47-1.6ZM106.99,354.41l-7.31.23c-.92.03-2.48,1.47-2.76,2.32-.21.64.31,2.85.84,3.27,1.22.99,5.34.87,6.58-.25,1.16-1.06,2.2-3.65,2.65-5.58Z"/>' +
+        '<path fill="#fff" d="M143.5,364.61c-5.91,1.76-12.15-.29-13.53-6.57,3.55-2.37,4.72.84,9.36,3.25,1.07.55,4.71-1.77,4.47-2.95-1.02-5.01-13.17-2.43-13.1-10.01.04-3.78,3.26-6.36,7.07-6.76,4.74-.49,9.73,1.22,10.06,6.69-3.88,1.76-4.31-1.61-9.63-3.02-.98-.26-3.21,3.14-2.34,3.73,5.19,3.51,12.09,1.95,12.99,8.11.45,3.07-1.78,6.46-5.34,7.52Z"/>' +
+        '<path fill="#fff" d="M252.81,342.5l4.28-.26-.03,22.32c-.99.09-2.92.32-3.27-.18l-1.54-2.24c-2.03,1.93-5.51,3.12-8.31,3-2.32-.1-6.66-2.86-6.75-5.58l-.55-17.26,4.55.03.5,15.36c.05,1.59,3.65,3.62,5.17,3.47,1.75-.17,5.21-2.61,5.3-4.53l.66-14.14Z"/>' +
+        '<path fill="#fff" d="M173.64,357.56c-.03,4.26,6.17,1.71,6.51,4.52.15,1.29-1.6,3.18-2.69,2.96-2.52-.51-5.16-1.15-6.42-1.93s-2.09-3.95-2.11-5.52l-.16-10.69-3.57-1.37c-.67-.26-.63-2.58.02-2.87l3.32-1.51c.89-.4.26-4.43,1.22-4.43h3.67s1.03,5.15,1.03,5.15c.2.99,3.16.3,5.05,0l.64,4.21-6.43.4-.08,11.1Z"/>' +
+        '<path fill="#fff" d="M211.28,362.73l-3.38-1.19c2.94-1.64,4.72-4.09,4.65-7.08l-.08-3.42c-.03-1.33-.53-3.74-1.47-4.64-4.16-3.99-7.62,4.59-12.76,2.96,1.09-5.62,4.49-7.19,8.45-7.74,3.13-.43,9.37.55,10.15,4.59,1.21,6.18.81,11.96.75,18.79l-6.32-2.26ZM213.58,358.6l.18,3.06c.02.42,1.74-.19,1.75-.6l.06-2.09c.01-.42-2.01-.79-1.99-.37Z"/>' +
+        '<path fill="#fff" d="M212.46,351.04l.08,3.42c-2.58-.24-6.85.05-9.05,1.44-.97.61-.3,4.29.78,4.6l3.62,1.04,3.38,1.19c-1.47,1.76-4.95,2.82-7.6,2.3-3.83-.75-5.9-3.69-5.99-7.11-.06-2.17,2.78-6.21,5.19-6.4l9.59-.48ZM209.66,352.03l-.53.53.53.53.53-.53-.53-.53Z"/>' +
+        '<path fill="#000" d="M106.99,354.41c-.45,1.93-1.49,4.52-2.65,5.58-1.23,1.13-5.36,1.24-6.58.25-.53-.43-1.05-2.63-.84-3.27.28-.86,1.84-2.29,2.76-2.32l7.31-.23Z"/>' +
+        '<path fill="#000" d="M212.54,354.46c.07,2.99-1.71,5.44-4.65,7.08l-3.62-1.04c-1.09-.31-1.75-4-.78-4.6,2.21-1.39,6.47-1.68,9.05-1.44Z"/>' +
+        '<path fill="#fff" d="M213.58,358.6c-.02-.42,2-.04,1.99.37l-.06,2.09c-.01.41-1.72,1.02-1.75.6l-.18-3.06Z"/>' +
+        '<polygon fill="#fff" points="209.66 352.03 210.19 352.57 209.66 353.1 209.12 352.57 209.66 352.03"/>' +
+        "</mask>" +
+        '<rect x="50.45" y="45.86" width="250.21" height="333.28" fill="currentColor" mask="url(#astau-hdr-logo-mask)"/>' +
+        "</svg>";
+
       header.innerHTML =
         '<div class="wrap header__inner">' +
         '<a class="header__logo" href="' + homeHref + '" aria-label="ASTAU, ir al inicio">' +
-        '<img class="header__logo-color" src="' + root + 'assets/brand/logo-color.svg" alt="ASTAU" width="93" height="124">' +
+        inlineHeaderLogoSvg +
         '<img class="header__logo-light" src="' + root + 'assets/brand/logo-negativo.svg" alt="" width="93" height="124">' +
         "</a>" +
         '<nav class="nav" aria-label="Principal">' +
         '<ul class="nav__list">' + navListHtml + "</ul>" +
         "</nav>" +
         '<div class="header__cta">' +
-        '<a class="btn btn--small" href="' + waHref + '" target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="header">Agendá tu práctica</a>' +
+        '<a class="btn btn--small" href="' + waHref + '" target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="header">' +
+        '<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>' +
+        '<path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>' +
+        "</svg>" +
+        "<span>Agendá tu práctica</span>" +
+        "</a>" +
         "</div>" +
         '<button class="menu-toggle" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menú</button>' +
         "</div>";
@@ -85,6 +116,22 @@
         '<a class="btn" href="' + waHref + '" target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="menu">Agendá tu práctica</a>' +
         "<p>Austria 2272, 1° A, Recoleta, CABA</p>" +
         "</div>";
+
+      var mobileCta = $("[data-mobile-cta]");
+      if (!mobileCta) {
+        mobileCta = document.createElement("div");
+        mobileCta.className = "mobile-cta";
+        mobileCta.setAttribute("data-mobile-cta", "");
+        menu.insertAdjacentElement("afterend", mobileCta);
+      }
+      mobileCta.innerHTML =
+        '<a class="mobile-cta__btn" href="' + waHref + '" target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="cta_mobile">' +
+        '<svg class="mobile-cta__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>' +
+        '<path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>' +
+        "</svg>" +
+        "<span>Agendá tu práctica</span>" +
+        "</a>";
     }
 
     var footer = $("#contacto.footer");
@@ -304,6 +351,57 @@
     desktop.addEventListener("change", function (event) {
       if (event.matches && menu.classList.contains("is-open")) setOpen(false);
     });
+  }
+
+  function initMobileCta() {
+    var cta = $("[data-mobile-cta]");
+    if (!cta) return;
+
+    var footer = $("#contacto");
+    var hasHero = !!$(".hero, .page-head");
+    var footerVisible = false;
+    var ticking = false;
+
+    function syncVisibility() {
+      ticking = false;
+      if (desktop.matches) {
+        cta.classList.remove("is-visible");
+        return;
+      }
+
+      var threshold = hasHero ? Math.min(140, (window.innerHeight || 700) * 0.18) : 0;
+      var pastHeroStart = window.scrollY > threshold;
+      var hasFocus = cta.contains(document.activeElement);
+      var show = (pastHeroStart && !footerVisible) || hasFocus;
+
+      cta.classList.toggle("is-visible", show);
+    }
+
+    function requestSync() {
+      if (!ticking) {
+        window.requestAnimationFrame(syncVisibility);
+        ticking = true;
+      }
+    }
+
+    if (footer && "IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            footerVisible = entry.isIntersecting;
+          });
+          requestSync();
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(footer);
+    }
+
+    window.addEventListener("scroll", requestSync, { passive: true });
+    window.addEventListener("resize", requestSync, { passive: true });
+    desktop.addEventListener("change", requestSync);
+
+    syncVisibility();
   }
 
   /* 4. Apariciones ------------------------------------------------------- */
@@ -837,12 +935,31 @@
 
   function initHeroVideo() {
     var saveData = navigator.connection && navigator.connection.saveData;
+
+    function revealVideo(v) {
+      v.classList.add("is-ready");
+    }
+
     var pageHeadVideo = $(".page-head__media video");
     if (pageHeadVideo) {
       if (reduceMotion || saveData) {
         pageHeadVideo.removeAttribute("autoplay");
         pageHeadVideo.pause();
       } else {
+        if (!pageHeadVideo.paused && pageHeadVideo.readyState >= 2) {
+          revealVideo(pageHeadVideo);
+        } else {
+          pageHeadVideo.addEventListener(
+            "playing",
+            function () {
+              revealVideo(pageHeadVideo);
+            },
+            { once: true }
+          );
+          var headAttempt = pageHeadVideo.play();
+          if (headAttempt && headAttempt.catch) headAttempt.catch(function () {});
+        }
+
         var pageHead = pageHeadVideo.closest(".page-head");
         if (pageHead) {
           pageHead.addEventListener("click", function (event) {
@@ -860,96 +977,98 @@
     var media = $("[data-hero-video]");
     var controls = $("[data-hero-controls]");
     var settings = config.heroVideo || {};
-    if (!media || !(settings.mp4 || settings.webm)) return;
-    if (reduceMotion || saveData) return;
+    var heroVideoEl = null;
 
-    var poster = $("img", media);
-    var prefix = media.getAttribute("data-hero-video") || "";
-    var video = document.createElement("video");
-    video.muted = true;
-    video.loop = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.setAttribute("playsinline", "");
-    video.setAttribute("muted", "");
-    video.setAttribute("preload", "auto");
-    video.setAttribute("aria-hidden", "true");
-    if (poster) video.poster = poster.currentSrc || poster.src;
+    if (media && (settings.mp4 || settings.webm) && !reduceMotion && !saveData) {
+      var poster = $("img", media);
+      var prefix = media.getAttribute("data-hero-video") || "";
+      var video = document.createElement("video");
+      heroVideoEl = video;
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("muted", "");
+      video.setAttribute("preload", "auto");
+      video.setAttribute("aria-hidden", "true");
+      if (poster) video.poster = poster.currentSrc || poster.src;
 
-    [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (pair) {
-      if (!settings[pair[0]]) return;
-      var source = document.createElement("source");
-      source.src = prefix + settings[pair[0]];
-      source.type = pair[1];
-      video.appendChild(source);
-    });
-
-    function button(label, onClick) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "hero__ctrl";
-      b.textContent = label;
-      b.addEventListener("click", onClick);
-      return b;
-    }
-
-    var heroSection = media.closest(".hero") || media;
-    var ready = false;
-    video.addEventListener("playing", function () {
-      if (ready) return;
-      ready = true;
-      if (poster) poster.hidden = true;
-
-      /* Pausar/reproducir haciendo click en el fondo del hero */
-      heroSection.addEventListener("click", function (event) {
-        if (event.target.closest("a, button")) return;
-        if (video.paused) {
-          video.play();
-        } else {
-          video.pause();
-        }
+      [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (pair) {
+        if (!settings[pair[0]]) return;
+        var source = document.createElement("source");
+        source.src = prefix + settings[pair[0]];
+        source.type = pair[1];
+        video.appendChild(source);
       });
 
-      if (!controls) return;
+      function button(label, onClick) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "hero__ctrl";
+        b.textContent = label;
+        b.addEventListener("click", onClick);
+        return b;
+      }
 
-      /* Pausa: botón comentado (se controla haciendo click en el fondo del hero)
-      var pause = button("Pausar video", function () {
-        if (video.paused) {
-          video.play();
-          pause.textContent = "Pausar video";
-          pause.setAttribute("aria-pressed", "false");
-        } else {
-          video.pause();
-          pause.textContent = "Reproducir video";
-          pause.setAttribute("aria-pressed", "true");
-        }
-      });
-      pause.setAttribute("aria-pressed", "false");
-      controls.appendChild(pause);
-      */
+      var heroSection = media.closest(".hero") || media;
+      var ready = false;
+      video.addEventListener("playing", function () {
+        revealVideo(video);
+        if (ready) return;
+        ready = true;
 
-      if (settings.sound) {
-        var sound = button("Escuchar respiración", function () {
-          video.muted = !video.muted;
-          sound.textContent = video.muted ? "Escuchar respiración" : "Silenciar";
-          sound.setAttribute("aria-pressed", video.muted ? "false" : "true");
-          if (!video.muted) {
-            if (video.paused) video.play();
-            track("sonido_hero", {});
+        /* Pausar/reproducir haciendo click en el fondo del hero */
+        heroSection.addEventListener("click", function (event) {
+          if (event.target.closest("a, button")) return;
+          if (video.paused) {
+            video.play();
+          } else {
+            video.pause();
           }
         });
-        sound.setAttribute("aria-pressed", "false");
-        controls.appendChild(sound);
-      }
-    });
 
-    video.addEventListener("error", function () {
-      if (poster) poster.hidden = false;
-    }, true);
+        if (!controls) return;
 
-    media.insertBefore(video, media.firstChild);
-    var attempt = video.play();
-    if (attempt && attempt.catch) attempt.catch(function () {});
+        if (settings.sound) {
+          var sound = button("Escuchar respiración", function () {
+            video.muted = !video.muted;
+            sound.textContent = video.muted ? "Escuchar respiración" : "Silenciar";
+            sound.setAttribute("aria-pressed", video.muted ? "false" : "true");
+            if (!video.muted) {
+              if (video.paused) video.play();
+              track("sonido_hero", {});
+            }
+          });
+          sound.setAttribute("aria-pressed", "false");
+          controls.appendChild(sound);
+        }
+      });
+
+      video.addEventListener(
+        "error",
+        function () {
+          video.classList.remove("is-ready");
+        },
+        true
+      );
+
+      media.appendChild(video);
+      var attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    }
+
+    if (!reduceMotion && !saveData) {
+      window.addEventListener("pageshow", function (event) {
+        if (!event.persisted) return;
+        [pageHeadVideo, heroVideoEl].forEach(function (v) {
+          if (v && v.paused) {
+            var resume = v.play();
+            if (resume && resume.catch) resume.catch(function () {});
+          }
+        });
+      });
+    }
   }
 
   /* Inicio --------------------------------------------------------------- */
@@ -2147,17 +2266,171 @@
     }
   }
 
+  /* 9b. Escena Fija "Inhalar / Exhalar" (Inicio y Astau) ----------------- */
+
+  function initStickyScene() {
+    var track = $("[data-sticky-scene]");
+    if (!track) return;
+
+    var stage = $(".sticky-scene__stage", track);
+    var slides = $$("[data-sticky-slide]", track);
+    var siteHeader = $(".header");
+
+    if (!stage || !slides.length || reduceMotion) return;
+
+    var n = slides.length;
+
+    var isAstauPage =
+      (document.body && document.body.dataset.page === "astau") || n === 3;
+
+    var wmStops = isAstauPage
+      ? [
+          [130, 117, 103],
+          [82, 112, 79],
+          [91, 46, 68]
+        ]
+      : [
+          [130, 117, 103],
+          [82, 112, 79],
+          [148, 72, 102],
+          [91, 46, 68]
+        ];
+
+    var hdrStops = isAstauPage
+      ? [
+          [138, 130, 120],
+          [108, 124, 102],
+          [91, 46, 68]
+        ]
+      : [
+          [138, 130, 120],
+          [108, 124, 102],
+          [136, 86, 108],
+          [91, 46, 68]
+        ];
+
+    function clampVal(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function smoothstepVal(edge0, edge1, x) {
+      var t = clampVal((x - edge0) / Math.max(0.0001, edge1 - edge0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    function interpolateStops(stops, t) {
+      if (!stops || !stops.length) return "rgb(91, 46, 68)";
+      if (stops.length === 1) return "rgb(" + stops[0].join(", ") + ")";
+      var scaled = clampVal(t, 0, 1) * (stops.length - 1);
+      var idx = Math.min(stops.length - 2, Math.floor(scaled));
+      var frac = smoothstepVal(0, 1, scaled - idx);
+      var a = stops[idx];
+      var b = stops[idx + 1];
+      var r = Math.round(a[0] + (b[0] - a[0]) * frac);
+      var g = Math.round(a[1] + (b[1] - a[1]) * frac);
+      var bl = Math.round(a[2] + (b[2] - a[2]) * frac);
+      return "rgb(" + r + ", " + g + ", " + bl + ")";
+    }
+
+    var smoothedP = null;
+    var smoothedRotP = null;
+    var settleRaf = null;
+
+    function render(rect, p) {
+      var wmColor = interpolateStops(wmStops, p);
+      var hdrColor = interpolateStops(hdrStops, p);
+      var rotProgress = smoothedRotP !== null ? smoothedRotP : p;
+
+      stage.style.setProperty("--mark-color", wmColor);
+      stage.style.setProperty("--mark-rot", (rotProgress * 5.5).toFixed(2) + "deg");
+
+      if (siteHeader) {
+        var inBand = rect.top <= 88 && rect.bottom >= 88;
+        if (inBand) {
+          siteHeader.style.setProperty("--header-logo-color", hdrColor);
+        } else {
+          siteHeader.style.removeProperty("--header-logo-color");
+        }
+      }
+
+      slides.forEach(function (slide, i) {
+        var localStart = i / n;
+        var localEnd = (i + 1) / n;
+        var center = (localStart + localEnd) * 0.5;
+        var halfSpan = (localEnd - localStart) * 0.5;
+        var normDist = (p - center) / Math.max(0.001, halfSpan);
+
+        var alpha = 0;
+        var ty = 0;
+
+        if (i === 0 && p < center) {
+          alpha = 1;
+          ty = 0;
+        } else if (i === n - 1 && p > center) {
+          alpha = 1;
+          ty = 0;
+        } else if (Math.abs(normDist) <= 1.12) {
+          alpha = 1 - smoothstepVal(0.48, 1.04, Math.abs(normDist));
+          ty = -normDist * 20;
+        }
+
+        slide.style.opacity = alpha.toFixed(3);
+        slide.style.transform = "translateY(" + ty.toFixed(1) + "px)";
+        slide.style.pointerEvents = alpha > 0.6 ? "auto" : "none";
+      });
+    }
+
+    function stepSmooth() {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var rect = track.getBoundingClientRect();
+      var scrollable = Math.max(1, rect.height - vh);
+      var targetP = clampVal(-rect.top / scrollable, 0, 1);
+
+      if (smoothedP === null) {
+        smoothedP = targetP;
+        smoothedRotP = targetP;
+      }
+
+      var diff = targetP - smoothedP;
+      var rotDiff = targetP - smoothedRotP;
+
+      if (Math.abs(diff) > 0.0004 || Math.abs(rotDiff) > 0.0004) {
+        smoothedP += diff * 0.075;
+        smoothedRotP += rotDiff * 0.035;
+        render(rect, smoothedP);
+        settleRaf = window.requestAnimationFrame(stepSmooth);
+      } else {
+        smoothedP = targetP;
+        smoothedRotP = targetP;
+        render(rect, smoothedP);
+        settleRaf = null;
+      }
+    }
+
+    function onScrollOrResize() {
+      if (!settleRaf) {
+        settleRaf = window.requestAnimationFrame(stepSmooth);
+      }
+    }
+
+    stepSmooth();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+  }
+
   initSharedLayout();
   initAnalytics();
   initTracking();
   initHeader();
   initMenu();
+  initMobileCta();
   initManifesto();
   initReveal();
   initIndexPreview();
   initSchedule();
   initFaq();
   initGuideModals();
+  initStickyScene();
   initSutraLine();
   initHeroVideo();
 })();

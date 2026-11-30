@@ -25,8 +25,10 @@
   <link rel="manifest" href="../site.webmanifest">
 
   <link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/img/poster-astau.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="expect" href="#hero-astau" blocking="render">
   <script>document.documentElement.classList.add("js");</script>
 
   <script type="application/ld+json">
@@ -143,7 +145,13 @@
         </ul>
       </nav>
       <div class="header__cta">
-        <a class="btn btn--small" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="header">Agendá tu práctica</a>
+        <a class="btn btn--small" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="header">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+          </svg>
+          <span>Agendá tu práctica</span>
+        </a>
       </div>
       <button class="menu-toggle" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menú</button>
     </div>
@@ -168,10 +176,24 @@
     </div>
   </div>
 
+  <div class="mobile-cta" data-mobile-cta>
+    <a class="mobile-cta__btn" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="cta_mobile">
+      <svg class="mobile-cta__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+      </svg>
+      <span>Agendá tu práctica</span>
+    </a>
+  </div>
+
   <main id="contenido">
-    <section class="page-head">
+    <section class="page-head" id="hero-astau">
       <div class="page-head__media" aria-hidden="true">
-        <video poster="../assets/img/equipo-astau.jpg" autoplay muted loop playsinline preload="metadata">
+        <picture>
+          <source srcset="../assets/img/poster-astau.webp" type="image/webp">
+          <img src="../assets/img/poster-astau.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="sync">
+        </picture>
+        <video poster="../assets/img/poster-astau.webp" autoplay muted loop playsinline preload="metadata">
           <source src="../assets/video/hero-equipo-astau-v1.webm" type="video/webm">
           <source src="../assets/video/hero-equipo-astau-v1.mp4" type="video/mp4">
         </video>
@@ -187,87 +209,46 @@
       </div>
     </section>
 
-    <section class="section section--surface sutra-section" aria-labelledby="conceptos-titulo" data-sutra-section>
+    <section class="sticky-scene sticky-scene--compact" aria-labelledby="conceptos-titulo" data-sticky-scene>
       <h2 class="sr-only" id="conceptos-titulo">¿Qué es ASTAU?</h2>
 
-      <div class="sutra-portal sutra-portal--start" aria-hidden="true" data-sutra-portal-start>
-        <span class="sutra-portal__stem sutra-portal__stem--in"></span>
-        <div class="sutra-portal__medallion">
-          <span class="sutra-portal__ring"></span>
-          <img class="sutra-portal__mark" src="../assets/brand/isotipo-negativo.svg" alt="" width="36" height="36">
+      <div class="sticky-scene__stage">
+        <div class="sticky-scene__watermark-wrap" aria-hidden="true">
+          <svg class="sticky-scene__watermark" viewBox="56 68 236 236" width="680" height="680">
+            <mask id="sticky-iso-mask-astau" maskUnits="userSpaceOnUse" x="56" y="68" width="236" height="236">
+              <path fill="#fff" d="M280.59,210.95c.75,9.28-5.24,23.38-11.3,30.73-12.73,1.67-24.79-1.23-36.01-6.39-9.67-4.44-13.8-12.04-17.64-21.15l-5.34-12.67-5.92-13.95c-6.3-4.18-9.28-9.74-12.04-16.3l-3.13-7.44c-7.91-18.78-7.63-40.68-25.73-59.47l-11.38-11.82c-.93-.97-.84-5.03.19-5.81,3.27-2.49,17.51,1.72,21.88,6.48,4.61,5.04,6.32,10.59,8.66,16.27l11.85,28.78,3.25,7.48c8.83,20.33,19.05,37.58,32,55.45,3.15,4.35,7.67,8.05,11.3,12.04,2.16,2.37,4.23,4.26,6.68,6.16l18.22,14.2c9.73-6.5,4.87-19.51,14.48-22.6Z"/>
+              <path fill="#fff" d="M86.91,247.08c-2.47-4.99,8.57-9.66,16.64-18.69l12.31-13.76c4.98-5.57,9-12.87,13.25-19.45l10.51-16.27c-.19-2.99.86-5.62,3.95-6.64,3.16-4.32,5.89-10.43,3.73-15.46-1.81-4.23,1.62-9.2,6.54-9.36,6.85-.22,14.34,5.14,14.14,12.39l-2.72,10.96c-.76,3.08-3.84,7.11-5.49,10.16-9.49,17.47-17.41,21.98-23.14,30.06-8.58,12.11-18.12,21.66-30.96,28.98-5.65,3.21-11,6.86-18.75,7.09Z"/>
+              <path fill="#fff" d="M107.43,260.9c11.12,1.64,11.71,9.44,27.13,9.75,6.27.13,12.5,4.53,18.4,5.85l11.03,2.47c4.77,1.07,11.15-.33,16.29-.05,6.02.33,11.33-.67,16.59-3.02,4.23.57,7.21-.94,11.1-2.62,3.46-1.5,7.39-2.61,10.58-4.5l9.37-5.53c2.89-1.7,7.2-3.18,9.36-5.38l4.15-4.23c1.06-1.08,5.25-.1,6.12,1.18,1.46,2.15-.48,6.03-2.59,7.08l-14.91,7.41-11.86,6.5c-3.17,1.74-10.16,2.22-14.31,3.46-4.86,1.45-10.31,3.76-14.93,4.06l-16.09,1.07c-11.63.77-21.86-1.66-32.52-5.05-6.85-2.18-13.55-4.27-19.39-8.64-5.28-2.17-9.78-4.51-13.52-9.79Z"/>
+              <path fill="#fff" d="M97.96,106.7l.45,3.33c-5.22,11.58-18.07,16.72-15.76,28.27l-4.66,10.15c-1.82,3.97-2.87,8.93-4.41,12.8-2.28,5.75-3.12,9.67-2.77,15.94.96,16.93,4.26,34.27,11.96,49.46,1.99,3.94,3.33,7.12,2.03,11.61-7.58-4.05-9.56-10.51-12.09-17.46-5.91-16.24-9.15-44.82-5-60.51,5.72-21.63,13.84-39.09,30.23-53.58Z"/>
+              <path fill="#fff" d="M280.15,201.46c.12-.02.8-8.9-.4-18.72l-2.34-19.21c-.56-4.58-2.51-8.63-4.29-12.76l-4-9.27c-5.45-12.63-14.71-22.31-25.14-31.33-4.41-3.81-8.48-8.07-9.36-14.21,11.31,3.29,18.18,11.81,23.66,21.41l6.83,6.63c3.64,6.96,7.86,13.03,10.95,19.97,4.04,9.04,6.62,19.04,8.08,29.07,1.23,8.43-1.27,27.97-2.37,28.15l-1.64.27Z"/>
+              <path fill="#fff" d="M98.41,110.03l-.45-3.33c3.07-2.71,6.1-7.22,9.44-9.82,3.61-2.81,6.32-4.78,9.71-7.85,9.75-8.83,16.52-6.24,15.08-4.12-.73,1.07-8.9,5.3-17.17,11.83l-8.2,6.48-8.41,6.81Z"/>
+              <path fill="#fff" d="M189,79.01c-4.58-.68-9.49-1.04-13.69-1.44-1.94-7.03,23.27-3.79,29.82,3.83l-16.13-2.39Z"/>
+              <path fill="#fff" d="M222.21,90.03c-3.19-.08-7.24-2.14-10.54-5.12,3.29-2.87,9.49-1.36,10.54,5.12Z"/>
+            </mask>
+            <rect x="56" y="68" width="236" height="236" fill="currentColor" mask="url(#sticky-iso-mask-astau)"/>
+          </svg>
+        </div>
+
+        <div class="wrap sticky-scene__layout">
+          <div class="sticky-scene__viewport">
+            <article class="sticky-scene__slide is-active" data-sticky-slide>
+              <p class="sticky-scene__practice sticky-scene__practice--astau">ASTAU nace con el propósito de acompañar, a través de la práctica consciente del yoga y la meditación, <em>procesos de exploración, dedicación y transformación personal.</em></p>
+            </article>
+
+            <article class="sticky-scene__slide" data-sticky-slide>
+              <p class="sticky-scene__practice sticky-scene__practice--astau">Un espacio íntimo para encontrar tu ritmo, <em>conectar con el cuerpo, la respiración y el momento presente.</em></p>
+            </article>
+
+            <article class="sticky-scene__slide" data-sticky-slide>
+              <p class="sticky-scene__practice sticky-scene__practice--astau">Nuestro equipo guía y acompaña de manera personalizada cada recorrido con <em>atención, cuidado y respeto.</em></p>
+            </article>
+          </div>
+
+          <div class="sticky-scene__bottom" aria-hidden="true">
+            <span class="sticky-scene__hint">Exploración · Dedicación · Transformación</span>
+          </div>
         </div>
       </div>
-
-      <!-- Lienzo SVG de la Línea Viva (configurable en assets/js/linea-sutra.config.js) -->
-      <div class="sutra-canvas" aria-hidden="true" data-sutra-canvas>
-        <svg class="sutra-svg" data-sutra-svg fill="none">
-          <defs>
-            <filter id="sutra-orb-glow" x="-120%" y="-120%" width="340%" height="340%">
-              <feGaussianBlur stdDeviation="4.5" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-          </defs>
-          <path data-sutra-guide />
-          <path data-sutra-trail />
-          <path data-sutra-main />
-          <g data-sutra-orb filter="url(#sutra-orb-glow)">
-            <circle data-sutra-orb-halo />
-            <circle data-sutra-orb-dot />
-            <circle data-sutra-orb-core />
-          </g>
-        </svg>
-      </div>
-
-      <div class="wrap grid sutra-journey">
-        <article class="sutra-step sutra-step--1">
-          <!-- <p class="label sutra-step__label">01 · El propósito</p> -->
-          <p class="sutra-step__copy sutra-step__copy--quote" data-sutra-text="0">
-            ASTAU nace con el propósito de acompañar, a través de la práctica consciente del yoga y la meditación, <em class="sutra-accent">procesos de exploración, dedicación y transformación personal.</em>
-          </p>
-        </article>
-
-        <article class="sutra-step sutra-step--2">
-          <!-- <p class="label sutra-step__label">02 · El espacio</p> -->
-          <p class="sutra-step__copy sutra-step__copy--quote" data-sutra-text="1">
-            Un espacio íntimo para encontrar tu ritmo, <em class="sutra-accent">conectar con el cuerpo, la respiración y el momento presente.</em>
-          </p>
-        </article>
-
-        <article class="sutra-step sutra-step--3">
-          <!-- <p class="label sutra-step__label">03 · El acompañamiento</p> -->
-          <p class="sutra-step__copy sutra-step__copy--quote" data-sutra-text="2">
-            Nuestro equipo guía y acompaña de manera personalizada cada recorrido con <em class="sutra-accent">atención, cuidado y respeto.</em>
-          </p>
-        </article>
-      </div>
-
-      <!-- Portal de cierre (Florece cuando llega el orbe y tiende el puente hacia Guías) -->
-      <div class="sutra-portal sutra-portal--end" aria-hidden="true" data-sutra-portal-end>
-        <div class="sutra-portal__bloom">
-          <span class="sutra-portal__ripple"></span>
-          <span class="sutra-portal__ripple sutra-portal__ripple--delay"></span>
-          <span class="sutra-portal__node"></span>
-        </div>
-        <span class="sutra-portal__stem sutra-portal__stem--out"></span>
-      </div>
-
-      <!-- Estructura anterior comentada como referencia:
-      <div class="wrap grid">
-        <div class="section-head section-head--full">
-          <p class="label reveal">¿Qué es ASTAU?</p>
-          <h2 class="h2 reveal">Práctica consciente</h2>
-        </div>
-        <div class="concepts-col">
-          <dl class="concepts">
-            <div class="reveal"><dt>Práctica</dt><dd>Como proceso y no como actividades aisladas.</dd></div>
-            <div class="reveal"><dt>Presencia</dt><dd>Cuerpo, respiración, atención.</dd></div>
-            <div class="reveal"><dt>Acompañamiento</dt><dd>Cercanía, personalización, seguimiento, guía.</dd></div>
-            <div class="reveal"><dt>Comunidad</dt><dd>Un espacio compartido donde cada persona desarrolla su propio recorrido.</dd></div>
-            <div class="reveal"><dt>Camino</dt><dd>De vida, propio, personal.</dd></div>
-          </dl>
-        </div>
-      </div>
-      -->
     </section>
 
     <section class="section" aria-label="Guías">
@@ -541,7 +522,6 @@
   </footer>
 
   <script src="../assets/js/config.js" defer></script>
-  <script src="../assets/js/linea-sutra.config.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

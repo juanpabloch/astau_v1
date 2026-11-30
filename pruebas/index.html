@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTAU · Laboratorio de Animaciones y Propuestas Visuales</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="pruebas.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-context="inicio">
+  <a class="skip-link" href="#escenario-pruebas">Saltar a la propuesta activa</a>
+
+  <!-- ========================================================================
+       CONTROL COMPACTO FLOTANTE (Minimizado por defecto en esquina, arrastrable
+       y reubicable para no tapar nunca las animaciones)
+       ======================================================================== -->
+  <div class="sr-only" id="labLive" aria-live="polite"></div>
+
+  <aside class="lab-bar" id="labBar" data-dock="bottom-right" aria-label="Selector de propuestas de animación">
+    <!-- Fila compacta siempre visible (42px de alto en una esquina) -->
+    <div class="lab-pill">
+      <button type="button" class="lab-drag" id="labDragBtn" hidden title="Arrastrar a cualquier lugar (o usar flechas)" aria-label="Mover barra de pruebas. Usá las flechas del teclado para moverla.">
+        ⠿
+      </button>
+
+      <div class="lab-stepper" role="group" aria-label="Cambiar propuesta rápido">
+        <button type="button" class="lab-step-btn" id="prevOptBtn" aria-label="Propuesta anterior" title="Anterior (←)">‹</button>
+        <button type="button" class="lab-current-btn" id="expandDrawerBtn" aria-expanded="false" aria-controls="labDrawer" title="Ver lista de las 8 propuestas y controles">
+          <span id="compactLabel">01 · Editorial</span>
+          <span class="lab-caret" aria-hidden="true">▴</span>
+        </button>
+        <button type="button" class="lab-step-btn" id="nextOptBtn" aria-label="Siguiente propuesta" title="Siguiente (→)">›</button>
+      </div>
+
+      <button type="button" class="lab-ctx-chip" id="quickContextBtn" title="Alternar entre textos de Inicio y Astau">
+        Inicio
+      </button>
+
+      <button type="button" class="lab-icon-btn" id="dockCornerBtn" title="Mover a otra esquina" aria-label="Cambiar de esquina">
+        ⇲
+      </button>
+
+      <button type="button" class="lab-icon-btn" id="hideBarBtn" title="Ocultar controles (Tecla H)" aria-label="Ocultar controles">
+        ✕
+      </button>
+    </div>
+
+    <!-- Panel desplegable bajo demanda (cerrado por defecto para despejar el 100% de la vista) -->
+    <div class="lab-drawer" id="labDrawer" hidden>
+      <div class="lab-drawer__head">
+        <div class="lab-brand">
+          <a href="../" class="lab-brand__back">← Sitio</a>
+          <span class="lab-brand__sep" aria-hidden="true">·</span>
+          <strong class="lab-brand__title">Propuestas ASTAU</strong>
+        </div>
+
+        <div class="lab-context" role="group" aria-label="Página donde probar la animación">
+          <button type="button" class="lab-context__btn is-active" data-set-context="inicio">Inicio</button>
+          <button type="button" class="lab-context__btn" data-set-context="astau">Astau</button>
+        </div>
+      </div>
+
+      <div class="lab-tabs-wrap">
+        <div class="lab-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Opciones de animación">
+          <button type="button" role="tab" id="tab-opt-1" data-opt="1" aria-selected="true" tabindex="0" focusgroupstart>
+            01 · Editorial Monumental
+          </button>
+          <button type="button" role="tab" id="tab-opt-2" data-opt="2" aria-selected="false" tabindex="-1">
+            02 · Escena Fija (Respiración)
+          </button>
+          <button type="button" role="tab" id="tab-opt-3" data-opt="3" aria-selected="false" tabindex="-1">
+            03 · Ventana Viva &amp; Sala
+          </button>
+          <button type="button" role="tab" id="tab-opt-4" data-opt="4" aria-selected="false" tabindex="-1">
+            04 · Foco Suave (Body Scan)
+          </button>
+          <button type="button" role="tab" id="tab-opt-5" data-opt="5" aria-selected="false" tabindex="-1">
+            05 · Luz Ambiental &amp; Aire
+          </button>
+          <button type="button" role="tab" id="tab-opt-6" data-opt="6" aria-selected="false" tabindex="-1">
+            06 · Láminas de Lino (Sticky)
+          </button>
+          <button type="button" role="tab" id="tab-opt-7" data-opt="7" aria-selected="false" tabindex="-1">
+            07 · Tipografía Viva (Variable)
+          </button>
+          <button type="button" role="tab" id="tab-opt-8" data-opt="8" aria-selected="false" tabindex="-1">
+            08 · Galería en Calma (Parallax)
+          </button>
+        </div>
+      </div>
+
+      <div class="lab-note" id="labNote">
+        <span class="lab-note__badge" id="noteTag">Propuesta 01 · Tu idea + Neue Montreal</span>
+        <p class="lab-note__desc" id="noteDesc">
+          Bloques tipográficos grandes que emergen desde una máscara suave con líneas horizontales que abren silencio visual. Scroll 100% libre y sereno.
+        </p>
+      </div>
+
+      <div class="lab-drawer__foot">
+        <button type="button" class="lab-btn" id="jumpToAnimBtn">Ir a la animación ↓</button>
+        <button type="button" class="lab-btn" id="pauseMediaBtn">Pausar video</button>
+        <button type="button" class="lab-btn" id="copyLinkBtn">Copiar link</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Botón flotante mínimo cuando está activo el "Modo limpio" -->
+  <button type="button" class="lab-restore" id="restoreBarBtn" hidden>
+    Opciones (H)
+  </button>
+
+  <!-- ========================================================================
+       HEADER SIMULADO DEL SITIO (Para ver la escala y proporción reales)
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap site-header__inner">
+      <a class="site-header__logo" href="#top" aria-label="ASTAU">
+        <img class="logo-light" src="../assets/brand/logo-negativo.svg" alt="ASTAU" width="93" height="124">
+        <svg class="logo-color" viewBox="50.45 45.86 250.21 333.28" width="93" height="124" aria-hidden="true">
+          <mask id="header-logo-mask" maskUnits="userSpaceOnUse" x="50.45" y="45.86" width="250.21" height="333.28">
+            <path fill="#fff" d="M280.59,210.95c.75,9.28-5.24,23.38-11.3,30.73-12.73,1.67-24.79-1.23-36.01-6.39-9.67-4.44-13.8-12.04-17.64-21.15l-5.34-12.67-5.92-13.95c-6.3-4.18-9.28-9.74-12.04-16.3l-3.13-7.44c-7.91-18.78-7.63-40.68-25.73-59.47l-11.38-11.82c-.93-.97-.84-5.03.19-5.81,3.27-2.49,17.51,1.72,21.88,6.48,4.61,5.04,6.32,10.59,8.66,16.27l11.85,28.78,3.25,7.48c8.83,20.33,19.05,37.58,32,55.45,3.15,4.35,7.67,8.05,11.3,12.04,2.16,2.37,4.23,4.26,6.68,6.16l18.22,14.2c9.73-6.5,4.87-19.51,14.48-22.6Z"/>
+            <path fill="#fff" d="M86.91,247.08c-2.47-4.99,8.57-9.66,16.64-18.69l12.31-13.76c4.98-5.57,9-12.87,13.25-19.45l10.51-16.27c-.19-2.99.86-5.62,3.95-6.64,3.16-4.32,5.89-10.43,3.73-15.46-1.81-4.23,1.62-9.2,6.54-9.36,6.85-.22,14.34,5.14,14.14,12.39l-2.72,10.96c-.76,3.08-3.84,7.11-5.49,10.16-9.49,17.47-17.41,21.98-23.14,30.06-8.58,12.11-18.12,21.66-30.96,28.98-5.65,3.21-11,6.86-18.75,7.09Z"/>
+            <path fill="#fff" d="M107.43,260.9c11.12,1.64,11.71,9.44,27.13,9.75,6.27.13,12.5,4.53,18.4,5.85l11.03,2.47c4.77,1.07,11.15-.33,16.29-.05,6.02.33,11.33-.67,16.59-3.02,4.23.57,7.21-.94,11.1-2.62,3.46-1.5,7.39-2.61,10.58-4.5l9.37-5.53c2.89-1.7,7.2-3.18,9.36-5.38l4.15-4.23c1.06-1.08,5.25-.1,6.12,1.18,1.46,2.15-.48,6.03-2.59,7.08l-14.91,7.41-11.86,6.5c-3.17,1.74-10.16,2.22-14.31,3.46-4.86,1.45-10.31,3.76-14.93,4.06l-16.09,1.07c-11.63.77-21.86-1.66-32.52-5.05-6.85-2.18-13.55-4.27-19.39-8.64-5.28-2.17-9.78-4.51-13.52-9.79Z"/>
+            <path fill="#fff" d="M97.96,106.7l.45,3.33c-5.22,11.58-18.07,16.72-15.76,28.27l-4.66,10.15c-1.82,3.97-2.87,8.93-4.41,12.8-2.28,5.75-3.12,9.67-2.77,15.94.96,16.93,4.26,34.27,11.96,49.46,1.99,3.94,3.33,7.12,2.03,11.61-7.58-4.05-9.56-10.51-12.09-17.46-5.91-16.24-9.15-44.82-5-60.51,5.72-21.63,13.84-39.09,30.23-53.58Z"/>
+            <path fill="#fff" d="M280.15,201.46c.12-.02.8-8.9-.4-18.72l-2.34-19.21c-.56-4.58-2.51-8.63-4.29-12.76l-4-9.27c-5.45-12.63-14.71-22.31-25.14-31.33-4.41-3.81-8.48-8.07-9.36-14.21,11.31,3.29,18.18,11.81,23.66,21.41l6.83,6.63c3.64,6.96,7.86,13.03,10.95,19.97,4.04,9.04,6.62,19.04,8.08,29.07,1.23,8.43-1.27,27.97-2.37,28.15l-1.64.27Z"/>
+            <path fill="#fff" d="M98.41,110.03l-.45-3.33c3.07-2.71,6.1-7.22,9.44-9.82,3.61-2.81,6.32-4.78,9.71-7.85,9.75-8.83,16.52-6.24,15.08-4.12-.73,1.07-8.9,5.3-17.17,11.83l-8.2,6.48-8.41,6.81Z"/>
+            <path fill="#fff" d="M189,79.01c-4.58-.68-9.49-1.04-13.69-1.44-1.94-7.03,23.27-3.79,29.82,3.83l-16.13-2.39Z"/>
+            <path fill="#fff" d="M222.21,90.03c-3.19-.08-7.24-2.14-10.54-5.12,3.29-2.87,9.49-1.36,10.54,5.12Z"/>
+            <path fill="#fff" d="M92.72,361.51c-2.42-4.23.25-9.63,4.75-10.04l9.67-.88c-.06-1.75-2.22-4.69-4.14-5.05-4.87-.9-5.96,6.51-10.77,3.15,1.4-4.9,5.17-6.92,8.9-7.16,3.62-.23,9.98,1.1,10.1,5.89l.44,17.39-5.48-1.7c-3.74,2.3-10.41,3.77-13.47-1.6ZM106.99,354.41l-7.31.23c-.92.03-2.48,1.47-2.76,2.32-.21.64.31,2.85.84,3.27,1.22.99,5.34.87,6.58-.25,1.16-1.06,2.2-3.65,2.65-5.58Z"/>
+            <path fill="#fff" d="M143.5,364.61c-5.91,1.76-12.15-.29-13.53-6.57,3.55-2.37,4.72.84,9.36,3.25,1.07.55,4.71-1.77,4.47-2.95-1.02-5.01-13.17-2.43-13.1-10.01.04-3.78,3.26-6.36,7.07-6.76,4.74-.49,9.73,1.22,10.06,6.69-3.88,1.76-4.31-1.61-9.63-3.02-.98-.26-3.21,3.14-2.34,3.73,5.19,3.51,12.09,1.95,12.99,8.11.45,3.07-1.78,6.46-5.34,7.52Z"/>
+            <path fill="#fff" d="M252.81,342.5l4.28-.26-.03,22.32c-.99.09-2.92.32-3.27-.18l-1.54-2.24c-2.03,1.93-5.51,3.12-8.31,3-2.32-.1-6.66-2.86-6.75-5.58l-.55-17.26,4.55.03.5,15.36c.05,1.59,3.65,3.62,5.17,3.47,1.75-.17,5.21-2.61,5.3-4.53l.66-14.14Z"/>
+            <path fill="#fff" d="M173.64,357.56c-.03,4.26,6.17,1.71,6.51,4.52.15,1.29-1.6,3.18-2.69,2.96-2.52-.51-5.16-1.15-6.42-1.93s-2.09-3.95-2.11-5.52l-.16-10.69-3.57-1.37c-.67-.26-.63-2.58.02-2.87l3.32-1.51c.89-.4.26-4.43,1.22-4.43h3.67s1.03,5.15,1.03,5.15c.2.99,3.16.3,5.05,0l.64,4.21-6.43.4-.08,11.1Z"/>
+            <path fill="#fff" d="M211.28,362.73l-3.38-1.19c2.94-1.64,4.72-4.09,4.65-7.08l-.08-3.42c-.03-1.33-.53-3.74-1.47-4.64-4.16-3.99-7.62,4.59-12.76,2.96,1.09-5.62,4.49-7.19,8.45-7.74,3.13-.43,9.37.55,10.15,4.59,1.21,6.18.81,11.96.75,18.79l-6.32-2.26ZM213.58,358.6l.18,3.06c.02.42,1.74-.19,1.75-.6l.06-2.09c.01-.42-2.01-.79-1.99-.37Z"/>
+            <path fill="#fff" d="M212.46,351.04l.08,3.42c-2.58-.24-6.85.05-9.05,1.44-.97.61-.3,4.29.78,4.6l3.62,1.04,3.38,1.19c-1.47,1.76-4.95,2.82-7.6,2.3-3.83-.75-5.9-3.69-5.99-7.11-.06-2.17,2.78-6.21,5.19-6.4l9.59-.48ZM209.66,352.03l-.53.53.53.53.53-.53-.53-.53Z"/>
+            <path fill="#000" d="M106.99,354.41c-.45,1.93-1.49,4.52-2.65,5.58-1.23,1.13-5.36,1.24-6.58.25-.53-.43-1.05-2.63-.84-3.27.28-.86,1.84-2.29,2.76-2.32l7.31-.23Z"/>
+            <path fill="#000" d="M212.54,354.46c.07,2.99-1.71,5.44-4.65,7.08l-3.62-1.04c-1.09-.31-1.75-4-.78-4.6,2.21-1.39,6.47-1.68,9.05-1.44Z"/>
+            <path fill="#fff" d="M213.58,358.6c-.02-.42,2-.04,1.99.37l-.06,2.09c-.01.41-1.72,1.02-1.75.6l-.18-3.06Z"/>
+            <polygon fill="#fff" points="209.66 352.03 210.19 352.57 209.66 353.1 209.12 352.57 209.66 352.03"/>
+          </mask>
+          <rect x="50.45" y="45.86" width="250.21" height="333.28" fill="currentColor" mask="url(#header-logo-mask)"/>
+        </svg>
+      </a>
+      <nav class="site-header__nav" aria-label="Navegación de referencia">
+        <span data-nav-indicator="inicio" class="is-current">Inicio</span>
+        <span>Clases</span>
+        <span data-nav-indicator="astau">Astau</span>
+        <span>Contacto</span>
+      </nav>
+      <span class="site-header__cta">Agendá tu práctica</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         CONTEXTO SUPERIOR: Hero real para sentir la entrada natural con scroll
+         ====================================================================== -->
+    <section class="context-hero" aria-label=" Apertura de página">
+      <div class="context-hero__media" data-context-only="inicio">
+        <video class="js-ambient-video" poster="../assets/img/hero-astau.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="../assets/video/hero-astau_v3.webm" type="video/webm">
+          <source src="../assets/video/hero-astau_v3.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="context-hero__media" data-context-only="astau" hidden>
+        <video class="js-ambient-video" poster="../assets/img/equipo-astau.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="../assets/video/hero-equipo-astau-v1.webm" type="video/webm">
+          <source src="../assets/video/hero-equipo-astau-v1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="context-hero__veil" aria-hidden="true"></div>
+
+      <div class="wrap context-hero__content">
+        <div data-context-only="inicio">
+          <p class="eyebrow">Yoga &amp; Meditación · Vista previa Inicio</p>
+          <h1 class="hero-heading">Una práctica personal<br>que se construye con guía<br>y en comunidad.</h1>
+        </div>
+        <div data-context-only="astau" hidden>
+          <p class="eyebrow">Estudio en Recoleta · Vista previa Astau</p>
+          <h1 class="hero-heading">El yoga es<br>un camino de vida.</h1>
+          <p class="hero-sub">Te acompañamos a recorrer el tuyo.</p>
+        </div>
+        <p class="scroll-cue">Scrolleá suavemente para vivir la transición ↓</p>
+      </div>
+    </section>
+
+    <!-- En Inicio existe la lista de Clases entre el Hero y el Manifiesto:
+         incluimos una versión sintética real para probar la transición exacta -->
+    <section class="context-bridge" data-context-only="inicio" aria-label="Índice de prácticas previo">
+      <div class="wrap context-bridge__grid">
+        <div class="context-bridge__list">
+          <p class="eyebrow eyebrow--muted">Sección previa en Inicio · Clases</p>
+          <ul class="mini-practices">
+            <li>Ashtanga</li>
+            <li>Yin Yoga</li>
+            <li>Hatha Yoga</li>
+            <li>Meditación</li>
+          </ul>
+        </div>
+        <figure class="context-bridge__media">
+          <img src="../assets/img/practica-ashtanga.jpg" alt="Práctica en la sala de ASTAU" width="800" height="1000" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESCENARIO PRINCIPAL DE PROPUESTAS (Aquí se renderizan las 8 opciones)
+         NOTA PARA EQUIPO DE DISEÑO / DEV:
+         Para sumar una Opción 09:
+         1) Agregar un <button role="tab" id="tab-opt-9" data-opt="9"> arriba.
+         2) Duplicar un <div role="tabpanel" id="panel-opt-9" aria-labelledby="tab-opt-9" hidden> aquí abajo.
+         3) Registrar su título y descripción en OPCIONES_META dentro de pruebas.js.
+         ====================================================================== -->
+    <div id="escenario-pruebas" class="proposals-stage">
+
+      <!-- ====================================================================
+           OPCIÓN 01 · EDITORIAL MONUMENTAL (Tu idea + Neue Montreal + Zajno)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-1" aria-labelledby="tab-opt-1" tabindex="0">
+        <section class="opt opt-editorial">
+          <div class="wrap">
+            <header class="opt-head">
+              <span class="eyebrow eyebrow--accent" data-copy="eyebrow">La práctica</span>
+            </header>
+
+            <!-- Contenido para INICIO -->
+            <div class="ed-list" data-context-only="inicio">
+              <article class="ed-block js-ed-block">
+                <span class="ed-rule" aria-hidden="true"></span>
+                <div class="ed-meta">
+                  <span class="ed-pre">El mundo pide velocidad.</span>
+                  <span class="ed-num">01</span>
+                </div>
+                <div class="ed-mask">
+                  <h2 class="ed-statement">La práctica pide <em>presencia.</em></h2>
+                </div>
+              </article>
+
+              <article class="ed-block js-ed-block">
+                <span class="ed-rule" aria-hidden="true"></span>
+                <div class="ed-meta">
+                  <span class="ed-pre">El mundo pide rendimiento.</span>
+                  <span class="ed-num">02</span>
+                </div>
+                <div class="ed-mask">
+                  <h2 class="ed-statement">La práctica propone <em>observación.</em></h2>
+                </div>
+              </article>
+
+              <article class="ed-block js-ed-block">
+                <span class="ed-rule" aria-hidden="true"></span>
+                <div class="ed-meta">
+                  <span class="ed-pre">El mundo busca resultados.</span>
+                  <span class="ed-num">03</span>
+                </div>
+                <div class="ed-mask">
+                  <h2 class="ed-statement">La práctica trabaja sobre el <em>proceso.</em></h2>
+                </div>
+              </article>
+
+              <article class="ed-block ed-block--closing js-ed-block">
+                <span class="ed-rule" aria-hidden="true"></span>
+                <div class="ed-meta">
+                  <span class="ed-pre">El mundo está lleno de estímulos.</span>
+                  <span class="ed-num">04</span>
+                </div>
+                <div class="ed-mask">
+                  <h2 class="ed-statement ed-statement--wide">En ASTAU creamos un espacio para que vuelvas a <em>conectar con vos.</em></h2>
+                </div>
+                <div class="ed-cta">
+                  <a class="astau-pill" href="#contacto-demo">Conocé más</a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Contenido para ASTAU -->
+            <div class="ed-list" data-context-only="astau" hidden>
+              <article class="ed-block js-ed-block">
+                <span class="ed-rule" aria-hidden="true"></span>
+                <div class="ed-meta">
+                  <span class="ed-pre">El propósito</span>
+                  <span class="ed-num">01</span>
+                </div>
+                <div class="ed-mask">
+                  <h2 class="ed-statement ed-statement--wide">Acompañar, a través del yoga y la meditación, <em>procesos de exploración, dedicación y transformación personal.</em></h2>
+                </div>
+              </article>
+
+              <article class="ed-block js-ed-block">
+                <span class="ed-rule" aria-hidden="true"></span>
+                <div class="ed-meta">
+                  <span class="ed-pre">El espacio</span>
+                  <span class="ed-num">02</span>
+                </div>
+                <div class="ed-mask">
+                  <h2 class="ed-statement ed-statement--wide">Un lugar íntimo para encontrar tu ritmo, <em>conectar con el cuerpo, la respiración y el momento presente.</em></h2>
+                </div>
+              </article>
+
+              <article class="ed-block js-ed-block">
+                <span class="ed-rule" aria-hidden="true"></span>
+                <div class="ed-meta">
+                  <span class="ed-pre">El acompañamiento</span>
+                  <span class="ed-num">03</span>
+                </div>
+                <div class="ed-mask">
+                  <h2 class="ed-statement ed-statement--wide">Nuestro equipo guía de manera personalizada cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           OPCIÓN 02 · ESCENA FIJA "INHALAR / EXHALAR" (Breakthrough Energy)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-2" aria-labelledby="tab-opt-2" hidden>
+        <section class="opt-sticky-track js-sticky-scene">
+          <div class="opt-sticky-stage">
+            <div class="sticky-watermark-wrap" aria-hidden="true">
+              <svg class="sticky-watermark" viewBox="56 68 236 236" width="680" height="680">
+                <mask id="sticky-iso-mask" maskUnits="userSpaceOnUse" x="56" y="68" width="236" height="236">
+                  <path fill="#fff" d="M280.59,210.95c.75,9.28-5.24,23.38-11.3,30.73-12.73,1.67-24.79-1.23-36.01-6.39-9.67-4.44-13.8-12.04-17.64-21.15l-5.34-12.67-5.92-13.95c-6.3-4.18-9.28-9.74-12.04-16.3l-3.13-7.44c-7.91-18.78-7.63-40.68-25.73-59.47l-11.38-11.82c-.93-.97-.84-5.03.19-5.81,3.27-2.49,17.51,1.72,21.88,6.48,4.61,5.04,6.32,10.59,8.66,16.27l11.85,28.78,3.25,7.48c8.83,20.33,19.05,37.58,32,55.45,3.15,4.35,7.67,8.05,11.3,12.04,2.16,2.37,4.23,4.26,6.68,6.16l18.22,14.2c9.73-6.5,4.87-19.51,14.48-22.6Z"/>
+                  <path fill="#fff" d="M86.91,247.08c-2.47-4.99,8.57-9.66,16.64-18.69l12.31-13.76c4.98-5.57,9-12.87,13.25-19.45l10.51-16.27c-.19-2.99.86-5.62,3.95-6.64,3.16-4.32,5.89-10.43,3.73-15.46-1.81-4.23,1.62-9.2,6.54-9.36,6.85-.22,14.34,5.14,14.14,12.39l-2.72,10.96c-.76,3.08-3.84,7.11-5.49,10.16-9.49,17.47-17.41,21.98-23.14,30.06-8.58,12.11-18.12,21.66-30.96,28.98-5.65,3.21-11,6.86-18.75,7.09Z"/>
+                  <path fill="#fff" d="M107.43,260.9c11.12,1.64,11.71,9.44,27.13,9.75,6.27.13,12.5,4.53,18.4,5.85l11.03,2.47c4.77,1.07,11.15-.33,16.29-.05,6.02.33,11.33-.67,16.59-3.02,4.23.57,7.21-.94,11.1-2.62,3.46-1.5,7.39-2.61,10.58-4.5l9.37-5.53c2.89-1.7,7.2-3.18,9.36-5.38l4.15-4.23c1.06-1.08,5.25-.1,6.12,1.18,1.46,2.15-.48,6.03-2.59,7.08l-14.91,7.41-11.86,6.5c-3.17,1.74-10.16,2.22-14.31,3.46-4.86,1.45-10.31,3.76-14.93,4.06l-16.09,1.07c-11.63.77-21.86-1.66-32.52-5.05-6.85-2.18-13.55-4.27-19.39-8.64-5.28-2.17-9.78-4.51-13.52-9.79Z"/>
+                  <path fill="#fff" d="M97.96,106.7l.45,3.33c-5.22,11.58-18.07,16.72-15.76,28.27l-4.66,10.15c-1.82,3.97-2.87,8.93-4.41,12.8-2.28,5.75-3.12,9.67-2.77,15.94.96,16.93,4.26,34.27,11.96,49.46,1.99,3.94,3.33,7.12,2.03,11.61-7.58-4.05-9.56-10.51-12.09-17.46-5.91-16.24-9.15-44.82-5-60.51,5.72-21.63,13.84-39.09,30.23-53.58Z"/>
+                  <path fill="#fff" d="M280.15,201.46c.12-.02.8-8.9-.4-18.72l-2.34-19.21c-.56-4.58-2.51-8.63-4.29-12.76l-4-9.27c-5.45-12.63-14.71-22.31-25.14-31.33-4.41-3.81-8.48-8.07-9.36-14.21,11.31,3.29,18.18,11.81,23.66,21.41l6.83,6.63c3.64,6.96,7.86,13.03,10.95,19.97,4.04,9.04,6.62,19.04,8.08,29.07,1.23,8.43-1.27,27.97-2.37,28.15l-1.64.27Z"/>
+                  <path fill="#fff" d="M98.41,110.03l-.45-3.33c3.07-2.71,6.1-7.22,9.44-9.82,3.61-2.81,6.32-4.78,9.71-7.85,9.75-8.83,16.52-6.24,15.08-4.12-.73,1.07-8.9,5.3-17.17,11.83l-8.2,6.48-8.41,6.81Z"/>
+                  <path fill="#fff" d="M189,79.01c-4.58-.68-9.49-1.04-13.69-1.44-1.94-7.03,23.27-3.79,29.82,3.83l-16.13-2.39Z"/>
+                  <path fill="#fff" d="M222.21,90.03c-3.19-.08-7.24-2.14-10.54-5.12,3.29-2.87,9.49-1.36,10.54,5.12Z"/>
+                </mask>
+                <rect x="56" y="68" width="236" height="236" fill="currentColor" mask="url(#sticky-iso-mask)"/>
+              </svg>
+            </div>
+
+            <div class="wrap sticky-layout">
+              <div class="sticky-top">
+                <span class="eyebrow eyebrow--accent" data-copy="eyebrow">La práctica</span>
+                <span class="sticky-counter" data-sticky-counter>01 / 04</span>
+              </div>
+
+              <!-- Slides INICIO -->
+              <div class="sticky-viewport" data-context-only="inicio">
+                <article class="sticky-slide is-active" data-slide-index="0">
+                  <p class="sticky-world">El mundo pide velocidad.</p>
+                  <h2 class="sticky-practice">La práctica pide <em>presencia.</em></h2>
+                </article>
+                <article class="sticky-slide" data-slide-index="1">
+                  <p class="sticky-world">El mundo pide rendimiento.</p>
+                  <h2 class="sticky-practice">La práctica propone <em>observación.</em></h2>
+                </article>
+                <article class="sticky-slide" data-slide-index="2">
+                  <p class="sticky-world">El mundo busca resultados.</p>
+                  <h2 class="sticky-practice">La práctica trabaja sobre el <em>proceso.</em></h2>
+                </article>
+                <article class="sticky-slide" data-slide-index="3">
+                  <p class="sticky-world">El mundo está lleno de estímulos.</p>
+                  <h2 class="sticky-practice sticky-practice--closing">En ASTAU creamos un espacio para que vuelvas a <em>conectar con vos.</em></h2>
+                  <div class="sticky-cta-wrap">
+                    <a class="astau-pill" href="#contacto-demo">Conocé más</a>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Slides ASTAU -->
+              <div class="sticky-viewport" data-context-only="astau" hidden>
+                <article class="sticky-slide is-active" data-slide-index="0">
+                  <p class="sticky-world">01 · El propósito</p>
+                  <h2 class="sticky-practice sticky-practice--closing">ASTAU acompaña procesos de <em>exploración, dedicación y transformación personal.</em></h2>
+                </article>
+                <article class="sticky-slide" data-slide-index="1">
+                  <p class="sticky-world">02 · El espacio</p>
+                  <h2 class="sticky-practice sticky-practice--closing">Un espacio íntimo para conectar con <em>el cuerpo, la respiración y el momento presente.</em></h2>
+                </article>
+                <article class="sticky-slide" data-slide-index="2">
+                  <p class="sticky-world">03 · El acompañamiento</p>
+                  <h2 class="sticky-practice sticky-practice--closing">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                </article>
+              </div>
+
+              <div class="sticky-bottom">
+                <span class="sticky-hint">Pausa en scroll · Respiración visual</span>
+                <div class="sticky-dots" data-sticky-dots aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           OPCIÓN 03 · VENTANA VIVA & MATERIA DE LA SALA (Lightship RV)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-3" aria-labelledby="tab-opt-3" hidden>
+        <section class="opt opt-window js-window-scene">
+          <div class="wrap window-grid">
+            <!-- Columna izquierda: ventana arquitectónica sticky que se abre con el scroll -->
+            <div class="window-media-col">
+              <div class="window-sticky">
+                <div class="window-frame" data-window-frame>
+                  <img class="window-img is-active" data-win-img="0" src="../assets/img/espacio-astau.jpg" alt="Luz natural en la sala de ASTAU" width="1200" height="1500">
+                  <img class="window-img" data-win-img="1" src="../assets/img/practica-yin-yoga.jpg" alt="Elementos de sostén y calma en ASTAU" width="1200" height="1500" loading="lazy">
+                  <img class="window-img" data-win-img="2" src="../assets/img/practica-hatha-yoga.jpg" alt="Práctica consciente en ASTAU" width="1200" height="1500" loading="lazy">
+                  <img class="window-img" data-win-img="3" src="../assets/img/practica-meditacion.jpg" alt="Meditación y silencio en Recoleta" width="1200" height="1500" loading="lazy">
+                  <span class="window-caption">Austria 2272 · Recoleta</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: grandes bloques que fluyen con calma al lado -->
+            <div class="window-copy-col">
+              <span class="eyebrow eyebrow--accent" data-copy="eyebrow">La práctica</span>
+
+              <div class="window-steps" data-context-only="inicio">
+                <article class="win-step" data-win-step="0">
+                  <p class="win-pre">El mundo pide velocidad.</p>
+                  <h2 class="win-heading">La práctica pide <em>presencia.</em></h2>
+                </article>
+                <article class="win-step" data-win-step="1">
+                  <p class="win-pre">El mundo pide rendimiento.</p>
+                  <h2 class="win-heading">La práctica propone <em>observación.</em></h2>
+                </article>
+                <article class="win-step" data-win-step="2">
+                  <p class="win-pre">El mundo busca resultados.</p>
+                  <h2 class="win-heading">La práctica trabaja sobre el <em>proceso.</em></h2>
+                </article>
+                <article class="win-step" data-win-step="3">
+                  <p class="win-pre">El mundo está lleno de estímulos.</p>
+                  <h2 class="win-heading">En ASTAU creamos un espacio para que vuelvas a <em>conectar con vos.</em></h2>
+                  <div class="win-cta">
+                    <a class="astau-pill" href="#contacto-demo">Conocé más</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="window-steps" data-context-only="astau" hidden>
+                <article class="win-step" data-win-step="0">
+                  <p class="win-pre">01 · El propósito</p>
+                  <h2 class="win-heading">Acompañar procesos de <em>exploración, dedicación y transformación personal.</em></h2>
+                </article>
+                <article class="win-step" data-win-step="1">
+                  <p class="win-pre">02 · El espacio</p>
+                  <h2 class="win-heading">Un espacio íntimo para conectar con <em>el cuerpo, la respiración y el momento presente.</em></h2>
+                </article>
+                <article class="win-step" data-win-step="2">
+                  <p class="win-pre">03 · El acompañamiento</p>
+                  <h2 class="win-heading">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           OPCIÓN 04 · FOCO DE LECTURA / BODY SCAN (Zajno + Neue Montreal)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-4" aria-labelledby="tab-opt-4" hidden>
+        <section class="opt opt-scan js-scan-scene">
+          <div class="wrap scan-wrap">
+            <header class="opt-head">
+              <span class="eyebrow eyebrow--accent" data-copy="eyebrow">La práctica</span>
+            </header>
+
+            <div class="scan-list" data-context-only="inicio">
+              <article class="scan-item js-scan-item">
+                <p class="scan-pre">El mundo pide velocidad.</p>
+                <h2 class="scan-main">La práctica pide <em>presencia.</em></h2>
+              </article>
+              <article class="scan-item js-scan-item">
+                <p class="scan-pre">El mundo pide rendimiento.</p>
+                <h2 class="scan-main">La práctica propone <em>observación.</em></h2>
+              </article>
+              <article class="scan-item js-scan-item">
+                <p class="scan-pre">El mundo busca resultados.</p>
+                <h2 class="scan-main">La práctica trabaja sobre el <em>proceso.</em></h2>
+              </article>
+              <article class="scan-item js-scan-item">
+                <p class="scan-pre">El mundo está lleno de estímulos.</p>
+                <h2 class="scan-main">En ASTAU creamos un espacio para que vuelvas a <em>conectar con vos.</em></h2>
+                <div class="scan-cta">
+                  <a class="astau-pill" href="#contacto-demo">Conocé más</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="scan-list" data-context-only="astau" hidden>
+              <article class="scan-item js-scan-item">
+                <p class="scan-pre">Práctica consciente</p>
+                <h2 class="scan-main">ASTAU nace para acompañar procesos de <em>exploración, dedicación y transformación personal.</em></h2>
+              </article>
+              <article class="scan-item js-scan-item">
+                <p class="scan-pre">Presencia y pausa</p>
+                <h2 class="scan-main">Un espacio íntimo para encontrar tu ritmo, <em>conectar con el cuerpo, la respiración y el momento presente.</em></h2>
+              </article>
+              <article class="scan-item js-scan-item">
+                <p class="scan-pre">Cercanía y seguimiento</p>
+                <h2 class="scan-main">Nuestro equipo guía y acompaña cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           OPCIÓN 05 · LUZ AMBIENTAL & AIRE (222jy/gggg adaptado a Yoga)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-5" aria-labelledby="tab-opt-5" hidden>
+        <section class="opt opt-aura js-aura-scene">
+          <div class="aura-canvas" aria-hidden="true">
+            <span class="aura-orb aura-orb--plum" data-aura-plum></span>
+            <span class="aura-orb aura-orb--sage" data-aura-sage></span>
+            <span class="aura-orb aura-orb--sand"></span>
+          </div>
+
+          <div class="wrap aura-wrap">
+            <div class="aura-medallion" aria-hidden="true">
+              <img src="../assets/brand/isotipo-color.svg" alt="" width="44" height="44">
+            </div>
+
+            <div class="aura-stack" data-context-only="inicio">
+              <article class="aura-sheet js-aura-sheet">
+                <p class="aura-pre">El mundo pide velocidad</p>
+                <h2 class="aura-statement">La práctica pide <em>presencia.</em></h2>
+              </article>
+              <article class="aura-sheet js-aura-sheet">
+                <p class="aura-pre">El mundo pide rendimiento</p>
+                <h2 class="aura-statement">La práctica propone <em>observación.</em></h2>
+              </article>
+              <article class="aura-sheet js-aura-sheet">
+                <p class="aura-pre">El mundo busca resultados</p>
+                <h2 class="aura-statement">La práctica trabaja sobre el <em>proceso.</em></h2>
+              </article>
+              <article class="aura-sheet aura-sheet--final js-aura-sheet">
+                <p class="aura-pre">El mundo está lleno de estímulos</p>
+                <h2 class="aura-statement">En ASTAU creamos un espacio para que vuelvas a <em>conectar con vos.</em></h2>
+                <div class="aura-cta">
+                  <a class="astau-pill" href="#contacto-demo">Conocé más</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="aura-stack" data-context-only="astau" hidden>
+              <article class="aura-sheet js-aura-sheet">
+                <p class="aura-pre">01 · El propósito</p>
+                <h2 class="aura-statement">Acompañar procesos de <em>exploración, dedicación y transformación personal.</em></h2>
+              </article>
+              <article class="aura-sheet js-aura-sheet">
+                <p class="aura-pre">02 · El espacio</p>
+                <h2 class="aura-statement">Un espacio íntimo para conectar con <em>el cuerpo, la respiración y el presente.</em></h2>
+              </article>
+              <article class="aura-sheet aura-sheet--final js-aura-sheet">
+                <p class="aura-pre">03 · El acompañamiento</p>
+                <h2 class="aura-statement">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           OPCIÓN 06 · LÁMINAS DE LINO APILADAS (Extra Diseñadores · Sticky Cards)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-6" aria-labelledby="tab-opt-6" hidden>
+        <section class="opt opt-linen js-linen-scene">
+          <div class="wrap">
+            <header class="opt-head">
+              <span class="eyebrow eyebrow--accent" data-copy="eyebrow">La práctica</span>
+            </header>
+
+            <div class="linen-deck" data-context-only="inicio">
+              <article class="linen-card linen-card--1 js-linen-card">
+                <span class="linen-index">01 / 04</span>
+                <div class="linen-body">
+                  <p class="linen-pre">El mundo pide velocidad.</p>
+                  <h2 class="linen-title">La práctica pide <em>presencia.</em></h2>
+                </div>
+              </article>
+              <article class="linen-card linen-card--2 js-linen-card">
+                <span class="linen-index">02 / 04</span>
+                <div class="linen-body">
+                  <p class="linen-pre">El mundo pide rendimiento.</p>
+                  <h2 class="linen-title">La práctica propone <em>observación.</em></h2>
+                </div>
+              </article>
+              <article class="linen-card linen-card--3 js-linen-card">
+                <span class="linen-index">03 / 04</span>
+                <div class="linen-body">
+                  <p class="linen-pre">El mundo busca resultados.</p>
+                  <h2 class="linen-title">La práctica trabaja sobre el <em>proceso.</em></h2>
+                </div>
+              </article>
+              <article class="linen-card linen-card--4 js-linen-card">
+                <span class="linen-index">04 / 04</span>
+                <div class="linen-body">
+                  <p class="linen-pre">El mundo está lleno de estímulos.</p>
+                  <h2 class="linen-title">En ASTAU creamos un espacio para que vuelvas a <em>conectar con vos.</em></h2>
+                  <div class="linen-cta">
+                    <a class="astau-pill astau-pill--light" href="#contacto-demo">Conocé más</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="linen-deck" data-context-only="astau" hidden>
+              <article class="linen-card linen-card--1 js-linen-card">
+                <span class="linen-index">01 · Propósito</span>
+                <div class="linen-body">
+                  <h2 class="linen-title">Acompañar, a través de la práctica consciente, <em>procesos de exploración, dedicación y transformación personal.</em></h2>
+                </div>
+              </article>
+              <article class="linen-card linen-card--2 js-linen-card">
+                <span class="linen-index">02 · Espacio</span>
+                <div class="linen-body">
+                  <h2 class="linen-title">Un lugar íntimo para encontrar tu ritmo y <em>conectar con el cuerpo, la respiración y el presente.</em></h2>
+                </div>
+              </article>
+              <article class="linen-card linen-card--4 js-linen-card">
+                <span class="linen-index">03 · Guía</span>
+                <div class="linen-body">
+                  <h2 class="linen-title">Nuestro equipo acompaña cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           OPCIÓN 07 · TIPOGRAFÍA VIVA / RESPIRACIÓN VARIABLE (Neue Montreal)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-7" aria-labelledby="tab-opt-7" hidden>
+        <section class="opt opt-variable js-variable-scene">
+          <div class="wrap">
+            <header class="opt-head opt-head--center">
+              <span class="eyebrow eyebrow--accent" data-copy="eyebrow">La práctica</span>
+            </header>
+
+            <div class="var-rows" data-context-only="inicio">
+              <article class="var-row js-var-row">
+                <span class="var-left">El mundo pide velocidad</span>
+                <span class="var-breath-line" aria-hidden="true"></span>
+                <strong class="var-right">La práctica pide presencia</strong>
+              </article>
+              <article class="var-row js-var-row">
+                <span class="var-left">El mundo pide rendimiento</span>
+                <span class="var-breath-line" aria-hidden="true"></span>
+                <strong class="var-right">La práctica propone observación</strong>
+              </article>
+              <article class="var-row js-var-row">
+                <span class="var-left">El mundo busca resultados</span>
+                <span class="var-breath-line" aria-hidden="true"></span>
+                <strong class="var-right">La práctica trabaja sobre el proceso</strong>
+              </article>
+              <article class="var-closing js-var-row">
+                <p class="var-left">El mundo está lleno de estímulos.</p>
+                <h2 class="var-closing__statement">En ASTAU creamos un espacio para que vuelvas a conectar con vos.</h2>
+                <a class="astau-pill" href="#contacto-demo">Conocé más</a>
+              </article>
+            </div>
+
+            <div class="var-rows" data-context-only="astau" hidden>
+              <article class="var-row var-row--stacked js-var-row">
+                <span class="var-left">Práctica como proceso</span>
+                <strong class="var-right">Exploración, dedicación y transformación personal</strong>
+              </article>
+              <article class="var-row var-row--stacked js-var-row">
+                <span class="var-left">Presencia cotidiana</span>
+                <strong class="var-right">Cuerpo, respiración y momento presente</strong>
+              </article>
+              <article class="var-row var-row--stacked js-var-row">
+                <span class="var-left">Acompañamiento cercano</span>
+                <strong class="var-right">Atención, cuidado y respeto en cada recorrido</strong>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
+           OPCIÓN 08 · GALERÍA EN CALMA / DÍPTICO PARALLAX (Extra Clienta)
+           ==================================================================== -->
+      <div role="tabpanel" id="panel-opt-8" aria-labelledby="tab-opt-8" hidden>
+        <section class="opt opt-gallery js-gallery-scene">
+          <div class="wrap gallery-stage">
+            <!-- Postales flotantes en capas suaves -->
+            <figure class="gal-card gal-card--a js-parallax" data-speed="-0.14" aria-hidden="true">
+              <img src="../assets/img/espacio-astau.jpg" alt="" width="600" height="750" loading="lazy">
+            </figure>
+            <figure class="gal-card gal-card--b js-parallax" data-speed="0.18" aria-hidden="true">
+              <img src="../assets/img/practica-yin-yoga.jpg" alt="" width="600" height="750" loading="lazy">
+            </figure>
+            <figure class="gal-card gal-card--c js-parallax" data-speed="-0.16" aria-hidden="true">
+              <img src="../assets/img/practica-meditacion.jpg" alt="" width="600" height="750" loading="lazy">
+            </figure>
+
+            <div class="gallery-center" data-context-only="inicio">
+              <span class="eyebrow eyebrow--accent">La práctica</span>
+              <article class="gal-stanza js-gal-stanza">
+                <p class="gal-pre">El mundo pide velocidad.</p>
+                <h2 class="gal-title">La práctica pide <em>presencia.</em></h2>
+              </article>
+              <article class="gal-stanza js-gal-stanza">
+                <p class="gal-pre">El mundo pide rendimiento.</p>
+                <h2 class="gal-title">La práctica propone <em>observación.</em></h2>
+              </article>
+              <article class="gal-stanza js-gal-stanza">
+                <p class="gal-pre">El mundo busca resultados.</p>
+                <h2 class="gal-title">La práctica trabaja sobre el <em>proceso.</em></h2>
+              </article>
+              <article class="gal-stanza gal-stanza--final js-gal-stanza">
+                <p class="gal-pre">El mundo está lleno de estímulos.</p>
+                <h2 class="gal-title">En ASTAU creamos un espacio para que vuelvas a <em>conectar con vos.</em></h2>
+                <div class="gal-cta">
+                  <a class="astau-pill" href="#contacto-demo">Conocé más</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="gallery-center" data-context-only="astau" hidden>
+              <span class="eyebrow eyebrow--accent">¿Qué es ASTAU?</span>
+              <article class="gal-stanza js-gal-stanza">
+                <p class="gal-pre">El propósito</p>
+                <h2 class="gal-title">Acompañar procesos de <em>exploración, dedicación y transformación personal.</em></h2>
+              </article>
+              <article class="gal-stanza js-gal-stanza">
+                <p class="gal-pre">El espacio</p>
+                <h2 class="gal-title">Un lugar íntimo para conectar con <em>el cuerpo, la respiración y el presente.</em></h2>
+              </article>
+              <article class="gal-stanza gal-stanza--final js-gal-stanza">
+                <p class="gal-pre">El acompañamiento</p>
+                <h2 class="gal-title">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- ======================================================================
+         CONTEXTO INFERIOR DE ASTAU: Grilla de Guías para evaluar la salida
+         ====================================================================== -->
+    <section class="context-guides" data-context-only="astau" hidden aria-label="Continuación hacia Guías">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--muted">Sección siguiente en Astau · Transición hacia Guías</p>
+        <h2 class="guides-preview-title">Guías</h2>
+        <div class="guides-preview-grid">
+          <figure class="guide-mini">
+            <img src="../assets/img/equipo-constanza-iselli.jpg" alt="Constanza Iselli" width="500" height="625" loading="lazy">
+            <figcaption>Constanza Iselli <span>+</span></figcaption>
+          </figure>
+          <figure class="guide-mini">
+            <img src="../assets/img/equipo-jesica-doldan.jpg" alt="Jésica Doldan" width="500" height="625" loading="lazy">
+            <figcaption>Jésica Doldan <span>+</span></figcaption>
+          </figure>
+          <figure class="guide-mini">
+            <img src="../assets/img/equipo-lucia-larroude.jpg" alt="Lucía Larroudé" width="500" height="625" loading="lazy">
+            <figcaption>Lucía Larroudé <span>+</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer real según el contexto activo (Ciruela en Inicio, Salvia en Astau) -->
+  <footer class="context-footer" id="contacto-demo">
+    <div class="wrap context-footer__inner">
+      <img class="footer-logo-inicio" src="../assets/brand/logo-negativo.svg" alt="ASTAU" width="96" height="128" loading="lazy">
+      <img class="footer-logo-astau" src="../assets/brand/logo-oscuro.svg" alt="ASTAU" width="96" height="128" loading="lazy" hidden>
+      <p class="context-footer__mantra">Menos escuela, más experiencia · Menos doctrina, más exploración · Menos autoridad, más guía.</p>
+      <p class="context-footer__meta">Austria 2272, 1° A · Recoleta, Buenos Aires</p>
+    </div>
+  </footer>
+
+  <script src="pruebas.js" defer></script>
+</body>
+</html>
