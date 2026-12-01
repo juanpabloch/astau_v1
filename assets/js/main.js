@@ -113,7 +113,13 @@
         "</div>" +
         '<ul class="menu__list">' + menuListHtml + "</ul>" +
         '<div class="menu__foot">' +
-        '<a class="btn" href="' + waHref + '" target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="menu">Agendá tu práctica</a>' +
+        '<a class="btn" href="' + waHref + '" target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="menu">' +
+        '<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>' +
+        '<path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>' +
+        "</svg>" +
+        "<span>Agendá tu práctica</span>" +
+        "</a>" +
         "<p>Austria 2272, 1° A, Recoleta, CABA</p>" +
         "</div>";
 
@@ -157,13 +163,14 @@
         '<div class="footer__col">' +
         '<h2 class="label">Ubicación</h2>' +
         '<p class="footer__item">' +
+        '<a class="footer__address" href="https://maps.app.goo.gl/wTtZTwhwu7xZctVu7" target="_blank" rel="noopener" data-track="clic_maps" aria-label="Austria 2272, 1° A, Recoleta, CABA — abrir en Google Maps">' +
         '<svg class="footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/>' +
         '<circle cx="12" cy="11" r="2.2"/>' +
         "</svg>" +
         "<span>Austria 2272, 1° A<br>Recoleta, CABA</span>" +
+        "</a>" +
         "</p>" +
-        '<p class="footer__map"><a href="https://maps.app.goo.gl/wTtZTwhwu7xZctVu7" target="_blank" rel="noopener" data-track="clic_maps">Ver mapa</a></p>' +
         "</div>" +
         '<div class="footer__col">' +
         '<h2 class="label">Contacto</h2>' +
@@ -757,8 +764,191 @@
     }
   }
 
-  function setupScheduleUI(ui) {
+  function downloadScheduleImage(ui, data) {
+    if (data && data.horarios && data.horarios.archivoDescarga) {
+      var directLink = document.createElement("a");
+      directLink.href = data.horarios.archivoDescarga;
+      directLink.setAttribute("download", "");
+      directLink.target = "_blank";
+      directLink.rel = "noopener";
+      document.body.appendChild(directLink);
+      directLink.click();
+      directLink.remove();
+      return;
+    }
+
+    try {
+      var canvas = document.createElement("canvas");
+      var width = 1600;
+      var height = 1080;
+      canvas.width = width;
+      canvas.height = height;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) {
+        window.print();
+        return;
+      }
+
+      var font = '"DM Sans", system-ui, -apple-system, sans-serif';
+      var padX = 72;
+      var padY = 64;
+
+      /* Fondo cálido ASTAU */
+      ctx.fillStyle = "#eeeae4";
+      ctx.fillRect(0, 0, width, height);
+
+      /* Encabezado */
+      ctx.fillStyle = "#5b2e44";
+      ctx.font = "500 18px " + font;
+      ctx.fillText("ASTAU · YOGA & MEDITACIÓN", padX, padY + 18);
+
+      ctx.fillStyle = "#383838";
+      ctx.font = "400 44px " + font;
+      ctx.fillText("Horarios", padX, padY + 72);
+
+      var notes = $$(".sched__notes p", ui).map(function (p) {
+        return p.textContent.trim();
+      });
+      var updatedNote = notes.find(function (t) {
+        return /actualizados/i.test(t);
+      });
+      if (updatedNote) {
+        ctx.fillStyle = "#7d776f";
+        ctx.font = "400 18px " + font;
+        ctx.textAlign = "right";
+        ctx.fillText(updatedNote, width - padX, padY + 70);
+        ctx.textAlign = "left";
+      }
+
+      /* Grilla de 6 días */
+      var dayEls = $$(".sched .day", ui);
+      var cols = Math.max(dayEls.length, 1);
+      var colGap = 18;
+      var gridTop = padY + 116;
+      var colW = (width - padX * 2 - colGap * (cols - 1)) / cols;
+      var maxY = gridTop;
+
+      dayEls.forEach(function (dayEl, idx) {
+        var x = padX + idx * (colW + colGap);
+        var dayTitle = ($(".day__name", dayEl) ? $(".day__name", dayEl).textContent : "").trim().toUpperCase();
+
+        ctx.fillStyle = "#383838";
+        ctx.font = "500 15px " + font;
+        ctx.fillText(dayTitle, x, gridTop + 14);
+
+        ctx.strokeStyle = "#383838";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, gridTop + 28);
+        ctx.lineTo(x + colW, gridTop + 28);
+        ctx.stroke();
+
+        var y = gridTop + 44;
+        var slotEls = $$(".slot", dayEl);
+        slotEls.forEach(function (slotEl) {
+          var timeTxt = ($(".slot__time", slotEl) ? $(".slot__time", slotEl).textContent : "").trim();
+          var nameTxt = ($(".slot__name", slotEl) ? $(".slot__name", slotEl).textContent : "").trim();
+          var infoTxt = ($(".slot__info", slotEl) ? $(".slot__info", slotEl).textContent : "").trim();
+          var noteTxt = ($(".slot__note", slotEl) ? $(".slot__note", slotEl).textContent : "").trim();
+          var cardH = noteTxt ? 128 : 104;
+
+          ctx.fillStyle = "#f7f4ef";
+          ctx.fillRect(x, y, colW, cardH);
+          ctx.strokeStyle = "#d4cdc4";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, colW - 1, cardH - 1);
+
+          ctx.fillStyle = "#7d776f";
+          ctx.font = "500 15px " + font;
+          ctx.fillText(timeTxt, x + 14, y + 28);
+
+          ctx.fillStyle = "#383838";
+          ctx.font = "500 19px " + font;
+          ctx.fillText(nameTxt, x + 14, y + 58);
+
+          if (infoTxt) {
+            ctx.fillStyle = "#5b2e44";
+            ctx.font = "400 15px " + font;
+            ctx.fillText(infoTxt, x + 14, y + 84);
+          }
+
+          if (noteTxt) {
+            ctx.fillStyle = "#7d776f";
+            ctx.font = "400 13px " + font;
+            ctx.fillText(noteTxt, x + 14, y + 108);
+          }
+
+          y += cardH + 14;
+        });
+
+        if (y > maxY) maxY = y;
+      });
+
+      /* Meditación */
+      var medY = Math.max(maxY + 28, height - 240);
+      var medSlots = $$(".med__slots .slot", ui);
+      if (medSlots.length) {
+        ctx.strokeStyle = "#c0b8b1";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, medY);
+        ctx.lineTo(width - padX, medY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#5b2e44";
+        ctx.font = "500 15px " + font;
+        ctx.fillText("MEDITACIÓN · DOS VECES AL MES", padX, medY + 34);
+
+        var medLine = medSlots
+          .map(function (s) {
+            var d = ($(".med__day", s) ? $(".med__day", s).textContent : "").trim();
+            var t = ($(".slot__time", s) ? $(".slot__time", s).textContent : "").trim();
+            var i = ($(".slot__info", s) ? $(".slot__info", s).textContent : "").trim();
+            return d + " " + t + (i ? " (" + i + ")" : "");
+          })
+          .join("   ·   ");
+
+        ctx.fillStyle = "#383838";
+        ctx.font = "400 19px " + font;
+        ctx.fillText(medLine, padX, medY + 68);
+      }
+
+      /* Notas y pie */
+      var generalNotes = notes.filter(function (t) {
+        return !/actualizados/i.test(t);
+      });
+      if (generalNotes.length) {
+        ctx.fillStyle = "#7d776f";
+        ctx.font = "400 15px " + font;
+        ctx.fillText(generalNotes[0], padX, height - 88);
+      }
+
+      ctx.fillStyle = "#7d776f";
+      ctx.font = "400 15px " + font;
+      ctx.fillText("Austria 2272, 1° A, Recoleta, CABA · WhatsApp +54 9 11 3704 2408 · @astau.yogastudio", padX, height - 52);
+
+      var url = canvas.toDataURL("image/png");
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = "horarios-astau.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      window.print();
+    }
+  }
+
+  function setupScheduleUI(ui, data) {
     if (!ui) return;
+
+    /* Descarga de horarios */
+    var downloadBtn = $("[data-download-schedule]", ui);
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", function () {
+        downloadScheduleImage(ui, data);
+      });
+    }
 
     /* Pestañas Yoga / Meditación */
     var tabs = $$('[role="tab"]', ui);
@@ -923,7 +1113,7 @@
       .then(function (data) {
         renderHorarios(data, ui);
         renderAbonos(data);
-        setupScheduleUI(ui);
+        setupScheduleUI(ui, data);
       })
       .catch(function () {
         /* Si falla la carga (ej. protocolo file://), usa el HTML de respaldo */
