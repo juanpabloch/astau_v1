@@ -30,8 +30,8 @@
 
       <div class="lab-stepper" role="group" aria-label="Cambiar propuesta rápido">
         <button type="button" class="lab-step-btn" id="prevOptBtn" aria-label="Propuesta anterior" title="Anterior (←)">‹</button>
-        <button type="button" class="lab-current-btn" id="expandDrawerBtn" aria-expanded="false" aria-controls="labDrawer" title="Ver lista de las 8 propuestas y controles">
-          <span id="compactLabel">01 · Editorial</span>
+        <button type="button" class="lab-current-btn" id="expandDrawerBtn" aria-expanded="false" aria-controls="labDrawer" title="Ver lista de propuestas y controles">
+          <span id="compactLabel">P1 · Carrusel</span>
           <span class="lab-caret" aria-hidden="true">▴</span>
         </button>
         <button type="button" class="lab-step-btn" id="nextOptBtn" aria-label="Siguiente propuesta" title="Siguiente (→)">›</button>
@@ -66,8 +66,23 @@
       </div>
 
       <div class="lab-tabs-wrap">
-        <div class="lab-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Opciones de animación">
-          <button type="button" role="tab" id="tab-opt-1" data-opt="1" aria-selected="true" tabindex="0" focusgroupstart>
+        <div class="lab-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Opciones de propuestas">
+          <button type="button" role="tab" id="tab-opt-p1" data-opt="p1" aria-selected="true" tabindex="0" focusgroupstart>
+            P1 · Carrusel Láminas
+          </button>
+          <button type="button" role="tab" id="tab-opt-p2" data-opt="p2" aria-selected="false" tabindex="-1">
+            P2 · Visor + Índice
+          </button>
+          <button type="button" role="tab" id="tab-opt-p3" data-opt="p3" aria-selected="false" tabindex="-1">
+            P3 · Acordeón Visual
+          </button>
+          <button type="button" role="tab" id="tab-opt-p4" data-opt="p4" aria-selected="false" tabindex="-1">
+            P4 · Lista Miniaturas
+          </button>
+          <button type="button" role="tab" id="tab-opt-p5" data-opt="p5" aria-selected="false" tabindex="-1">
+            P5 · Grilla Postales
+          </button>
+          <button type="button" role="tab" id="tab-opt-1" data-opt="1" aria-selected="false" tabindex="-1">
             01 · Editorial Monumental
           </button>
           <button type="button" role="tab" id="tab-opt-2" data-opt="2" aria-selected="false" tabindex="-1">
@@ -216,11 +231,481 @@
          3) Registrar su título y descripción en OPCIONES_META dentro de pruebas.js.
          ====================================================================== -->
     <div id="escenario-pruebas" class="proposals-stage">
+      <!-- Selector directo y visible para las 5 propuestas mobile de Prácticas -->
+      <div class="pm-switcher" role="region" aria-label="Propuestas mobile para la sección Prácticas">
+        <div class="wrap pm-switcher__inner">
+          <div class="pm-switcher__head">
+            <span class="eyebrow eyebrow--accent">Sección Prácticas · Propuestas Mobile</span>
+            <p class="pm-switcher__desc" id="pmSwitcherDesc">Tarjetas 4:5 con asomo de la siguiente práctica (peek) y scroll-snap suave.</p>
+          </div>
+          <div class="pm-switcher__pills" role="group" aria-label="Elegir propuesta de Prácticas mobile">
+            <button type="button" class="pm-switch-btn is-active" data-quick-opt="p1" aria-pressed="true">P1 · Carrusel</button>
+            <button type="button" class="pm-switch-btn" data-quick-opt="p2" aria-pressed="false">P2 · Visor + Índice</button>
+            <button type="button" class="pm-switch-btn" data-quick-opt="p3" aria-pressed="false">P3 · Acordeón</button>
+            <button type="button" class="pm-switch-btn" data-quick-opt="p4" aria-pressed="false">P4 · Miniaturas</button>
+            <button type="button" class="pm-switch-btn" data-quick-opt="p5" aria-pressed="false">P5 · Postales</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           PROPUESTAS MOBILE · SECCIÓN PRÁCTICAS CON IMÁGENES (P1 a P5)
+           ==================================================================== -->
+
+      <!-- P1 · CARRUSEL DE LÁMINAS (Swipe Horizontal Suave con Peek) -->
+      <div role="tabpanel" id="panel-opt-p1" aria-labelledby="tab-opt-p1" tabindex="0">
+        <section class="pm-stage" aria-labelledby="pm-p1-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Propuesta P1 · Carrusel de Láminas (Mobile)</p>
+            <h2 class="sr-only" id="pm-p1-title">Clases — Propuesta P1</h2>
+
+            <div class="pm-carousel" role="region" aria-roledescription="carousel" aria-label="Prácticas de ASTAU">
+              <div class="pm-carousel__bar">
+                <span class="eyebrow eyebrow--muted">Prácticas</span>
+                <div class="pm-carousel__controls">
+                  <button type="button" class="pm-ctrl" data-direction="previous" aria-label="Práctica anterior">‹</button>
+                  <button type="button" class="pm-ctrl" data-direction="next" aria-label="Siguiente práctica">›</button>
+                </div>
+              </div>
+
+              <div class="pm-carousel__track" tabindex="0" role="group" aria-label="Lista de prácticas">
+                <article class="pm-slide" role="group" aria-roledescription="slide" aria-label="1 de 7" data-marker-name="Ir a Ashtanga">
+                  <a class="pm-card" href="../clases/#ashtanga">
+                    <figure class="pm-card__media">
+                      <img src="../assets/img/practica-ashtanga.jpg" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy">
+                    </figure>
+                    <div class="pm-card__meta">
+                      <span class="pm-card__name">Ashtanga</span>
+                      <span class="pm-card__arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                </article>
+                <article class="pm-slide" role="group" aria-roledescription="slide" aria-label="2 de 7" data-marker-name="Ir a Yin Yoga">
+                  <a class="pm-card" href="../clases/#yin-yoga">
+                    <figure class="pm-card__media">
+                      <img src="../assets/img/practica-yin-yoga.jpg" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy">
+                    </figure>
+                    <div class="pm-card__meta">
+                      <span class="pm-card__name">Yin Yoga</span>
+                      <span class="pm-card__arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                </article>
+                <article class="pm-slide" role="group" aria-roledescription="slide" aria-label="3 de 7" data-marker-name="Ir a Hatha Yoga">
+                  <a class="pm-card" href="../clases/#hatha-yoga">
+                    <figure class="pm-card__media">
+                      <img src="../assets/img/practica-hatha-yoga.jpg" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy">
+                    </figure>
+                    <div class="pm-card__meta">
+                      <span class="pm-card__name">Hatha Yoga</span>
+                      <span class="pm-card__arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                </article>
+                <article class="pm-slide" role="group" aria-roledescription="slide" aria-label="4 de 7" data-marker-name="Ir a Yoga Terapia">
+                  <a class="pm-card" href="../clases/#yoga-terapia">
+                    <figure class="pm-card__media">
+                      <img src="../assets/img/practica-yoga-terapia.jpg" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy">
+                    </figure>
+                    <div class="pm-card__meta">
+                      <span class="pm-card__name">Yoga Terapia</span>
+                      <span class="pm-card__arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                </article>
+                <article class="pm-slide" role="group" aria-roledescription="slide" aria-label="5 de 7" data-marker-name="Ir a Yoga &amp; Embarazo">
+                  <a class="pm-card" href="../clases/#yoga-embarazo">
+                    <figure class="pm-card__media">
+                      <img src="../assets/img/practica-yoga-embarazo.jpg" alt="Práctica de yoga prenatal en ASTAU" width="1200" height="1500" loading="lazy">
+                    </figure>
+                    <div class="pm-card__meta">
+                      <span class="pm-card__name">Yoga &amp; Embarazo</span>
+                      <span class="pm-card__arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                </article>
+                <article class="pm-slide" role="group" aria-roledescription="slide" aria-label="6 de 7" data-marker-name="Ir a Yoga &amp; Maternidad">
+                  <a class="pm-card" href="../clases/#yoga-maternidad">
+                    <figure class="pm-card__media">
+                      <img src="../assets/img/practica-yoga-maternidad.jpg" alt="Práctica de yoga postnatal con bebés en ASTAU" width="1200" height="1500" loading="lazy">
+                    </figure>
+                    <div class="pm-card__meta">
+                      <span class="pm-card__name">Yoga &amp; Maternidad</span>
+                      <span class="pm-card__arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                </article>
+                <article class="pm-slide" role="group" aria-roledescription="slide" aria-label="7 de 7" data-marker-name="Ir a Meditación">
+                  <a class="pm-card" href="../clases/#meditacion">
+                    <figure class="pm-card__media">
+                      <img src="../assets/img/practica-meditacion.jpg" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy">
+                    </figure>
+                    <div class="pm-card__meta">
+                      <span class="pm-card__name">Meditación</span>
+                      <span class="pm-card__arrow" aria-hidden="true">→</span>
+                    </div>
+                  </a>
+                </article>
+              </div>
+
+              <p class="sr-only pm-carousel__status" role="status" aria-live="polite"></p>
+              <nav class="pm-carousel__markers" aria-label="Elegir práctica"></nav>
+            </div>
+
+            <div class="pm-foot">
+              <a class="astau-pill pm-foot__btn" href="../clases/#horarios">Ver horarios</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- P2 · VISOR VIVO + ÍNDICE (Traducción fiel de Desktop a Mobile) -->
+      <div role="tabpanel" id="panel-opt-p2" aria-labelledby="tab-opt-p2" hidden>
+        <section class="pm-stage" aria-labelledby="pm-p2-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Propuesta P2 · Visor Vivo + Índice (Mobile)</p>
+            <h2 class="sr-only" id="pm-p2-title">Clases — Propuesta P2</h2>
+
+            <div class="pm-viewer" data-pm-viewer>
+              <a class="pm-viewer__stage" href="../clases/#ashtanga" data-pm-stage-link>
+                <img class="pm-viewer__img" src="../assets/img/practica-ashtanga.jpg" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" data-pm-stage-img>
+                <span class="pm-viewer__caption">
+                  <span class="pm-viewer__label" data-pm-stage-name>Ashtanga</span>
+                  <span class="pm-viewer__cta">Ver práctica →</span>
+                </span>
+              </a>
+
+              <ol class="pm-viewer__list">
+                <li class="is-active">
+                  <button type="button" class="pm-viewer__pick" aria-pressed="true" data-src="../assets/img/practica-ashtanga.jpg" data-alt="Práctica de Ashtanga en la sala de ASTAU" data-name="Ashtanga" data-href="../clases/#ashtanga">
+                    <span>Ashtanga</span>
+                  </button>
+                  <a class="pm-viewer__go" href="../clases/#ashtanga" aria-label="Ir a Ashtanga">→</a>
+                </li>
+                <li>
+                  <button type="button" class="pm-viewer__pick" aria-pressed="false" data-src="../assets/img/practica-yin-yoga.jpg" data-alt="Práctica de Yin Yoga con elementos de sostén" data-name="Yin Yoga" data-href="../clases/#yin-yoga">
+                    <span>Yin Yoga</span>
+                  </button>
+                  <a class="pm-viewer__go" href="../clases/#yin-yoga" aria-label="Ir a Yin Yoga">→</a>
+                </li>
+                <li>
+                  <button type="button" class="pm-viewer__pick" aria-pressed="false" data-src="../assets/img/practica-hatha-yoga.jpg" data-alt="Práctica de Hatha Yoga en ASTAU" data-name="Hatha Yoga" data-href="../clases/#hatha-yoga">
+                    <span>Hatha Yoga</span>
+                  </button>
+                  <a class="pm-viewer__go" href="../clases/#hatha-yoga" aria-label="Ir a Hatha Yoga">→</a>
+                </li>
+                <li>
+                  <button type="button" class="pm-viewer__pick" aria-pressed="false" data-src="../assets/img/practica-yoga-terapia.jpg" data-alt="Práctica de Yoga Terapia con elementos de apoyo" data-name="Yoga Terapia" data-href="../clases/#yoga-terapia">
+                    <span>Yoga Terapia</span>
+                  </button>
+                  <a class="pm-viewer__go" href="../clases/#yoga-terapia" aria-label="Ir a Yoga Terapia">→</a>
+                </li>
+                <li>
+                  <button type="button" class="pm-viewer__pick" aria-pressed="false" data-src="../assets/img/practica-yoga-embarazo.jpg" data-alt="Práctica de yoga prenatal en ASTAU" data-name="Yoga &amp; Embarazo" data-href="../clases/#yoga-embarazo">
+                    <span>Yoga &amp; Embarazo</span>
+                  </button>
+                  <a class="pm-viewer__go" href="../clases/#yoga-embarazo" aria-label="Ir a Yoga &amp; Embarazo">→</a>
+                </li>
+                <li>
+                  <button type="button" class="pm-viewer__pick" aria-pressed="false" data-src="../assets/img/practica-yoga-maternidad.jpg" data-alt="Práctica de yoga postnatal con bebés en ASTAU" data-name="Yoga &amp; Maternidad" data-href="../clases/#yoga-maternidad">
+                    <span>Yoga &amp; Maternidad</span>
+                  </button>
+                  <a class="pm-viewer__go" href="../clases/#yoga-maternidad" aria-label="Ir a Yoga &amp; Maternidad">→</a>
+                </li>
+                <li>
+                  <button type="button" class="pm-viewer__pick" aria-pressed="false" data-src="../assets/img/practica-meditacion.jpg" data-alt="Encuentro de meditación en ASTAU" data-name="Meditación" data-href="../clases/#meditacion">
+                    <span>Meditación</span>
+                  </button>
+                  <a class="pm-viewer__go" href="../clases/#meditacion" aria-label="Ir a Meditación">→</a>
+                </li>
+              </ol>
+            </div>
+
+            <div class="pm-foot">
+              <a class="astau-pill pm-foot__btn" href="../clases/#horarios">Ver horarios</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- P3 · ACORDEÓN VISUAL (Desplegable Orgánico Nativo) -->
+      <div role="tabpanel" id="panel-opt-p3" aria-labelledby="tab-opt-p3" hidden>
+        <section class="pm-stage" aria-labelledby="pm-p3-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Propuesta P3 · Acordeón Visual (Mobile)</p>
+            <h2 class="sr-only" id="pm-p3-title">Clases — Propuesta P3</h2>
+
+            <div class="pm-accordion" data-pm-accordion>
+              <details name="pm-practice" open>
+                <summary>
+                  <span class="pm-accordion__name">Ashtanga</span>
+                </summary>
+                <div class="pm-accordion__body">
+                  <a class="pm-accordion__media" href="../clases/#ashtanga">
+                    <img src="../assets/img/practica-ashtanga.jpg" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy">
+                  </a>
+                  <p class="pm-accordion__desc">Práctica dinámica en silencio y al propio ritmo, con guía personalizada.</p>
+                  <a class="pm-accordion__link" href="../clases/#ashtanga">Explorar Ashtanga →</a>
+                </div>
+              </details>
+
+              <details name="pm-practice">
+                <summary>
+                  <span class="pm-accordion__name">Yin Yoga</span>
+                </summary>
+                <div class="pm-accordion__body">
+                  <a class="pm-accordion__media" href="../clases/#yin-yoga">
+                    <img src="../assets/img/practica-yin-yoga.jpg" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy">
+                  </a>
+                  <p class="pm-accordion__desc">Ritmo suave y posturas de suelo sostenidas para abrir espacios y soltar.</p>
+                  <a class="pm-accordion__link" href="../clases/#yin-yoga">Explorar Yin Yoga →</a>
+                </div>
+              </details>
+
+              <details name="pm-practice">
+                <summary>
+                  <span class="pm-accordion__name">Hatha Yoga</span>
+                </summary>
+                <div class="pm-accordion__body">
+                  <a class="pm-accordion__media" href="../clases/#hatha-yoga">
+                    <img src="../assets/img/practica-hatha-yoga.jpg" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy">
+                  </a>
+                  <p class="pm-accordion__desc">Práctica lenta y profunda para restaurar el equilibrio y calmar el sistema nervioso.</p>
+                  <a class="pm-accordion__link" href="../clases/#hatha-yoga">Explorar Hatha Yoga →</a>
+                </div>
+              </details>
+
+              <details name="pm-practice">
+                <summary>
+                  <span class="pm-accordion__name">Yoga Terapia</span>
+                </summary>
+                <div class="pm-accordion__body">
+                  <a class="pm-accordion__media" href="../clases/#yoga-terapia">
+                    <img src="../assets/img/practica-yoga-terapia.jpg" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy">
+                  </a>
+                  <p class="pm-accordion__desc">Movimientos suaves y elementos de apoyo para acompañar procesos de sanación.</p>
+                  <a class="pm-accordion__link" href="../clases/#yoga-terapia">Explorar Yoga Terapia →</a>
+                </div>
+              </details>
+
+              <details name="pm-practice">
+                <summary>
+                  <span class="pm-accordion__name">Yoga &amp; Embarazo</span>
+                </summary>
+                <div class="pm-accordion__body">
+                  <a class="pm-accordion__media" href="../clases/#yoga-embarazo">
+                    <img src="../assets/img/practica-yoga-embarazo.jpg" alt="Práctica de yoga prenatal en ASTAU" width="1200" height="1500" loading="lazy">
+                  </a>
+                  <p class="pm-accordion__desc">Clases adaptadas a cada trimestre para fortalecer, relajar y conectar con tu bebé.</p>
+                  <a class="pm-accordion__link" href="../clases/#yoga-embarazo">Explorar Yoga &amp; Embarazo →</a>
+                </div>
+              </details>
+
+              <details name="pm-practice">
+                <summary>
+                  <span class="pm-accordion__name">Yoga &amp; Maternidad</span>
+                </summary>
+                <div class="pm-accordion__body">
+                  <a class="pm-accordion__media" href="../clases/#yoga-maternidad">
+                    <img src="../assets/img/practica-yoga-maternidad.jpg" alt="Práctica de yoga postnatal con bebés en ASTAU" width="1200" height="1500" loading="lazy">
+                  </a>
+                  <p class="pm-accordion__desc">Espacio de reencuentro corporal en el posparto y crianza temprana. Bebés bienvenidos.</p>
+                  <a class="pm-accordion__link" href="../clases/#yoga-maternidad">Explorar Yoga &amp; Maternidad →</a>
+                </div>
+              </details>
+
+              <details name="pm-practice">
+                <summary>
+                  <span class="pm-accordion__name">Meditación</span>
+                </summary>
+                <div class="pm-accordion__body">
+                  <a class="pm-accordion__media" href="../clases/#meditacion">
+                    <img src="../assets/img/practica-meditacion.jpg" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy">
+                  </a>
+                  <p class="pm-accordion__desc">Quietud, respiración y silencio como portal hacia la observación interna.</p>
+                  <a class="pm-accordion__link" href="../clases/#meditacion">Explorar Meditación →</a>
+                </div>
+              </details>
+            </div>
+
+            <div class="pm-foot">
+              <a class="astau-pill pm-foot__btn" href="../clases/#horarios">Ver horarios</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- P4 · LISTA EDITORIAL CON MINIATURAS (Díptico Compacto 1-Tap) -->
+      <div role="tabpanel" id="panel-opt-p4" aria-labelledby="tab-opt-p4" hidden>
+        <section class="pm-stage" aria-labelledby="pm-p4-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Propuesta P4 · Lista con Miniaturas (Mobile)</p>
+            <h2 class="sr-only" id="pm-p4-title">Clases — Propuesta P4</h2>
+
+            <ol class="pm-thumbs">
+              <li>
+                <a class="pm-thumb-row" href="../clases/#ashtanga">
+                  <span class="pm-thumb-row__copy">
+                    <span class="pm-thumb-row__name">Ashtanga</span>
+                    <span class="pm-thumb-row__sub">Estilo Mysore · 120’</span>
+                  </span>
+                  <figure class="pm-thumb-row__img">
+                    <img src="../assets/img/practica-ashtanga.jpg" alt="Práctica de Ashtanga en la sala de ASTAU" width="240" height="300" loading="lazy">
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a class="pm-thumb-row" href="../clases/#yin-yoga">
+                  <span class="pm-thumb-row__copy">
+                    <span class="pm-thumb-row__name">Yin Yoga</span>
+                    <span class="pm-thumb-row__sub">Ritmo suave · 60’</span>
+                  </span>
+                  <figure class="pm-thumb-row__img">
+                    <img src="../assets/img/practica-yin-yoga.jpg" alt="Práctica de Yin Yoga con elementos de sostén" width="240" height="300" loading="lazy">
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a class="pm-thumb-row" href="../clases/#hatha-yoga">
+                  <span class="pm-thumb-row__copy">
+                    <span class="pm-thumb-row__name">Hatha Yoga</span>
+                    <span class="pm-thumb-row__sub">Lenta y profunda · 60’</span>
+                  </span>
+                  <figure class="pm-thumb-row__img">
+                    <img src="../assets/img/practica-hatha-yoga.jpg" alt="Práctica de Hatha Yoga en ASTAU" width="240" height="300" loading="lazy">
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a class="pm-thumb-row" href="../clases/#yoga-terapia">
+                  <span class="pm-thumb-row__copy">
+                    <span class="pm-thumb-row__name">Yoga Terapia</span>
+                    <span class="pm-thumb-row__sub">Elementos de apoyo · 60’</span>
+                  </span>
+                  <figure class="pm-thumb-row__img">
+                    <img src="../assets/img/practica-yoga-terapia.jpg" alt="Práctica de Yoga Terapia con elementos de apoyo" width="240" height="300" loading="lazy">
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a class="pm-thumb-row" href="../clases/#yoga-embarazo">
+                  <span class="pm-thumb-row__copy">
+                    <span class="pm-thumb-row__name">Yoga &amp; Embarazo</span>
+                    <span class="pm-thumb-row__sub">Prenatal · 60’</span>
+                  </span>
+                  <figure class="pm-thumb-row__img">
+                    <img src="../assets/img/practica-yoga-embarazo.jpg" alt="Práctica de yoga prenatal en ASTAU" width="240" height="300" loading="lazy">
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a class="pm-thumb-row" href="../clases/#yoga-maternidad">
+                  <span class="pm-thumb-row__copy">
+                    <span class="pm-thumb-row__name">Yoga &amp; Maternidad</span>
+                    <span class="pm-thumb-row__sub">Postnatal con bebés · 60’</span>
+                  </span>
+                  <figure class="pm-thumb-row__img">
+                    <img src="../assets/img/practica-yoga-maternidad.jpg" alt="Práctica de yoga postnatal con bebés en ASTAU" width="240" height="300" loading="lazy">
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a class="pm-thumb-row" href="../clases/#meditacion">
+                  <span class="pm-thumb-row__copy">
+                    <span class="pm-thumb-row__name">Meditación</span>
+                    <span class="pm-thumb-row__sub">Quietud y presencia · 30’</span>
+                  </span>
+                  <figure class="pm-thumb-row__img">
+                    <img src="../assets/img/practica-meditacion.jpg" alt="Encuentro de meditación en ASTAU" width="240" height="300" loading="lazy">
+                  </figure>
+                </a>
+              </li>
+            </ol>
+
+            <div class="pm-foot">
+              <a class="astau-pill pm-foot__btn" href="../clases/#horarios">Ver horarios</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- P5 · GRILLA DE POSTALES EN CALMA (2 Columnas + Cierre Contemplativo) -->
+      <div role="tabpanel" id="panel-opt-p5" aria-labelledby="tab-opt-p5" hidden>
+        <section class="pm-stage" aria-labelledby="pm-p5-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Propuesta P5 · Grilla de Postales (Mobile)</p>
+            <h2 class="sr-only" id="pm-p5-title">Clases — Propuesta P5</h2>
+
+            <ol class="pm-grid">
+              <li>
+                <a class="pm-tile" href="../clases/#ashtanga">
+                  <figure class="pm-tile__media">
+                    <img src="../assets/img/practica-ashtanga.jpg" alt="Práctica de Ashtanga en la sala de ASTAU" width="800" height="1000" loading="lazy">
+                  </figure>
+                  <span class="pm-tile__name">Ashtanga</span>
+                </a>
+              </li>
+              <li>
+                <a class="pm-tile" href="../clases/#yin-yoga">
+                  <figure class="pm-tile__media">
+                    <img src="../assets/img/practica-yin-yoga.jpg" alt="Práctica de Yin Yoga con elementos de sostén" width="800" height="1000" loading="lazy">
+                  </figure>
+                  <span class="pm-tile__name">Yin Yoga</span>
+                </a>
+              </li>
+              <li>
+                <a class="pm-tile" href="../clases/#hatha-yoga">
+                  <figure class="pm-tile__media">
+                    <img src="../assets/img/practica-hatha-yoga.jpg" alt="Práctica de Hatha Yoga en ASTAU" width="800" height="1000" loading="lazy">
+                  </figure>
+                  <span class="pm-tile__name">Hatha Yoga</span>
+                </a>
+              </li>
+              <li>
+                <a class="pm-tile" href="../clases/#yoga-terapia">
+                  <figure class="pm-tile__media">
+                    <img src="../assets/img/practica-yoga-terapia.jpg" alt="Práctica de Yoga Terapia con elementos de apoyo" width="800" height="1000" loading="lazy">
+                  </figure>
+                  <span class="pm-tile__name">Yoga Terapia</span>
+                </a>
+              </li>
+              <li>
+                <a class="pm-tile" href="../clases/#yoga-embarazo">
+                  <figure class="pm-tile__media">
+                    <img src="../assets/img/practica-yoga-embarazo.jpg" alt="Práctica de yoga prenatal en ASTAU" width="800" height="1000" loading="lazy">
+                  </figure>
+                  <span class="pm-tile__name">Yoga &amp; Embarazo</span>
+                </a>
+              </li>
+              <li>
+                <a class="pm-tile" href="../clases/#yoga-maternidad">
+                  <figure class="pm-tile__media">
+                    <img src="../assets/img/practica-yoga-maternidad.jpg" alt="Práctica de yoga postnatal con bebés en ASTAU" width="800" height="1000" loading="lazy">
+                  </figure>
+                  <span class="pm-tile__name">Yoga &amp; Maternidad</span>
+                </a>
+              </li>
+              <li class="pm-tile--wide">
+                <a class="pm-tile" href="../clases/#meditacion">
+                  <figure class="pm-tile__media">
+                    <img src="../assets/img/practica-meditacion.jpg" alt="Encuentro de meditación en ASTAU" width="1200" height="900" loading="lazy">
+                  </figure>
+                  <span class="pm-tile__name">Meditación</span>
+                </a>
+              </li>
+            </ol>
+
+            <div class="pm-foot">
+              <a class="astau-pill pm-foot__btn" href="../clases/#horarios">Ver horarios</a>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <!-- ====================================================================
            OPCIÓN 01 · EDITORIAL MONUMENTAL (Tu idea + Neue Montreal + Zajno)
            ==================================================================== -->
-      <div role="tabpanel" id="panel-opt-1" aria-labelledby="tab-opt-1" tabindex="0">
+      <div role="tabpanel" id="panel-opt-1" aria-labelledby="tab-opt-1" hidden>
         <section class="opt opt-editorial">
           <div class="wrap">
             <header class="opt-head">

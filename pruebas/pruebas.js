@@ -14,6 +14,31 @@
      REGISTRO DE PROPUESTAS (Agregá aquí nuevas opciones para documentarlas)
      ------------------------------------------------------------------------ */
   var OPCIONES_META = {
+    "p1": {
+      short: "P1 · Carrusel",
+      tag: "Prácticas Mobile · P1 · Carrusel de Láminas",
+      desc: "Tarjetas 4:5 con asomo de la siguiente práctica (peek) y scroll-snap suave. Luce las fotos en grande sin alargar el scroll vertical de la home."
+    },
+    "p2": {
+      short: "P2 · Visor + Índice",
+      tag: "Prácticas Mobile · P2 · Visor Vivo + Índice",
+      desc: "La traducción más fiel a desktop: foto destacada arriba con crossfade suave y debajo la lista editorial de las 7 prácticas con acceso directo."
+    },
+    "p3": {
+      short: "P3 · Acordeón",
+      tag: "Prácticas Mobile · P3 · Acordeón Visual",
+      desc: "Conserva la lista minimalista con líneas finas; la primera práctica abre desplegada y al tocar cada una se revela su foto y breve invitación."
+    },
+    "p4": {
+      short: "P4 · Miniaturas",
+      tag: "Prácticas Mobile · P4 · Lista Editorial con Miniaturas",
+      desc: "Las 7 prácticas y sus 7 fotos visibles de un vistazo sin gestos ocultos. Un solo toque lleva directo a la clase; cero fricción y máxima calma."
+    },
+    "p5": {
+      short: "P5 · Postales",
+      tag: "Prácticas Mobile · P5 · Grilla de Postales en Calma",
+      desc: "Grilla editorial de 2 columnas con aire generoso y cierre contemplativo ancho en Meditación. Equilibra protagonismo visual y recorrido corto."
+    },
     "1": {
       short: "01 · Editorial",
       tag: "Propuesta 01 · Tu idea + Neue Montreal",
@@ -103,7 +128,11 @@
   var pauseMediaBtn = $("#pauseMediaBtn");
   var jumpToAnimBtn = $("#jumpToAnimBtn");
   var siteHeader = $("#siteHeader");
-  var optKeys = Object.keys(OPCIONES_META);
+  var quickOptBtns = $$("[data-quick-opt]");
+  var pmSwitcherDesc = $("#pmSwitcherDesc");
+  var optKeys = tabs.map(function (t) {
+    return t.getAttribute("data-opt");
+  });
   var liveTimer = null;
 
   function announce(msg) {
@@ -140,8 +169,9 @@
   }
 
   function selectOption(optId, shouldScrollToStage) {
-    if (!OPCIONES_META[optId]) optId = "1";
+    if (!OPCIONES_META[optId]) optId = "p1";
     activeOpt = optId;
+    document.body.setAttribute("data-mode", /^p\d+$/.test(optId) ? "practicas-mobile" : "manifiesto");
 
     tabs.forEach(function (tab) {
       var isSelected = tab.getAttribute("data-opt") === optId;
@@ -176,7 +206,14 @@
       if (noteTag) noteTag.textContent = meta.tag;
       if (noteDesc) noteDesc.textContent = meta.desc;
       if (compactLabel) compactLabel.textContent = meta.short || "0" + optId;
+      if (pmSwitcherDesc) pmSwitcherDesc.textContent = meta.desc;
     }
+
+    quickOptBtns.forEach(function (btn) {
+      var isActive = btn.getAttribute("data-quick-opt") === optId;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
 
     syncUrl();
     refreshRevealObservers();
@@ -290,6 +327,12 @@
   contextBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       selectContext(btn.getAttribute("data-set-context"));
+    });
+  });
+
+  quickOptBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectOption(btn.getAttribute("data-quick-opt"), true);
     });
   });
 
@@ -919,12 +962,221 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. INICIALIZACIÓN DESDE LA URL (?opcion=3&pagina=astau)
+     3b. INTERACCIONES PROPUESTAS MOBILE DE PRÁCTICAS (P1, P2, P3)
+     ------------------------------------------------------------------------ */
+
+  function initMobilePracticeCarousels() {
+    $$(".pm-carousel").forEach(function (carousel) {
+      var track = $(".pm-carousel__track", carousel);
+      var slides = $$(".pm-slide", track);
+      var prevBtn = $('[data-direction="previous"]', carousel);
+      var nextBtn = $('[data-direction="next"]', carousel);
+      var markersNav = $(".pm-carousel__markers", carousel);
+      var statusEl = $(".pm-carousel__status", carousel);
+      if (!track || !slides.length) return;
+
+      var markers = [];
+      if (markersNav) {
+        markersNav.innerHTML = "";
+        slides.forEach(function (slide, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-label", slide.getAttribute("data-marker-name") || "Ir a práctica " + (idx + 1));
+          if (idx === 0) btn.setAttribute("aria-current", "true");
+          btn.addEventListener("click", function () {
+            goToSlide(idx, true);
+          });
+          markersNav.appendChild(btn);
+          markers.push(btn);
+        });
+      }
+
+      var settledIndex = 0;
+      var activeMarkerIndex = 0;
+      var pendingTarget = null;
+      var scrollRaf = false;
+      var fallbackTimer = null;
+
+      function getNearestIndex() {
+        var left = track.scrollLeft;
+        var best = 0;
+        var minDist = Infinity;
+        slides.forEach(function (slide, idx) {
+          var dist = Math.abs(slide.offsetLeft - left);
+          if (dist < minDist) {
+            minDist = dist;
+            best = idx;
+          }
+        });
+        return best;
+      }
+
+      function setActiveMarker(idx) {
+        if (idx === activeMarkerIndex) return;
+        activeMarkerIndex = idx;
+        markers.forEach(function (m, i) {
+          if (i === idx) m.setAttribute("aria-current", "true");
+          else m.removeAttribute("aria-current");
+        });
+      }
+
+      function syncControls(idx) {
+        var prevDisabled = idx <= 0;
+        var nextDisabled = idx >= slides.length - 1;
+        if (prevBtn) {
+          var prevWasFocused = document.activeElement === prevBtn;
+          prevBtn.disabled = prevDisabled;
+          if (prevDisabled && prevWasFocused && nextBtn && !nextDisabled) {
+            nextBtn.focus();
+          }
+        }
+        if (nextBtn) {
+          var nextWasFocused = document.activeElement === nextBtn;
+          nextBtn.disabled = nextDisabled;
+          if (nextDisabled && nextWasFocused && prevBtn && !prevDisabled) {
+            prevBtn.focus();
+          }
+        }
+      }
+
+      function onSettle(announceChange) {
+        var idx = getNearestIndex();
+        pendingTarget = null;
+        setActiveMarker(idx);
+        syncControls(idx);
+        if (announceChange && idx !== settledIndex && statusEl) {
+          statusEl.textContent = "Práctica " + (idx + 1) + " de " + slides.length;
+        }
+        settledIndex = idx;
+      }
+
+      function goToSlide(idx, fromControl) {
+        var target = clamp(idx, 0, slides.length - 1);
+        pendingTarget = target;
+        setActiveMarker(target);
+        track.scrollTo({
+          left: slides[target].offsetLeft,
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+        if (reduceMotion && fromControl) {
+          onSettle(true);
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          var base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+          goToSlide(base - 1, true);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          var base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+          goToSlide(base + 1, true);
+        });
+      }
+
+      track.addEventListener(
+        "scroll",
+        function () {
+          if (pendingTarget === null && !scrollRaf) {
+            scrollRaf = true;
+            window.requestAnimationFrame(function () {
+              scrollRaf = false;
+              setActiveMarker(getNearestIndex());
+            });
+          }
+          if (!("onscrollend" in window)) {
+            if (fallbackTimer) window.clearTimeout(fallbackTimer);
+            fallbackTimer = window.setTimeout(function () {
+              onSettle(true);
+            }, 140);
+          }
+        },
+        { passive: true }
+      );
+
+      if ("onscrollend" in window) {
+        track.addEventListener("scrollend", function () {
+          onSettle(true);
+        });
+      }
+
+      syncControls(0);
+    });
+  }
+
+  function initMobilePracticeViewers() {
+    $$("[data-pm-viewer]").forEach(function (viewer) {
+      var stage = $("[data-pm-stage-link]", viewer);
+      var stageImg = $("[data-pm-stage-img]", viewer);
+      var stageName = $("[data-pm-stage-name]", viewer);
+      var picks = $$(".pm-viewer__pick", viewer);
+      var swapTimer = null;
+
+      picks.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var src = btn.getAttribute("data-src");
+          var alt = btn.getAttribute("data-alt") || "";
+          var name = btn.getAttribute("data-name") || "";
+          var href = btn.getAttribute("data-href") || "../clases/";
+
+          picks.forEach(function (other) {
+            var active = other === btn;
+            other.setAttribute("aria-pressed", active ? "true" : "false");
+            if (other.parentElement) {
+              other.parentElement.classList.toggle("is-active", active);
+            }
+          });
+
+          if (stage) stage.setAttribute("href", href);
+          if (stageName) stageName.textContent = name;
+          if (!stageImg || !src || stageImg.getAttribute("src") === src) return;
+
+          if (swapTimer) window.clearTimeout(swapTimer);
+          if (reduceMotion) {
+            stageImg.setAttribute("src", src);
+            stageImg.setAttribute("alt", alt);
+            return;
+          }
+          stage.classList.add("is-swapping");
+          swapTimer = window.setTimeout(function () {
+            stageImg.setAttribute("src", src);
+            stageImg.setAttribute("alt", alt);
+            stage.classList.remove("is-swapping");
+          }, 180);
+        });
+      });
+    });
+  }
+
+  /* Fallback de exclusividad para <details name="..."> en navegadores antiguos */
+  if (typeof HTMLDetailsElement !== "undefined" && !Object.prototype.hasOwnProperty.call(HTMLDetailsElement.prototype, "name")) {
+    document.addEventListener(
+      "toggle",
+      function (ev) {
+        var details = ev.target;
+        if (!(details instanceof HTMLDetailsElement) || !details.open || !details.hasAttribute("name")) return;
+        var name = details.getAttribute("name");
+        $$('details[name="' + name + '"]').forEach(function (other) {
+          if (other !== details) other.open = false;
+        });
+      },
+      { capture: true }
+    );
+  }
+
+  initMobilePracticeCarousels();
+  initMobilePracticeViewers();
+
+  /* ------------------------------------------------------------------------
+     4. INICIALIZACIÓN DESDE LA URL (?opcion=p1&pagina=inicio)
      ------------------------------------------------------------------------ */
 
   var params = new URLSearchParams(window.location.search);
   var initialCtx = params.get("pagina") || "inicio";
-  var initialOpt = params.get("opcion") || "1";
+  var initialOpt = params.get("opcion") || "p1";
 
   selectContext(initialCtx);
   selectOption(initialOpt, false);

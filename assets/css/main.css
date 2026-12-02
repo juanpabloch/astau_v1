@@ -419,8 +419,8 @@ summary:focus:not(:focus-visible) {
   z-index: 60;
   display: flex;
   flex-direction: column;
-  padding: 0 var(--gutter) var(--s-4);
-  background: rgb(238 234 228 / 0.9);
+  padding: 0 var(--gutter) var(--s-3);
+  background: rgb(238 234 228 / 0.6);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   overflow-y: auto;
@@ -3128,7 +3128,7 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .hero__content h1,
   .page-head__title h1 {
-    padding-bottom: var(--s-2);
+    padding-bottom: var(--s-1);
   }
 
   .subnav__list {
@@ -3138,6 +3138,21 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .practice__more .link {
     width: 100%;
+  }
+
+  .sticky-scene__cta {
+    width: 100%;
+    margin-top: clamp(3.4rem, 8vw, 3.75rem);
+    display: flex;
+    justify-content: center;
+  }
+
+  .sticky-scene__cta .link {
+    width: 100%;
+  }
+
+  .practice__text {
+    margin-top: var(--s-2);
   }
 
   .terms-col .terms {

@@ -120,7 +120,7 @@
         "</svg>" +
         "<span>Agendá tu práctica</span>" +
         "</a>" +
-        "<p>Austria 2272, 1° A, Recoleta, CABA</p>" +
+        //"<p>Austria 2272, 1° A, Recoleta, CABA</p>" +
         "</div>";
 
       var mobileCta = $("[data-mobile-cta]");

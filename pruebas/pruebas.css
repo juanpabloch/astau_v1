@@ -1730,3 +1730,590 @@ body[data-context="astau"] .opt-sticky-track {
     transform: translateY(0);
   }
 }
+
+
+/* ==========================================================================
+   PROPUESTAS MOBILE · SECCIÓN PRÁCTICAS CON IMÁGENES (P1 a P5)
+   ========================================================================== */
+
+body[data-mode="practicas-mobile"] .context-bridge {
+  display: none;
+}
+
+.pm-switcher {
+  padding-block: 1.5rem;
+  background: rgb(232 227 219 / 0.85);
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.pm-switcher__inner {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.pm-switcher__head {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 44ch;
+}
+
+.pm-switcher__desc {
+  font-size: var(--fs-small);
+  color: var(--c-text);
+  line-height: 1.45;
+}
+
+.pm-switcher__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.pm-switch-btn {
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+  color: var(--c-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.pm-switch-btn:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.pm-switch-btn.is-active,
+.pm-switch-btn[aria-pressed="true"] {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-bg);
+}
+
+.pm-stage {
+  padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  background: var(--c-bg);
+}
+
+.pm-phone {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.pm-badge {
+  margin-bottom: 1.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .pm-phone {
+    max-width: 26.5rem;
+    padding: 2rem 1.35rem 2.25rem;
+    border: 1px solid rgb(192 184 177 / 0.7);
+    border-radius: 1.75rem;
+    background: var(--c-bg);
+    box-shadow: 0 24px 60px rgb(38 22 30 / 0.08);
+  }
+}
+
+.pm-foot {
+  margin-top: 2.25rem;
+}
+
+.pm-foot__btn {
+  width: 100%;
+}
+
+/* --- P1 · Carrusel de Láminas (Swipe Horizontal Suave) --- */
+
+.pm-carousel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.pm-carousel__controls {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.pm-ctrl {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  color: var(--c-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  touch-action: manipulation;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.pm-ctrl:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.pm-ctrl:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.pm-carousel__track {
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.pm-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pm-carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+.pm-slide {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+.pm-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pm-card__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.pm-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.pm-card:hover .pm-card__media img {
+  transform: scale(1.03);
+}
+
+.pm-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.pm-card__name {
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.pm-card__arrow {
+  color: var(--c-accent);
+  font-size: 1.1rem;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.pm-card:hover .pm-card__arrow {
+  transform: translateX(0.25rem);
+}
+
+.pm-carousel__markers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  margin-top: 1.15rem;
+}
+
+.pm-carousel__markers button {
+  position: relative;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 9px 6px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.pm-carousel__markers button::before {
+  content: "";
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--c-line);
+  transition: width var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.pm-carousel__markers button[aria-current="true"]::before {
+  width: 1.55rem;
+  background: var(--c-accent);
+}
+
+/* --- P2 · Visor Vivo + Índice (Espejo Desktop) --- */
+
+.pm-viewer {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.pm-viewer__stage {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.pm-viewer__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 360ms var(--ease), transform var(--t-slow) var(--ease);
+}
+
+.pm-viewer__stage.is-swapping .pm-viewer__img {
+  opacity: 0.18;
+}
+
+.pm-viewer__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 2.25rem 1.1rem 0.95rem;
+  background: linear-gradient(to top, rgb(38 22 30 / 0.72), rgb(38 22 30 / 0.18) 65%, transparent);
+  color: var(--c-bg);
+}
+
+.pm-viewer__label {
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.pm-viewer__cta {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pm-viewer__list {
+  border-top: 1px solid var(--c-line);
+}
+
+.pm-viewer__list li {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.pm-viewer__pick {
+  flex: 1;
+  min-block-size: 3.15rem;
+  padding-block: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: rgb(56 56 56 / 0.72);
+  transition: color var(--t-fast) var(--ease), padding-left var(--t-fast) var(--ease);
+}
+
+.pm-viewer__pick::before {
+  content: "";
+  width: 0;
+  height: 1px;
+  background: var(--c-accent);
+  transition: width var(--t-fast) var(--ease);
+}
+
+.pm-viewer__list li.is-active .pm-viewer__pick {
+  color: var(--c-accent);
+}
+
+.pm-viewer__list li.is-active .pm-viewer__pick::before {
+  width: 1.1rem;
+}
+
+.pm-viewer__go {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-muted);
+  transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.pm-viewer__list li.is-active .pm-viewer__go,
+.pm-viewer__go:hover {
+  color: var(--c-accent);
+  transform: translateX(0.2rem);
+}
+
+/* --- P3 · Acordeón Visual (Desplegable Orgánico Nativo) --- */
+
+.pm-accordion {
+  border-top: 1px solid var(--c-line);
+}
+
+.pm-accordion details {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.pm-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 3.5rem;
+  padding-block: 0.9rem;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.pm-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.pm-accordion summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--c-accent);
+}
+
+.pm-accordion details[open] > summary {
+  color: var(--c-accent);
+}
+
+.pm-accordion details[open] > summary::after {
+  rotate: 45deg;
+}
+
+.pm-accordion__name {
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.pm-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.pm-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pm-accordion summary::after {
+    transition: rotate var(--t-fast) var(--ease);
+  }
+
+  .pm-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 380ms;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+}
+
+.pm-accordion__body {
+  display: grid;
+  gap: 0.85rem;
+  padding-bottom: 1.45rem;
+}
+
+.pm-accordion__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--radius) * 0.75);
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.pm-accordion__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pm-accordion__desc {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--c-text);
+  text-wrap: pretty;
+}
+
+.pm-accordion__link {
+  justify-self: start;
+  padding-block: 0.35rem;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+/* --- P4 · Lista Editorial con Miniaturas (1-Tap) --- */
+
+.pm-thumbs {
+  border-top: 1px solid var(--c-line);
+}
+
+.pm-thumb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--c-line);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.pm-thumb-row:hover {
+  color: var(--c-accent);
+}
+
+.pm-thumb-row__copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pm-thumb-row__name {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.pm-thumb-row__sub {
+  font-size: 0.82rem;
+  color: var(--c-muted);
+  letter-spacing: 0.02em;
+}
+
+.pm-thumb-row__img {
+  width: 4.5rem;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius) * 0.55);
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.pm-thumb-row__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.pm-thumb-row:hover .pm-thumb-row__img img {
+  transform: scale(1.05);
+}
+
+/* --- P5 · Grilla de Postales en Calma (2 Columnas + Cierre Ancho) --- */
+
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 0.9rem;
+}
+
+.pm-tile {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pm-tile__media {
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius) * 0.65);
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.pm-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.pm-tile:hover .pm-tile__media img {
+  transform: scale(1.04);
+}
+
+.pm-tile__name {
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--c-line);
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.pm-tile:hover .pm-tile__name {
+  color: var(--c-accent);
+  border-bottom-color: var(--c-accent);
+}
+
+.pm-tile--wide {
+  grid-column: 1 / -1;
+}
+
+.pm-tile--wide .pm-tile__media {
+  aspect-ratio: 16 / 10;
+}
