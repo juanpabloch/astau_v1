@@ -240,7 +240,7 @@ summary:focus:not(:focus-visible) {
 
 .lead {
   font-size: var(--fs-lead);
-  line-height: 1.5;
+  line-height: 1.1;
 }
 
 .prose {
@@ -1465,7 +1465,8 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   grid-row: 1;
   align-self: end;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--c-text);
+  border-bottom: 1px solid var(--c-accent);
+  color: var(--c-accent);
   font-size: var(--fs-label);
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -1473,8 +1474,8 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 }
 
 .day.is-today .day__name {
-  border-bottom-color: var(--c-accent);
-  color: var(--c-accent);
+  border-bottom-color: var(--c-text);
+  color: var(--c-text-days);
 }
 
 .day.is-today .day__name::after {
@@ -1707,6 +1708,8 @@ html:not(.js) .sched__scrollbar {
   gap: 1.1rem;
   padding-top: calc(1.1rem + 0.44 * (clamp(1.25rem, 2vw, 1.625rem) - var(--fs-body)));
   border-top: 1px solid var(--c-text);
+  font-size: var(--fs-small);
+  font-weight: 240;
 }
 
 /* Preguntas */
@@ -1884,7 +1887,9 @@ html:not(.js) .sched__scrollbar {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
+  text-transform: uppercase;
   opacity: 0;
   pointer-events: none;
   transform: translateY(1.75rem);
@@ -1897,36 +1902,41 @@ html:not(.js) .sched__scrollbar {
 }
 
 .sticky-scene__world {
-  font-size: clamp(1.18rem, 2.1vw, 1.75rem);
+  font-size: clamp(1.18rem, 2vw, 1.4rem);
   font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: 0.18em;
   color: var(--c-muted);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .sticky-scene__practice {
-  font-size: clamp(2.25rem, 5.5vw, 4.85rem);
-  font-weight: 380;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 540;
+  line-height: 1.28;
+  letter-spacing: 0.2em;
   color: var(--c-text);
-  max-width: 18ch;
+  max-width: 22ch;
   text-wrap: balance;
 }
 
 .sticky-scene__practice--closing {
-  font-size: clamp(1.9rem, 4.2vw, 3.75rem);
-  max-width: 21ch;
+  max-width: 30ch;
 }
 
 .sticky-scene__practice--astau {
-  font-size: clamp(1.68rem, 3.4vw, 3.05rem);
-  line-height: 1.1;
-  max-width: 25ch;
+  font-size: clamp(1.9rem, 2.4vw, 2.2rem);
+  font-weight: 540;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  color: var(--c-text);
+  max-width: 38ch;
+  text-wrap: balance;
 }
 
 .sticky-scene__practice em {
-  font-style: italic;
-  font-weight: 520;
+  font-style: normal;
+  font-weight: 540;
   color: var(--c-accent);
 }
 
@@ -2486,9 +2496,13 @@ html:not(.js) .sticky-scene__slide {
   border-radius: calc(var(--radius) * 0.5);
 }
 
+.guide-card__media img {
+  transition: transform 2300ms var(--ease);
+}
+
 .guide-card__btn:hover .guide-card__media img,
 .guide-card__btn:focus-visible .guide-card__media img {
-  transform: scale(1.03);
+  transform: scale(1.1);
 }
 
 .guide-card__info {
@@ -2546,8 +2560,8 @@ html:not(.js) .sticky-scene__slide {
 /* Modal de guías */
 
 .guide-modal {
-  width: min(60rem, calc(100% - 2 * var(--gutter)));
-  max-height: min(88dvh, 45rem);
+  width: min(63rem, calc(100% - 2 * var(--gutter)));
+  max-height: min(88dvh, 46.5rem);
   margin: auto;
   padding: 0;
   border: 1px solid var(--c-line);
@@ -2680,6 +2694,7 @@ html:not(.js) .sticky-scene__slide {
 
 .guide-modal__copy {
   min-width: 0;
+  margin-top: 1rem;
 }
 
 .guide-modal__title {
@@ -2704,6 +2719,7 @@ html:not(.js) .sticky-scene__slide {
   hyphens: auto;
   -webkit-hyphens: auto;
   overflow-wrap: break-word;
+  padding-right: 1.4rem;
 }
 
 .guide-modal .guide__bio > * + * {
@@ -2711,25 +2727,29 @@ html:not(.js) .sticky-scene__slide {
 }
 
 @media (min-width: 48rem) {
+  .guide-modal {
+    height: min(88dvh, 46.5rem);
+  }
+
   .guide-modal[open] {
     overflow: hidden;
   }
 
   .guide-modal__inner {
     box-sizing: border-box;
-    max-height: calc(min(88dvh, 45rem) - 2px);
-    grid-template-columns: minmax(17.5rem, 42%) minmax(0, 1fr);
+    height: 100%;
+    grid-template-columns: minmax(18rem, 45%) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
-    column-gap: clamp(1.75rem, 3vw, 2.75rem);
+    column-gap: clamp(1.75rem, 3.2vw, 3rem);
     row-gap: 0;
-    align-items: center;
-    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    align-items: stretch;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
   }
 
   .guide-modal__close {
     position: absolute;
-    top: calc(clamp(1.5rem, 2.6vw, 2.25rem) + 0.25rem + (clamp(1.68rem, 2.6vw, 2.375rem) * 1.08 - 2.25rem) / 2);
-    right: calc(clamp(1.5rem, 2.6vw, 2.25rem) + 1.65rem);
+    top: clamp(1.15rem, 2vw, 1.65rem);
+    right: clamp(1.5rem, 2.5vw, 2.25rem);
     z-index: 4;
   }
 
@@ -2739,7 +2759,6 @@ html:not(.js) .sticky-scene__slide {
     width: 100%;
     max-width: none;
     height: 100%;
-    max-height: calc(min(88dvh, 45rem) - 2 * clamp(1.5rem, 2.6vw, 2.25rem));
     min-height: 0;
     aspect-ratio: auto;
     margin-inline: 0;
@@ -2757,19 +2776,37 @@ html:not(.js) .sticky-scene__slide {
   .guide-modal__copy {
     grid-column: 2;
     grid-row: 1;
-    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     min-height: 0;
-    max-height: calc(min(88dvh, 45rem) - 2 * clamp(1.5rem, 2.6vw, 2.25rem));
+    margin-top: 0;
+    padding-top: min(clamp(2rem, 14vw, 10rem), 21dvh);
+    overflow: hidden;
+  }
+
+  .guide-modal__title {
+    flex: none;
+    padding-right: 1rem;
+  }
+
+  .guide-modal .guide__tags {
+    flex: none;
+  }
+
+  .guide-modal .guide__bio {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    margin-top: 0;
+    padding-top: var(--s-3);
+    padding-right: 1.4rem;
+    padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--c-line) transparent;
-    padding-right: 0.5rem;
-    padding-block: 0.25rem;
-  }
-
-  .guide-modal__title {
-    padding-right: 4.25rem;
   }
 }
 
@@ -3660,6 +3697,8 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   a:hover .media img,
   .media--zoom:hover img,
+  .guide-card__btn:hover .guide-card__media img,
+  .guide-card__btn:focus-visible .guide-card__media img,
   .index__link:hover .index__name {
     transform: none;
   }
