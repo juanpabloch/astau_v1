@@ -522,6 +522,150 @@
     });
   }
 
+  function initIndexCarousel() {
+    var root = $("[data-index-carousel]");
+    if (!root) return;
+
+    var track = $(".index", root);
+    var slides = $$(".index__item", track);
+    var prevBtn = $('[data-direction="previous"]', root);
+    var nextBtn = $('[data-direction="next"]', root);
+    var markersNav = $(".index__markers", root);
+    var statusEl = $(".index__status", root);
+    if (!track || !slides.length) return;
+
+    var markers = [];
+    if (markersNav) {
+      markersNav.replaceChildren();
+      slides.forEach(function (slide, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", slide.getAttribute("data-marker-name") || "Ir a práctica " + (idx + 1));
+        if (idx === 0) btn.setAttribute("aria-current", "true");
+        btn.addEventListener("click", function () {
+          goToSlide(idx, true);
+        });
+        markersNav.appendChild(btn);
+        markers.push(btn);
+      });
+    }
+
+    var settledIndex = 0;
+    var activeMarkerIndex = 0;
+    var pendingTarget = null;
+    var scrollRaf = false;
+    var fallbackTimer = null;
+
+    function getNearestIndex() {
+      var left = track.scrollLeft;
+      var best = 0;
+      var minDist = Infinity;
+      slides.forEach(function (slide, idx) {
+        var dist = Math.abs(slide.offsetLeft - left);
+        if (dist < minDist) {
+          minDist = dist;
+          best = idx;
+        }
+      });
+      return best;
+    }
+
+    function setActiveMarker(idx) {
+      if (idx === activeMarkerIndex) return;
+      activeMarkerIndex = idx;
+      markers.forEach(function (m, i) {
+        if (i === idx) m.setAttribute("aria-current", "true");
+        else m.removeAttribute("aria-current");
+      });
+    }
+
+    function syncControls(idx) {
+      var prevDisabled = idx <= 0;
+      var nextDisabled = idx >= slides.length - 1;
+      if (prevBtn) {
+        var prevFocused = document.activeElement === prevBtn;
+        prevBtn.disabled = prevDisabled;
+        if (prevDisabled && prevFocused && nextBtn && !nextDisabled) {
+          nextBtn.focus();
+        }
+      }
+      if (nextBtn) {
+        var nextFocused = document.activeElement === nextBtn;
+        nextBtn.disabled = nextDisabled;
+        if (nextDisabled && nextFocused && prevBtn && !prevDisabled) {
+          prevBtn.focus();
+        }
+      }
+    }
+
+    function onSettle(announceChange) {
+      var idx = getNearestIndex();
+      pendingTarget = null;
+      setActiveMarker(idx);
+      syncControls(idx);
+      if (announceChange && idx !== settledIndex && statusEl) {
+        statusEl.textContent = "Práctica " + (idx + 1) + " de " + slides.length;
+      }
+      settledIndex = idx;
+    }
+
+    function goToSlide(idx, fromControl) {
+      var target = Math.max(0, Math.min(slides.length - 1, idx));
+      pendingTarget = target;
+      setActiveMarker(target);
+      track.scrollTo({
+        left: slides[target].offsetLeft,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+      if (reduceMotion && fromControl) {
+        onSettle(true);
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        var base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+        goToSlide(base - 1, true);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        var base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+        goToSlide(base + 1, true);
+      });
+    }
+
+    track.addEventListener(
+      "scroll",
+      function () {
+        if (desktop.matches) return;
+        if (pendingTarget === null && !scrollRaf) {
+          scrollRaf = true;
+          window.requestAnimationFrame(function () {
+            scrollRaf = false;
+            setActiveMarker(getNearestIndex());
+          });
+        }
+        if (!("onscrollend" in window)) {
+          if (fallbackTimer) window.clearTimeout(fallbackTimer);
+          fallbackTimer = window.setTimeout(function () {
+            onSettle(true);
+          }, 140);
+        }
+      },
+      { passive: true }
+    );
+
+    if ("onscrollend" in window) {
+      track.addEventListener("scrollend", function () {
+        if (!desktop.matches) onSettle(true);
+      });
+    }
+
+    syncControls(0);
+  }
+
   /* 6. Horarios y abonos (JSON + interacción) ---------------------------- */
 
   var DIAS_META = [
@@ -2617,6 +2761,7 @@
   initManifesto();
   initReveal();
   initIndexPreview();
+  initIndexCarousel();
   initSchedule();
   initFaq();
   initGuideModals();

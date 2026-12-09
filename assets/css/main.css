@@ -1220,45 +1220,123 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   max-width: 24ch;
 }
 
+.index__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.index__ctrl {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  color: var(--c-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  touch-action: manipulation;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.index__ctrl:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.index__ctrl:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
 .index {
-  border-top: 1px solid var(--c-line);
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.index::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .index {
+    scroll-behavior: smooth;
+  }
+}
+
+.index__item {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .index__item {
+    flex: 0 0 46%;
+  }
 }
 
 .index__link {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--s-2);
-  align-items: baseline;
-  padding-block: clamp(1.1rem, 2.2vw, 1.75rem);
-  border-bottom: 1px solid var(--c-line);
+  gap: 0.85rem;
   transition: color var(--t-fast) var(--ease);
 }
 
-.index__link:has(.index__num) {
-  grid-template-columns: 2.25rem minmax(0, 1fr);
+.index__thumb {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--c-surface);
 }
 
-.index__num {
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+.index__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.index__link:hover .index__thumb img,
+.index__link:focus-visible .index__thumb img {
+  transform: scale(1.03);
+}
+
+.index__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--c-line);
 }
 
 .index__name {
-  font-size: clamp(1.625rem, 3.4vw, 3rem);
+  font-size: 1.35rem;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
   transition: transform var(--t-fast) var(--ease);
 }
 
-.index__meta {
-  grid-column: 1 / -1;
-  margin-top: 0.35rem;
-  font-size: var(--fs-small);
+.index__arrow {
+  color: var(--c-accent);
+  font-size: 1.1rem;
+  flex: none;
+  transition: transform var(--t-fast) var(--ease);
 }
 
-.index__link:has(.index__num) .index__meta {
-  grid-column: 2;
+.index__link:hover .index__arrow,
+.index__link:focus-visible .index__arrow {
+  transform: translateX(0.25rem);
 }
 
 .index__link:hover,
@@ -1266,9 +1344,44 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   color: var(--c-accent);
 }
 
-.index__link:hover .index__name,
-.index__link:focus-visible .index__name {
-  transform: translateX(0.75rem);
+.index__markers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  margin-top: 1.15rem;
+}
+
+.index__markers button {
+  position: relative;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 9px 6px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.index__markers button::before {
+  content: "";
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--c-line);
+  transition: width var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.index__markers button[aria-current="true"]::before {
+  width: 1.55rem;
+  background: var(--c-accent);
+}
+
+html:not(.js) .index__controls,
+html:not(.js) .index__markers {
+  display: none;
 }
 
 .index__preview {
@@ -1277,6 +1390,12 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 
 .index__foot {
   margin-top: var(--s-4);
+}
+
+@media (max-width: 63.99rem) {
+  .index__foot .link {
+    width: 100%;
+  }
 }
 
 .team-teaser__head {
@@ -1942,6 +2061,34 @@ html:not(.js) .sched__scrollbar {
 
 .sticky-scene__cta {
   margin-top: 2.25rem;
+}
+
+@media (max-width: 47.99rem) {
+  .sticky-scene__world {
+    font-size: clamp(0.8125rem, 3.2vw, 1rem);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.7rem;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  .sticky-scene__practice {
+    font-size: clamp(1.28rem, 5.3vw, 1.75rem);
+    line-height: 1.38;
+    letter-spacing: 0.13em;
+    max-width: 25ch;
+  }
+
+  .sticky-scene__practice--closing {
+    max-width: 26ch;
+  }
+
+  .sticky-scene__practice--astau {
+    font-size: clamp(1.125rem, 4.6vw, 1.45rem);
+    line-height: 1.52;
+    letter-spacing: 0.13em;
+    max-width: 30ch;
+  }
 }
 
 html:not(.js) .sticky-scene {
@@ -3179,13 +3326,14 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .sticky-scene__cta {
     width: 100%;
-    margin-top: clamp(3.4rem, 8vw, 3.75rem);
+    margin-top: clamp(1.75rem, 5vw, 2.25rem);
     display: flex;
     justify-content: center;
   }
 
   .sticky-scene__cta .link {
-    width: 100%;
+    width: auto;
+    min-width: 13rem;
   }
 
   .practice__text {
@@ -3309,8 +3457,25 @@ body[data-page="astau"] .footer .site-footer__bottom {
     display: contents;
   }
 
+  .index__controls,
+  .index__thumb,
+  .index__arrow,
+  .index__markers,
+  .index__status {
+    display: none;
+  }
+
   .index-col > .index {
     grid-column: 1 / span 7;
+    display: block;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .index__item {
+    flex: none;
   }
 
   .index-col > .index__foot {
@@ -3320,6 +3485,25 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .index__link {
     grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-2);
+    row-gap: 0;
+    align-items: baseline;
+    padding-block: clamp(1.1rem, 2.2vw, 1.75rem);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .index__row {
+    display: contents;
+  }
+
+  .index__name {
+    font-size: clamp(1.625rem, 3.4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .index__link:hover .index__name,
+  .index__link:focus-visible .index__name {
+    transform: translateX(0.75rem);
   }
 
   .index__link:has(.index__num) {
@@ -3713,6 +3897,8 @@ body[data-page="astau"] .footer .site-footer__bottom {
   .sched__hint,
   .sched__scrollbar,
   .sched__actions,
+  .index__controls,
+  .index__markers,
   .tabs {
     display: none !important;
   }
