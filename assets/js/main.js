@@ -33,7 +33,7 @@
       "https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU.";
 
     var navItems = [
-      { id: "inicio", label: "Inicio", href: homeHref },
+      // { id: "inicio", label: "Inicio", href: homeHref },
       { id: "clases", label: "Clases", href: root + "clases/" },
       { id: "astau", label: "Astau", href: root + "astau/" },
       { id: "contacto", label: "Contacto", href: "#contacto" }
@@ -179,7 +179,7 @@
         '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>' +
         '<path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>' +
         "</svg>" +
-        "<span>WhatsApp +54 9 11 3704 2408</span>" +
+        "<span>+54 9 11 3704 2408</span>" +
         "</a></p>" +
         '<p><a href="https://www.instagram.com/astau.yogastudio/" target="_blank" rel="noopener" data-track="clic_instagram">' +
         '<svg class="footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -199,8 +199,8 @@
         "</div>" +
         "</div>" +
         '<div class="site-footer__bottom">' +
-        "<p>© 2026 ASTAU Yoga Studio · Recoleta, Buenos Aires.</p>" +
-        '<p class="site-footer__mantra">Menos escuela, más experiencia · Menos doctrina, más exploración · Menos autoridad, más guía.</p>' +
+        "<p>© 2026 ASTAU Yoga Studio · Recoleta, Buenos Aires.</p>"
+        //'<p class="site-footer__mantra">Menos escuela, más experiencia · Menos doctrina, más exploración · Menos autoridad, más guía.</p>' +
         "</div>" +
         "</div>";
     }
@@ -1069,7 +1069,7 @@
 
       ctx.fillStyle = "#7d776f";
       ctx.font = "400 15px " + font;
-      ctx.fillText("Austria 2272, 1° A, Recoleta, CABA · WhatsApp +54 9 11 3704 2408 · @astau.yogastudio", padX, height - 52);
+      ctx.fillText("Austria 2272, 1° A, Recoleta, CABA · +54 9 11 3704 2408 · @astau.yogastudio", padX, height - 52);
 
       var url = canvas.toDataURL("image/png");
       var link = document.createElement("a");

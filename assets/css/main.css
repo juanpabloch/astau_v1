@@ -1082,7 +1082,7 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 .hero__content h1{
   font-size: clamp(1.7rem, 5vw, 4rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.12;
 }
 
 .hero__lead {
@@ -1690,7 +1690,7 @@ html:not(.js) .index__markers {
 }
 
 .slot__name {
-  font-size: 1.0625rem;
+  font-size: 1.1625rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.22;
@@ -2046,8 +2046,8 @@ html:not(.js) .sched__scrollbar {
 }
 
 .sticky-scene__practice {
-  font-size: clamp(1.9rem, 3.4vw, 3rem);
-  font-weight: 540;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-weight: 680;
   line-height: 1.28;
   letter-spacing: 0.2em;
   color: var(--c-text);
@@ -2071,7 +2071,7 @@ html:not(.js) .sched__scrollbar {
 
 .sticky-scene__practice em {
   font-style: normal;
-  font-weight: 540;
+  font-weight: 680;
   color: var(--c-accent);
 }
 
@@ -3734,7 +3734,7 @@ body[data-page="astau"] .footer .site-footer__bottom {
   }
 
   .slot__name {
-    font-size: 1.1875rem;
+    font-size: 1.28rem;
   }
 
   .slot__cta {

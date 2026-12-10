@@ -21,7 +21,7 @@
         "nombre": "Hatha Yoga",
         "inicio": "17:00",
         "fin": "18:00",
-        "guia": "Jésica"
+        "guia": "Jesica"
       },
       {
         "dia": "lunes",
@@ -47,7 +47,7 @@
         "nombre": "Hatha Yoga",
         "inicio": "11:00",
         "fin": "12:00",
-        "guia": "Jésica"
+        "guia": "Jesica"
       },
       {
         "dia": "martes",
@@ -55,7 +55,7 @@
         "nombre": "Yoga & Embarazo",
         "inicio": "17:00",
         "fin": "18:00",
-        "guia": "Jésica"
+        "guia": "Jesica"
       },
       {
         "dia": "martes",
@@ -81,7 +81,7 @@
         "nombre": "Yoga & Embarazo",
         "inicio": "11:00",
         "fin": "12:00",
-        "guia": "Jésica"
+        "guia": "Jesica"
       },
       {
         "dia": "miercoles",
@@ -106,7 +106,7 @@
         "nombre": "Hatha Yoga",
         "inicio": "11:00",
         "fin": "12:00",
-        "guia": "Jésica"
+        "guia": "Jesica"
       },
       {
         "dia": "jueves",
@@ -114,15 +114,15 @@
         "nombre": "Yoga & Maternidad",
         "inicio": "15:30",
         "fin": "16:30",
-        "guia": "Jésica"
+        "guia": "Jesica"
       },
       {
         "dia": "jueves",
         "practica": "yoga-maternidad",
-        "nombre": "Yoga & Maternidad",
+        "nombre": "Yoga & Embarazo",
         "inicio": "17:00",
         "fin": "18:00",
-        "guia": "Jésica"
+        "guia": "Jesica"
       },
       {
         "dia": "jueves",
@@ -185,7 +185,7 @@
         }
       ],
       "descripcion": [
-        "Las clases de meditación se dictan dos veces al mes, los días miércoles y viernes, y están bonificadas para todos los practicantes de ASTAU.",
+        "Las clases de meditación se dictan dos veces al mes, los días miércoles y viernes, y están bonificadas para todos los practicantes de ASTAU con abono mensual.",
         "Las fechas programadas se informan al inicio de cada mes."
       ],
       "cta": {
@@ -207,7 +207,7 @@
     "meditacion": [
       { "plan": "1 clase", "precio": "$15.000" }
     ],
-    "notaMeditacion": "Bonificada para todos los practicantes de ASTAU.",
+    "notaMeditacion": "Bonificada para todos los practicantes de ASTAU con abono mensual.",
     "condiciones": [
       "Las clases se abonan entre el 1 y el 10 de cada mes.",
       "Los abonos tienen vigencia mensual y las clases deben realizarse dentro del mes calendario correspondiente. No son acumulables ni transferibles al mes siguiente.",
