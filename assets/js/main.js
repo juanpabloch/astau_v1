@@ -666,7 +666,7 @@
     syncControls(0);
   }
 
-  /* 6. Horarios y abonos (JSON + interacción) ---------------------------- */
+  /* 6. Horarios (JSON + interacción) ------------------------------------- */
 
   var DIAS_META = [
     { id: "lunes", label: "Lunes", lower: "lunes" },
@@ -708,6 +708,72 @@
     return "noche";
   }
 
+  function timeToMinutes(hora) {
+    var parts = String(hora || "0:0").split(":");
+    return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+  }
+
+  function assignBandSlotRows(yogaItems) {
+    var bandRowCounts = {};
+    BANDAS_META.forEach(function (banda) {
+      var items = yogaItems
+        .filter(function (item) {
+          return getBandForTime(item.inicio, item.banda) === banda.id;
+        })
+        .slice()
+        .sort(function (a, b) {
+          return timeToMinutes(a.inicio) - timeToMinutes(b.inicio);
+        });
+
+      var clusters = [];
+      items.forEach(function (item) {
+        var startMin = timeToMinutes(item.inicio);
+        var placed = false;
+
+        for (var i = 0; i < clusters.length; i++) {
+          if (clusters[i].exactTimes[item.inicio] && !clusters[i].days[item.dia]) {
+            clusters[i].days[item.dia] = true;
+            item._slotRow = i + 1;
+            placed = true;
+            break;
+          }
+        }
+        if (placed) return;
+
+        var prevMaxRowForDay = 0;
+        clusters.forEach(function (cl, idx) {
+          if (cl.days[item.dia]) prevMaxRowForDay = idx + 1;
+        });
+
+        for (var j = prevMaxRowForDay; j < clusters.length; j++) {
+          var cl = clusters[j];
+          if (!cl.days[item.dia] && Math.abs(startMin - cl.anchorMin) <= 60) {
+            cl.days[item.dia] = true;
+            cl.exactTimes[item.inicio] = true;
+            item._slotRow = j + 1;
+            placed = true;
+            break;
+          }
+        }
+
+        if (!placed) {
+          var newCluster = {
+            anchorMin: startMin,
+            exactTimes: {},
+            days: {}
+          };
+          newCluster.exactTimes[item.inicio] = true;
+          newCluster.days[item.dia] = true;
+          clusters.push(newCluster);
+          item._slotRow = clusters.length;
+        }
+      });
+
+      bandRowCounts[banda.id] = Math.max(1, clusters.length);
+    });
+    return bandRowCounts;
+  }
+
   function renderHorarios(data, ui) {
     if (!data || !data.horarios || !ui) return;
     var whatsapp = data.whatsapp || "5491137042408";
@@ -716,6 +782,13 @@
 
     if (sched && Array.isArray(horarios.yoga)) {
       sched.replaceChildren();
+      var bandRowCounts = assignBandSlotRows(horarios.yoga);
+      var nextGridRow = 2;
+      BANDAS_META.forEach(function (banda) {
+        var span = bandRowCounts[banda.id] || 1;
+        sched.style.setProperty("--row-" + banda.id, nextGridRow + " / span " + span);
+        nextGridRow += span;
+      });
 
       DIAS_META.forEach(function (diaMeta) {
         var daySection = el("section", "day");
@@ -756,6 +829,7 @@
             var li = el("li", "slot");
             li.setAttribute("data-practica", item.practica);
             li.setAttribute("data-hora", item.inicio);
+            li.style.setProperty("--slot-row", String(item._slotRow || 1));
 
             var msg = "Hola, quiero consultar por " + nombre + ", " + diaMeta.lower + " " + item.inicio + ".";
             var a = el("a", "slot__link");
@@ -855,59 +929,6 @@
     }
   }
 
-  function renderAbonos(data) {
-    if (!data || !data.abonos) return;
-    var abonosSection = $("#abonos");
-    if (!abonosSection) return;
-    var abonos = data.abonos;
-
-    var pricesCol = $(".prices-col", abonosSection);
-    if (pricesCol) {
-      pricesCol.replaceChildren();
-      if (Array.isArray(abonos.yoga) && abonos.yoga.length) {
-        pricesCol.appendChild(el("h3", "label prices__title", "Yoga"));
-        var dlYoga = el("dl", "prices");
-        abonos.yoga.forEach(function (row) {
-          var div = el("div");
-          div.appendChild(el("dt", "", row.plan));
-          div.appendChild(el("dd", "", row.precio));
-          dlYoga.appendChild(div);
-        });
-        pricesCol.appendChild(dlYoga);
-      }
-
-      if (Array.isArray(abonos.meditacion) && abonos.meditacion.length) {
-        pricesCol.appendChild(el("h3", "label prices__title", "Meditación"));
-        var dlMed = el("dl", "prices");
-        abonos.meditacion.forEach(function (row) {
-          var div = el("div");
-          div.appendChild(el("dt", "", row.plan));
-          div.appendChild(el("dd", "", row.precio));
-          dlMed.appendChild(div);
-        });
-        pricesCol.appendChild(dlMed);
-      }
-
-      if (abonos.notaMeditacion) {
-        pricesCol.appendChild(el("p", "prices__note", abonos.notaMeditacion));
-      }
-      if (abonos.actualizado) {
-        pricesCol.appendChild(el("p", "prices__note", "Precios actualizados: " + abonos.actualizado + "."));
-      }
-    }
-
-    var termsCol = $(".terms-col", abonosSection);
-    if (termsCol && Array.isArray(abonos.condiciones)) {
-      termsCol.replaceChildren();
-      termsCol.appendChild(el("h3", "label prices__title", "Condiciones"));
-      var ulTerms = el("ul", "terms");
-      abonos.condiciones.forEach(function (cond) {
-        ulTerms.appendChild(el("li", "", cond));
-      });
-      termsCol.appendChild(ulTerms);
-    }
-  }
-
   function downloadScheduleImage(ui, data) {
     if (data && data.horarios && data.horarios.archivoDescarga) {
       var directLink = document.createElement("a");
@@ -924,7 +945,7 @@
     try {
       var canvas = document.createElement("canvas");
       var width = 1600;
-      var height = 1080;
+      var height = 1180;
       canvas.width = width;
       canvas.height = height;
       var ctx = canvas.getContext("2d");
@@ -964,13 +985,37 @@
         ctx.textAlign = "left";
       }
 
-      /* Grilla de 6 días */
+      /* Grilla de 6 días alineada por fila horaria */
       var dayEls = $$(".sched .day", ui);
       var cols = Math.max(dayEls.length, 1);
       var colGap = 18;
       var gridTop = padY + 116;
       var colW = (width - padX * 2 - colGap * (cols - 1)) / cols;
       var maxY = gridTop;
+      var rowH = 118;
+      var rowGapPx = 12;
+      var bandGapPx = 18;
+
+      var bandMaxRows = { manana: 1, tarde: 1, noche: 1 };
+      dayEls.forEach(function (dayEl) {
+        BANDAS_META.forEach(function (b) {
+          var bandEl = $('.band[data-banda="' + b.id + '"]', dayEl);
+          if (!bandEl) return;
+          $$(".slot", bandEl).forEach(function (s, idx) {
+            var r = parseInt(s.style.getPropertyValue("--slot-row"), 10) || idx + 1;
+            if (r > bandMaxRows[b.id]) bandMaxRows[b.id] = r;
+          });
+        });
+      });
+
+      var bandTopOffsets = {};
+      var runningY = gridTop + 44;
+      BANDAS_META.forEach(function (b, bIdx) {
+        if (bIdx > 0) runningY += bandGapPx;
+        bandTopOffsets[b.id] = runningY;
+        runningY += bandMaxRows[b.id] * (rowH + rowGapPx) - rowGapPx;
+      });
+      maxY = runningY;
 
       dayEls.forEach(function (dayEl, idx) {
         var x = padX + idx * (colW + colGap);
@@ -987,45 +1032,45 @@
         ctx.lineTo(x + colW, gridTop + 28);
         ctx.stroke();
 
-        var y = gridTop + 44;
-        var slotEls = $$(".slot", dayEl);
-        slotEls.forEach(function (slotEl) {
-          var timeTxt = ($(".slot__time", slotEl) ? $(".slot__time", slotEl).textContent : "").trim();
-          var nameTxt = ($(".slot__name", slotEl) ? $(".slot__name", slotEl).textContent : "").trim();
-          var infoTxt = ($(".slot__info", slotEl) ? $(".slot__info", slotEl).textContent : "").trim();
-          var noteTxt = ($(".slot__note", slotEl) ? $(".slot__note", slotEl).textContent : "").trim();
-          var cardH = noteTxt ? 128 : 104;
+        BANDAS_META.forEach(function (b) {
+          var bandEl = $('.band[data-banda="' + b.id + '"]', dayEl);
+          if (!bandEl) return;
+          $$(".slot", bandEl).forEach(function (slotEl, sIdx) {
+            var r = parseInt(slotEl.style.getPropertyValue("--slot-row"), 10) || sIdx + 1;
+            var y = bandTopOffsets[b.id] + (r - 1) * (rowH + rowGapPx);
+            var timeTxt = ($(".slot__time", slotEl) ? $(".slot__time", slotEl).textContent : "").trim();
+            var nameTxt = ($(".slot__name", slotEl) ? $(".slot__name", slotEl).textContent : "").trim();
+            var infoTxt = ($(".slot__info", slotEl) ? $(".slot__info", slotEl).textContent : "").trim();
+            var noteTxt = ($(".slot__note", slotEl) ? $(".slot__note", slotEl).textContent : "").trim();
+            var cardH = rowH;
 
-          ctx.fillStyle = "#f7f4ef";
-          ctx.fillRect(x, y, colW, cardH);
-          ctx.strokeStyle = "#d4cdc4";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(x + 0.5, y + 0.5, colW - 1, cardH - 1);
+            ctx.fillStyle = "#f7f4ef";
+            ctx.fillRect(x, y, colW, cardH);
+            ctx.strokeStyle = "#d4cdc4";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + 0.5, y + 0.5, colW - 1, cardH - 1);
 
-          ctx.fillStyle = "#7d776f";
-          ctx.font = "500 15px " + font;
-          ctx.fillText(timeTxt, x + 14, y + 28);
-
-          ctx.fillStyle = "#383838";
-          ctx.font = "500 19px " + font;
-          ctx.fillText(nameTxt, x + 14, y + 58);
-
-          if (infoTxt) {
-            ctx.fillStyle = "#5b2e44";
-            ctx.font = "400 15px " + font;
-            ctx.fillText(infoTxt, x + 14, y + 84);
-          }
-
-          if (noteTxt) {
             ctx.fillStyle = "#7d776f";
-            ctx.font = "400 13px " + font;
-            ctx.fillText(noteTxt, x + 14, y + 108);
-          }
+            ctx.font = "500 15px " + font;
+            ctx.fillText(timeTxt, x + 14, y + 26);
 
-          y += cardH + 14;
+            ctx.fillStyle = "#383838";
+            ctx.font = "500 18px " + font;
+            ctx.fillText(nameTxt, x + 14, y + 54);
+
+            if (infoTxt) {
+              ctx.fillStyle = "#5b2e44";
+              ctx.font = "400 15px " + font;
+              ctx.fillText(infoTxt, x + 14, y + 80);
+            }
+
+            if (noteTxt) {
+              ctx.fillStyle = "#7d776f";
+              ctx.font = "400 13px " + font;
+              ctx.fillText(noteTxt, x + 14, y + 103);
+            }
+          });
         });
-
-        if (y > maxY) maxY = y;
       });
 
       /* Meditación */
@@ -1256,7 +1301,6 @@
       })
       .then(function (data) {
         renderHorarios(data, ui);
-        renderAbonos(data);
         setupScheduleUI(ui, data);
       })
       .catch(function () {
@@ -1482,8 +1526,20 @@
   }
 
   function initGuideModals() {
+    var RETURN_KEY = "astau_return_practicas";
+
+    document.addEventListener("click", function (event) {
+      var guideLink = event.target.closest('.practice .meta a[href*="astau/#"]');
+      if (!guideLink) return;
+      try {
+        window.sessionStorage.setItem(RETURN_KEY, "1");
+      } catch (e) {}
+    });
+
     var modals = $$("dialog.guide-modal");
     if (!modals.length) return;
+
+    var returnToPracticasOnClose = false;
 
     var supportsDisplayTransition;
     function canTransitionDisplay() {
@@ -1539,6 +1595,7 @@
 
     $$("[data-guide-open]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        returnToPracticasOnClose = false;
         var modal = document.getElementById(btn.getAttribute("data-guide-open"));
         if (modal && !modal.open && typeof modal.showModal === "function") {
           modal.removeAttribute("data-closing");
@@ -1548,6 +1605,12 @@
     });
 
     modals.forEach(function (dialog) {
+      $$(".guide__tags a", dialog).forEach(function (tagLink) {
+        tagLink.addEventListener("click", function () {
+          returnToPracticasOnClose = false;
+        });
+      });
+
       $$("[data-modal-close]", dialog).forEach(function (closeBtn) {
         closeBtn.addEventListener("click", function () {
           closeTopLayer(dialog);
@@ -1557,6 +1620,25 @@
       dialog.addEventListener("cancel", function (event) {
         event.preventDefault();
         closeTopLayer(dialog);
+      });
+
+      dialog.addEventListener("close", function () {
+        if (returnToPracticasOnClose) {
+          returnToPracticasOnClose = false;
+          var body = document.body;
+          var root =
+            body && body.dataset.root
+              ? body.dataset.root === "."
+                ? ""
+                : body.dataset.root.replace(/\/$/, "") + "/"
+              : "../";
+          window.location.replace(root + "clases/#practicas");
+          return;
+        }
+        var currentHash = (window.location.hash || "").replace(/^#/, "");
+        if (currentHash && "modal-" + currentHash === dialog.id && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
       });
 
       if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -1573,11 +1655,35 @@
       }
     });
 
+    function cameFromClasesPage() {
+      var fromSession = false;
+      try {
+        fromSession = window.sessionStorage.getItem(RETURN_KEY) === "1";
+        if (fromSession) window.sessionStorage.removeItem(RETURN_KEY);
+      } catch (e) {}
+      if (fromSession) return true;
+
+      try {
+        var navEntries = window.performance && window.performance.getEntriesByType ? window.performance.getEntriesByType("navigation") : [];
+        var isReload = navEntries && navEntries[0] && navEntries[0].type === "reload";
+        if (!isReload && document.referrer) {
+          var refUrl = new URL(document.referrer, window.location.href);
+          if (refUrl.origin === window.location.origin && /\/clases(\/index\.html|\/)?$/.test(refUrl.pathname)) {
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
     function openFromHash() {
       var hash = (window.location.hash || "").replace(/^#/, "");
       if (!hash) return;
       var modal = document.getElementById("modal-" + hash);
       if (modal && typeof modal.showModal === "function") {
+        if (cameFromClasesPage()) {
+          returnToPracticasOnClose = true;
+        }
         modals.forEach(function (other) {
           if (other !== modal && other.open) other.close();
         });

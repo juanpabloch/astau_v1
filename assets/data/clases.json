@@ -193,26 +193,5 @@
         "mensajeWhatsapp": "Hola, quiero saber las fechas de meditación de este mes."
       }
     }
-  },
-  "abonos": {
-    "actualizado": "noviembre de 2026",
-    "yoga": [
-      { "plan": "1 clase", "precio": "$38.000" },
-      { "plan": "2 clases", "precio": "$65.000" },
-      { "plan": "4 clases", "precio": "$88.000" },
-      { "plan": "8 clases", "precio": "$118.000" },
-      { "plan": "12 clases", "precio": "$138.000" },
-      { "plan": "16 clases", "precio": "$168.000" }
-    ],
-    "meditacion": [
-      { "plan": "1 clase", "precio": "$15.000" }
-    ],
-    "notaMeditacion": "Bonificada para todos los practicantes de ASTAU con abono mensual.",
-    "condiciones": [
-      "Las clases se abonan entre el 1 y el 10 de cada mes.",
-      "Los abonos tienen vigencia mensual y las clases deben realizarse dentro del mes calendario correspondiente. No son acumulables ni transferibles al mes siguiente.",
-      "La cancelación y modificación de clases se realiza únicamente desde la plataforma SigueFit.",
-      "Formas de pago: transferencia y efectivo."
-    ]
   }
 }
