@@ -266,6 +266,10 @@ summary:focus:not(:focus-visible) {
   color: var(--c-accent);
 }
 
+.prose a.link:hover {
+  color: var(--c-bg);
+}
+
 /* 3. Header y menú ------------------------------------------------------- */
 
 .header {
@@ -1078,7 +1082,6 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 .hero__content h1{
   font-size: clamp(1.7rem, 5vw, 4rem);
   font-weight: 400;
-  letter-spacing: -0.03em;
   line-height: 1;
 }
 
@@ -1666,8 +1669,10 @@ html:not(.js) .index__markers {
 }
 
 .med .slot {
-  height: 10.5rem;
-  padding: 1.1rem 1.15rem;
+  justify-content: center;
+  gap: 0.28rem;
+  min-height: 10.5rem;
+  padding: 1.2rem 1.25rem;
 }
 
 .slot__link:hover,
@@ -1685,7 +1690,7 @@ html:not(.js) .index__markers {
 }
 
 .slot__name {
-  font-size: 0.96875rem;
+  font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.22;
@@ -1697,9 +1702,13 @@ html:not(.js) .index__markers {
   color: var(--c-accent);
 }
 
-.slot__info,
-.slot__note {
+.slot__info {
   font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.slot__note {
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
@@ -1779,6 +1788,13 @@ html:not(.js) .index__markers {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.med__copy {
+  font-size: var(--fs-small);
+  font-weight: 240;
+  line-height: 1.58;
 }
 
 html:not(.js) .chips,
@@ -2065,7 +2081,7 @@ html:not(.js) .sched__scrollbar {
 
 @media (max-width: 47.99rem) {
   .sticky-scene__world {
-    font-size: clamp(0.8125rem, 3.2vw, 1rem);
+    font-size: clamp(0.8rem, 3.2vw, 1rem);
     letter-spacing: 0.12em;
     margin-bottom: 0.7rem;
     max-width: 30ch;
@@ -2073,7 +2089,7 @@ html:not(.js) .sched__scrollbar {
   }
 
   .sticky-scene__practice {
-    font-size: clamp(1.28rem, 5.3vw, 1.75rem);
+    font-size: clamp(1.2rem, 5vw, 1.75rem);
     line-height: 1.38;
     letter-spacing: 0.13em;
     max-width: 25ch;
@@ -2084,10 +2100,18 @@ html:not(.js) .sched__scrollbar {
   }
 
   .sticky-scene__practice--astau {
-    font-size: clamp(1.125rem, 4.6vw, 1.45rem);
-    line-height: 1.52;
+    font-size: clamp(0.9rem, 2.6vw, 1.45rem);
+    line-height: 1.76;
     letter-spacing: 0.13em;
-    max-width: 30ch;
+    max-width: 32ch;
+  }
+
+  .prose a{
+    width: 100%;
+  }
+
+  .prices-col{
+    margin-bottom: var(--s-3);
   }
 }
 
@@ -3057,7 +3081,7 @@ html:not(.js) .sticky-scene__slide {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  margin-bottom: var(--s-2);
+  margin-bottom: var(--s-3);
 }
 
 .footer__logo img {
@@ -3312,7 +3336,7 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .hero__content h1,
   .page-head__title h1 {
-    padding-bottom: var(--s-1);
+    /* padding-bottom: var(--s-1); */
   }
 
   .subnav__list {
@@ -3344,9 +3368,66 @@ body[data-page="astau"] .footer .site-footer__bottom {
     font-size: var(--fs-small);
     line-height: 1.55;
   }
+
+  .footer {
+    padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer__grid {
+    row-gap: var(--s-5);
+    padding-block-end: var(--s-6);
+  }
+
+  .footer__col {
+    gap: 0.35rem;
+  }
+
+  .footer__col .label {
+    margin-bottom: 0.6rem;
+    font-size: 0.6875rem;
+  }
+
+  .footer__col p {
+    max-width: 30ch;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  .footer__col p + p {
+    margin-top: 0.25rem;
+  }
+
+  .footer__item {
+    display: block;
+  }
+
+  .footer__col a.footer__address {
+    display: inline-block;
+    min-block-size: auto;
+    text-align: center;
+  }
+
+  .footer__col a.footer__address .footer__icon {
+    display: inline-block;
+    margin-top: 0;
+    margin-inline-end: 0.45rem;
+    vertical-align: -0.15em;
+  }
+
+  .site-footer__bottom {
+    padding-block-start: var(--s-4);
+    gap: 0.65rem;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
 }
 
 /* Desktop ---------------------------------------------------------------- */
+
+.med__slots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
 
 @media (min-width: 48rem) {
   .team-list {
@@ -3638,14 +3719,22 @@ body[data-page="astau"] .footer .site-footer__bottom {
     padding: 0.75rem 0.85rem 0.8rem;
   }
 
+  .med .slot {
+    min-height: 10.5rem;
+    padding: 1.35rem 1.4rem;
+  }
+
   .slot__time,
-  .slot__info,
-  .slot__note {
+  .slot__info {
     font-size: var(--fs-small);
   }
 
+  .slot__note {
+    font-size: 0.8rem;
+  }
+
   .slot__name {
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
   }
 
   .slot__cta {
