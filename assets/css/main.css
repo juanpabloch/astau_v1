@@ -408,16 +408,31 @@ summary:focus:not(:focus-visible) {
 }
 
 .menu-toggle {
-  min-height: 2.75rem;
-  padding-inline: 0.25rem;
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 2.75rem;
+  margin-inline-end: -0.5rem;
+  padding: 0;
+  color: inherit;
+  transition: color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
 }
 
-.menu-toggle:focus, .menu-toggle:active {
-  outline-color: none;
+.menu-toggle:hover {
+  opacity: 0.72;
+}
+
+.menu-toggle__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  pointer-events: none;
+}
+
+.menu-toggle[data-menu-open] .menu-toggle__icon {
+  width: 2rem;
+  height: 2rem;
 }
 
 .menu {

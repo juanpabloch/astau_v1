@@ -81,7 +81,13 @@
         "<span>Agendá tu práctica</span>" +
         "</a>" +
         "</div>" +
-        '<button class="menu-toggle" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menú</button>' +
+        '<button class="menu-toggle" type="button" data-menu-open aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">' +
+        '<svg class="menu-toggle__icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">' +
+        '<circle cx="12" cy="4.75" r="1.95"/>' +
+        '<circle cx="12" cy="12" r="1.95"/>' +
+        '<circle cx="12" cy="19.25" r="1.95"/>' +
+        "</svg>" +
+        "</button>" +
         "</div>";
     }
 
@@ -99,7 +105,11 @@
         '<a class="header__logo" href="' + homeHref + '" aria-label="ASTAU, ir al inicio">' +
         '<img src="' + root + 'assets/brand/logo-color.svg" alt="ASTAU" width="93" height="124">' +
         "</a>" +
-        '<button class="menu-toggle" type="button" data-menu-close>Cerrar</button>' +
+        '<button class="menu-toggle" type="button" data-menu-close aria-label="Cerrar menú">' +
+        '<svg class="menu-toggle__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true">' +
+        '<path d="M6 6l12 12M18 6L6 18"/>' +
+        "</svg>" +
+        "</button>" +
         "</div>" +
         '<ul class="menu__list">' + menuListHtml + "</ul>" +
         '<div class="menu__foot">' +
