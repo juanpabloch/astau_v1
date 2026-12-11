@@ -22,14 +22,14 @@ window.ASTAU_CONFIG = {
   /*
    * Video de fondo del hero (Inicio). Rutas relativas a la raíz del sitio.
    * Se carga solo en navegadores sin "reducir movimiento" ni ahorro de datos;
-   * en esos casos, y sin JavaScript, se ve la imagen assets/img/hero-astau.jpg.
+   * en esos casos, y sin JavaScript, se ve el póster assets/img/poster-inicio.webp.
    *
    * sound: true muestra el botón "Escuchar respiración". Activarlo solo si el
    * video definitivo tiene ese audio.
    */
   heroVideo: {
-    webm: "assets/video/hero-astau_v3.webm",
-    mp4: "assets/video/hero-astau_v3.mp4",
+    webm: "assets/video/hero-astau_v5.webm",
+    mp4: "assets/video/hero-astau_v5.mp4",
     sound: false
   }
 };

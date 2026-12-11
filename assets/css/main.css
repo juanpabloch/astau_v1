@@ -411,12 +411,21 @@ summary:focus:not(:focus-visible) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.4rem;
+  width: 4rem;
   height: 2.75rem;
+  margin-bottom: 1rem;
   margin-inline-end: -0.5rem;
   padding: 0;
   color: inherit;
-  transition: color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
+  transition:
+    margin-bottom var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    opacity var(--t-fast) var(--ease);
+}
+
+.header.is-scrolled .menu-toggle[data-menu-open] {
+  margin-bottom: 0;
+  color: #5b2e44;
 }
 
 .menu-toggle:hover {

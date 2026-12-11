@@ -1366,9 +1366,11 @@
       video.loop = true;
       video.autoplay = true;
       video.playsInline = true;
+      video.width = 1280;
+      video.height = 720;
       video.setAttribute("playsinline", "");
       video.setAttribute("muted", "");
-      video.setAttribute("preload", "auto");
+      video.setAttribute("preload", "metadata");
       video.setAttribute("aria-hidden", "true");
       if (poster) video.poster = poster.currentSrc || poster.src;
 
