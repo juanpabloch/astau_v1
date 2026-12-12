@@ -1256,8 +1256,8 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 }
 
 #practicas-titulo {
-  font-size: 1.4rem;
-  font-weight: 300;
+  font-size: 1.3rem;
+  font-weight: 260;
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -2214,447 +2214,6 @@ html:not(.js) .sticky-scene__slide {
   }
 }
 
-.sutra-section {
-  position: relative;
-  z-index: 2;
-  overflow-x: clip;
-  overflow-y: visible;
-  isolation: isolate;
-  padding-top: clamp(7rem, 11.5vw, 10.5rem);
-  padding-bottom: clamp(7rem, 11.5vw, 10.5rem);
-}
-
-.sutra-section:has(.sutra-portal__cta) {
-  padding-bottom: clamp(10.5rem, 15vw, 13.25rem);
-}
-
-/* Arcos orgánicos superior e inferior (transición suave entre secciones) */
-.sutra-wave {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: clamp(2.75rem, 6vw, 5.25rem);
-  z-index: 1;
-  pointer-events: none;
-  line-height: 0;
-}
-
-.sutra-wave svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.sutra-wave--top {
-  top: -1px;
-}
-
-.sutra-wave--bottom {
-  bottom: -1px;
-}
-
-/* Portales artísticos de comienzo (Origen) y fin (Desembocadura a Guías) */
-.sutra-portal {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-}
-
-.sutra-portal--start {
-  top: 0;
-  transform: translate(-50%, -50%);
-}
-
-.sutra-portal--end {
-  bottom: clamp(0.5rem, 2vw, 1.5rem);
-}
-
-.sutra-portal--end:has(.sutra-portal__bloom) {
-  bottom: 0;
-  transform: translate(-50%, 50%);
-}
-
-.sutra-portal__stem {
-  display: block;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, var(--c-accent));
-}
-
-.sutra-portal__stem--in {
-  display: none;
-}
-
-.sutra-portal__stem--out {
-  display: none;
-}
-
-.sutra-portal__medallion {
-  position: relative;
-  width: 3.85rem;
-  height: 3.85rem;
-  border-radius: 999px;
-  background: #5b2e44;
-  border: 1px solid #5b2e44;
-  box-shadow: 0 8px 24px rgb(91 46 68 / 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sutra-portal__ring {
-  position: absolute;
-  inset: -0.38rem;
-  border-radius: 999px;
-  border: 1px solid rgb(91 46 68 / 0.28);
-  opacity: 0.85;
-  transition: transform 280ms linear;
-}
-
-.sutra-portal__mark {
-  position: relative;
-  z-index: 1;
-  width: 1.85rem;
-  height: 1.85rem;
-  opacity: 1;
-  transition: transform 280ms linear;
-}
-
-.sutra-portal__bloom {
-  position: relative;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  background: var(--c-bg);
-  border: 1px solid rgb(192 184 177 / 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    border-color 600ms var(--ease),
-    transform 600ms var(--ease),
-    box-shadow 600ms var(--ease);
-}
-
-.sutra-portal__node {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--c-line);
-  transition:
-    background-color 600ms var(--ease),
-    transform 600ms var(--ease);
-}
-
-.sutra-portal__ripple {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  border: 1px solid rgb(91 46 68 / 0.45);
-  opacity: 0;
-  transform: scale(0.85);
-}
-
-.sutra-portal--end.is-blooming .sutra-portal__bloom {
-  border-color: rgb(91 46 68 / 0.55);
-  transform: scale(1.05);
-  box-shadow: 0 0 0 5px rgb(91 46 68 / 0.05);
-}
-
-.sutra-portal--end.is-blooming .sutra-portal__node {
-  background: var(--c-accent);
-  transform: scale(1.18);
-}
-
-.sutra-portal--end.is-blooming .sutra-portal__stem--out {
-  transform: scaleY(1);
-  opacity: 0.65;
-}
-
-.sutra-section:has(.sutra-portal__cta) .sutra-portal--end {
-  bottom: clamp(1.75rem, 3.2vw, 2.75rem);
-}
-
-.sutra-portal__cta {
-  position: relative;
-  pointer-events: auto;
-  opacity: 0.78;
-  transform: translateY(0.18rem);
-  transition:
-    opacity 600ms var(--ease),
-    transform 600ms var(--ease);
-}
-
-.sutra-portal__cta::before {
-  content: "";
-  position: absolute;
-  top: -2.5px;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--c-accent);
-  transform: translateX(-50%) scale(0.4);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 2;
-  transition:
-    background-color 550ms var(--ease),
-    transform 550ms var(--ease),
-    opacity 550ms var(--ease),
-    box-shadow 550ms var(--ease);
-}
-
-.sutra-portal__cta .link {
-  /* background: transparent; */
-  border-color: rgb(91 46 68 / 0.45);
-  transition:
-    background-color var(--t-fast) var(--ease),
-    color var(--t-fast) var(--ease),
-    border-color 500ms var(--ease),
-    box-shadow 600ms var(--ease);
-}
-
-.sutra-portal__cta .link:hover {
-  background: var(--c-accent);
-  border-color: var(--c-accent);
-  color: var(--c-bg);
-}
-
-.sutra-portal--end.is-blooming .sutra-portal__cta {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.sutra-portal--end.is-blooming .sutra-portal__cta::before {
-  background: var(--c-accent);
-  transform: translateX(-50%) scale(1);
-  opacity: 1;
-  box-shadow: 0 0 0 4px rgb(91 46 68 / 0.12);
-}
-
-.sutra-portal--end.is-blooming .sutra-portal__cta .link {
-  border-color: var(--c-accent);
-  box-shadow: 0 8px 26px rgb(91 46 68 / 0.08), 0 0 0 4px rgb(91 46 68 / 0.05);
-}
-
-@keyframes sutra-ripple-pulse {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.4;
-  }
-  100% {
-    transform: scale(2.05);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .sutra-portal--end.is-blooming .sutra-portal__ripple {
-    animation: sutra-ripple-pulse 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
-  }
-  .sutra-portal--end.is-blooming .sutra-portal__ripple--delay {
-    animation-delay: 1.4s;
-  }
-}
-
-.sutra-canvas {
-  position: absolute;
-  inset: 1.9rem 0 1.35rem 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.sutra-section:has(.sutra-portal__cta) .sutra-canvas {
-  bottom: calc(clamp(1.5rem, 3vw, 2.5rem) + 3rem);
-}
-
-.sutra-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
-
-.sutra-journey {
-  position: relative;
-  z-index: 2;
-  row-gap: clamp(5.5rem, 10vw, 8.75rem);
-}
-
-.sutra-step {
-  position: relative;
-  display: grid;
-  gap: 0.85rem;
-  max-width: min(17.75rem, 82%);
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.sutra-step:nth-child(1) {
-  grid-row: 1;
-}
-
-.sutra-step:nth-child(2) {
-  grid-row: 2;
-}
-
-.sutra-step:nth-child(3) {
-  grid-row: 3;
-}
-
-.sutra-step:nth-child(4) {
-  grid-row: 4;
-}
-
-.sutra-step--1,
-.sutra-step--3 {
-  margin-right: auto;
-  text-align: left;
-  justify-items: start;
-}
-
-.sutra-step--2,
-.sutra-step--4 {
-  margin-left: auto;
-  text-align: right;
-  justify-items: end;
-}
-
-/* .sutra-step::before {
-  content: "";
-  display: block;
-  width: 1.35rem;
-  height: 1px;
-  background: var(--c-accent);
-  opacity: 0.18;
-  transition:
-    width 650ms var(--ease),
-    opacity 650ms var(--ease);
-}
-
-.sutra-step.is-active::before {
-  width: 2.5rem;
-  opacity: 0.46;
-} */
-
-.sutra-step__label {
-  color: var(--c-accent);
-  opacity: 0.85;
-}
-
-.sutra-step__copy,
-.sutra-step__copy--quote {
-  font-size: clamp(1.56rem, 2.6vw, 2.75rem);
-  font-weight: 300;
-  font-style: normal;
-  line-height: 0.88;
-  color: rgb(91, 46, 68);
-  text-wrap: pretty;
-}
-
-.sutra-word {
-  font-size: 0.72em;
-  line-height: 1.22;
-  font-style: normal;
-}
-
-.sutra-word:not(.sutra-word--accent) {
-  font-weight: 300;
-}
-
-.sutra-accent,
-.sutra-word--accent {
-  font-style: normal;
-  font-weight: 600;
-  color: rgb(91, 46, 68);
-}
-
-.sutra-step__copy br + .sutra-word {
-  margin-top: 0.06em;
-}
-
-.sutra-step__cta {
-  margin-top: var(--s-2);
-  opacity: 0.45;
-  transform: translateY(0.25rem);
-  transition:
-    opacity 550ms var(--ease),
-    transform 550ms var(--ease);
-}
-
-.sutra-step.is-active .sutra-step__cta {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.sutra-word {
-  display: inline-block;
-  margin-right: 0.25em;
-}
-
-/* Nodos arrastrables del modo editor (?editar-linea o modoEditor: true) */
-.sutra-editor-handle {
-  position: absolute;
-  z-index: 30;
-  width: 1.85rem;
-  height: 1.85rem;
-  margin-left: -0.925rem;
-  margin-top: -0.925rem;
-  border-radius: 999px;
-  background: var(--c-accent);
-  color: var(--c-bg);
-  border: 2px solid var(--c-bg);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.22);
-  font-size: 0.75rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-
-.sutra-editor-handle:active {
-  cursor: grabbing;
-  transform: scale(1.12);
-}
-
-.sutra-editor-bar {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 1rem;
-  border-radius: 999px;
-  background: var(--c-text);
-  color: var(--c-bg);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.24);
-  font-size: 0.75rem;
-}
-
-.sutra-editor-bar button {
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: var(--c-bg);
-  color: var(--c-accent);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .concepts {
   border-top: 1px solid var(--c-text);
 }
@@ -3136,7 +2695,11 @@ html:not(.js) .sticky-scene__slide {
 
 .footer__col .label {
   margin-bottom: 0.5rem;
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.footer__col p{
+  font-weight: 300;
 }
 
 .footer__col p + p {
@@ -3185,6 +2748,11 @@ html:not(.js) .sticky-scene__slide {
 .footer__item + p {
   padding-inline-start: calc(1.05em + 0.45rem);
 }
+
+.site-footer__bottom p{
+  font-weight: 260;
+}
+
 
 body[data-page="inicio"] .footer {
   background: #5b2e44;
@@ -3246,8 +2814,8 @@ body[data-page="clases"] .footer .site-footer__bottom {
 }
 
 body[data-page="astau"] .footer {
-  background: #b3b7ae;
-  color: #383838;
+  background: #5b2e44;
+  color: #eeeae4ff;
 }
 
 body[data-page="astau"] .footer :focus-visible {
@@ -3260,7 +2828,7 @@ body[data-page="astau"] .footer ::selection {
 }
 
 body[data-page="astau"] .footer .footer__grid {
-  border-block-end-color: rgb(56 56 56 / 0.24);
+  border-block-end-color: rgb(238 234 228 / 0.24);
 }
 
 body[data-page="astau"] .footer .footer__col a:hover {
@@ -3270,7 +2838,7 @@ body[data-page="astau"] .footer .footer__col a:hover {
 }
 
 body[data-page="astau"] .footer .site-footer__bottom {
-  color: #383838;
+  color: #eeeae4ff;
   opacity: 0.9;
 }
 
@@ -3468,6 +3036,13 @@ body[data-page="astau"] .footer .site-footer__bottom {
     font-size: 0.75625rem;
     line-height: 1.5;
   }
+
+  #practicas-titulo {
+    font-size: 1.1rem;
+    font-weight: 230;
+    border-bottom: 1px solid var(--c-line);
+    padding-bottom: 0.6rem;
+  }
 }
 
 /* Desktop ---------------------------------------------------------------- */
@@ -3490,33 +3065,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
   .med__slots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
-  }
-
-  .sutra-journey {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    row-gap: clamp(5.5rem, 9.5vw, 7.5rem);
-  }
-
-  .sutra-step {
-    max-width: 26rem;
-  }
-
-  .sutra-step--1,
-  .sutra-step--3 {
-    grid-column: 1 / span 7;
-    margin-inline: 0;
-    text-align: left;
-    justify-items: start;
-  }
-
-  .sutra-step--2,
-  .sutra-step--4 {
-    grid-column: 6 / span 7;
-    text-align: right;
-    justify-items: end;
-    margin-left: auto;
-    margin-right: 0;
   }
 }
 
@@ -3834,31 +3382,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .concepts-col {
     grid-column: 4 / span 9;
-  }
-
-  .sutra-journey {
-    row-gap: clamp(4rem, 7vw, 6rem);
-  }
-
-  .sutra-step {
-    max-width: 31rem;
-  }
-
-  .sutra-step--1,
-  .sutra-step--3 {
-    grid-column: 2 / span 5;
-    margin-inline: 0;
-    text-align: left;
-    justify-items: start;
-  }
-
-  .sutra-step--2,
-  .sutra-step--4 {
-    grid-column: 7 / span 5;
-    text-align: right;
-    justify-items: end;
-    margin-left: auto;
-    margin-right: 0;
   }
 
   .concepts div {

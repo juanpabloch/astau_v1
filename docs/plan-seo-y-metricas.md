@@ -18,7 +18,7 @@ Tras auditar el código fuente real del proyecto, la arquitectura de **ASTAU** p
 4. **Rutas rotas en `404.html`:** Incluye un error tipográfico en CSS (`/astau_v1/assetscss/tokens.css` sin barra `/`) y mezcla rutas de subdirectorio de GitHub Pages (`/astau_v1/assets/...`) con enlaces a raíz (`/`, `/clases/`), lo cual romperá estilos o navegación al activar el dominio propio.
 5. **Cuellos de botella en Core Web Vitals (LCP e INP):**
    - **96 MB en `assets/video/`** (incluyendo `hero-astau_v2.mp4` de 47 MB en el repo y descargas iniciales en `preload="auto"` de 3.9 MB a 9.3 MB que compiten con el LCP en redes móviles).
-   - Títulos `<h1>` con clase `.reveal` (`opacity: 0` hasta que carga y ejecuta `main.js`) y `initSutraLine()` que registra un listener `wheel` con `{ passive: false }` global y muta cientos de nodos `<span class="sutra-word">` por frame.
+   - Títulos `<h1>` con clase `.reveal` (`opacity: 0` hasta que carga y ejecuta `main.js`).
 6. **Analítica apagada y sin atribución de valor comercial:** `window.ASTAU_CONFIG.analytics.provider` está vacío (`""`), no existe integración con Google Tag Manager (`dataLayer`), no se miden estados virtuales (`?practica=`, modales `#constanza-iselli`), y los clics a WhatsApp desde horarios pierden el día, la hora, la guía y el valor monetario potencial del abono en ARS.
 
 ---
@@ -34,7 +34,6 @@ Googlebot procesa sitios con JavaScript en **dos fases**:
 #### Diagnóstico de `assets/js/main.js` frente a Googlebot:
 * **Riesgo de Divergencia (Content Drift) en `/clases/`:** `clases/index.html` contiene horarios y precios estáticos en HTML (excelente para Fase 1), pero `initSchedule()` ejecuta `fetch("../assets/data/clases.json")` y borra el DOM mediante `sched.replaceChildren()` y `pricesCol.replaceChildren()`. Si se actualiza `clases.json` (ej. cambio de tarifas mensuales) sin actualizar el HTML estático ni el JSON-LD de `OfferCatalog`, Google detectará discrepancia entre el HTML inicial, el DOM renderizado y el Schema.org de precios (**riesgo de penalización en Rich Snippets**).
 * **Reescritura innecesaria del Layout (`initSharedLayout()`):** En cada carga, `main.js` sobreescribe `header.innerHTML`, `menu.innerHTML` y `footer.innerHTML` aunque ya existen en el HTML estático. Esto desperdicia CPU en el WRS y en dispositivos móviles.
-* **Fragmentación léxica en `initSutraLine()`:** El script vacía `el.innerHTML = ""` en cada `[data-sutra-text]` y envuelve cada palabra individual en `<span class="sutra-word" style="opacity: 0.32">`. Aunque Chromium concatena nodos de texto adyacentes, vaciar y reconstruir bloques semánticos en cliente con baja opacidad inicial es subóptimo.
 
 #### Evaluación de Estrategia de Renderizado para GitHub Pages (SSR vs. SSG vs. Prerendering)
 
@@ -83,7 +82,6 @@ Googlebot procesa sitios con JavaScript en **dos fases**:
    User-agent: *
    Allow: /
    Disallow: /assets/data/
-   Disallow: /*?editar-linea*
 
    Sitemap: $NUEVO/sitemap.xml
    ROBOTS
@@ -323,9 +321,7 @@ Objetivos de percentil 75 (CrUX Mobile & Desktop): **LCP ≤ 2.5 s** (meta ASTAU
 #### B. Optimización de INP (Interaction to Next Paint)
 
 **Problemas detectados hoy en `assets/js/main.js`:**
-1. **Archivo monolítico (`80 KB` sin minificar):** Todas las páginas parsean y ejecutan las 2.163 líneas de `main.js`, incluyendo `initSutraLine()` (más de 1.000 líneas con editor interactivo incluido) en `/clases/`, donde ni siquiera existe `[data-sutra-section]`, y `renderHorarios()` en `/` y `/astau/`, donde no hay grilla de horarios.
-2. **Layout Thrashing en `wheel` no pasivo:** En `initSutraLine()`, el evento `window.addEventListener("wheel", ..., { passive: false })` llama a `getAllStepTargets()` → `getBoundingClientRect()` en **cada tick de rueda del mouse/trackpad**, forzando recálculos síncronos de layout en el hilo principal.
-3. **Mutación masiva de DOM por frame:** En `renderProgress(p)`, se actualizan propiedades inline (`style.opacity`, `style.color`, `style.filter`) de cada `<span class="sutra-word">` individualmente en un bucle anidado.
+1. **JavaScript compartido:** Todas las páginas cargan `main.js`, que incluye funcionalidades específicas de cada vista, como los horarios de `/clases/`.
 
 **Plan de Acción INP:**
 1. **Code Splitting nativo con ES Modules (`type="module"` + `import()` dinámico):**
@@ -333,10 +329,8 @@ Objetivos de percentil 75 (CrUX Mobile & Desktop): **LCP ≤ 2.5 s** (meta ASTAU
      - `core.js` (~6 KB: menú mobile, header scroll, tracking delegado).
      - `schedule.js` (cargado solo si existe `.sched-ui` en `/clases/`).
      - `modals.js` (cargado solo si existe `dialog.guide-modal` en `/astau/`).
-     - `sutra-line.js` (cargado con `IntersectionObserver` cuando el usuario se acerca a `[data-sutra-section]`).
-     - `sutra-editor.js` (cargado **únicamente** si la URL incluye `?editar-linea`).
 2. **Ceder el hilo principal en tareas > 50 ms (`scheduler.yield()`):**
-   - Al inicializar las palabras de la Línea Sūtra o re-renderizar los 25 turnos de `clases.json` al filtrar horarios, aplicar corte de tareas largas con `scheduler.yield()` y fallback a `setTimeout`:
+   - Al volver a mostrar los 25 turnos de `clases.json` al filtrar horarios, aplicar corte de tareas largas con `scheduler.yield()` y fallback a `setTimeout`:
    ```javascript
    async function yieldToMainThread() {
      if ("scheduler" in window && "yield" in window.scheduler) {
@@ -344,22 +338,8 @@ Objetivos de percentil 75 (CrUX Mobile & Desktop): **LCP ≤ 2.5 s** (meta ASTAU
      }
      return new Promise((resolve) => setTimeout(resolve, 0));
    }
-
-   async function hydrateSutraBlocksChunked(textEls, hydrateBlockFn) {
-     let deadline = performance.now() + 50; // Presupuesto estricto de 50ms para INP
-     for (const el of textEls) {
-       hydrateBlockFn(el);
-       if (performance.now() >= deadline) {
-         await yieldToMainThread();
-         deadline = performance.now() + 50;
-       }
-     }
-   }
    ```
-3. **Eliminar Layout Thrashing y acotar el listener `wheel`:**
-   - Cachear las coordenadas `stepTargets` en `rebuildGeometry()` (que ya escucha `ResizeObserver` y `fonts.ready`) en lugar de llamar `getBoundingClientRect()` dentro del evento `wheel`.
-   - Adjuntar/activar el listener `{ passive: false }` solo mientras `[data-sutra-section]` esté intersectando el viewport (vía `IntersectionObserver`), liberando el scroll nativo acelerado por GPU en el resto de la página.
-4. **Diferir el renderizado de secciones complejas fuera de pantalla (`content-visibility: auto`):**
+3. **Diferir el renderizado de secciones complejas fuera de pantalla (`content-visibility: auto`):**
    - En `/clases/`, las 7 tarjetas de prácticas y la grilla semanal de horarios suman más de 700 nodos DOM debajo del pliegue inicial. Aplicar contención CSS emparejada obligatoriamente con `contain-intrinsic-size`:
    ```css
    /* Solo en bloques debajo del pliegue inicial (NUNCA en .hero ni .page-head) */
@@ -725,12 +705,11 @@ Se dispara cuando el usuario: (a) abre el modal biográfico de una guía en `/as
 * **Por qué elegir Microsoft Clarity para ASTAU:**
   1. **100% Gratuito y sin límites de sesiones** (Hotjar limita severamente el plan gratuito a ~35 sesiones diarias y muestrea datos).
   2. **Integración nativa bidireccional con GA4:** Vincula cada grabación de video con los eventos de GA4, permitiendo filtrar grabaciones de *"usuarios que vieron `#abonos` pero abandonaron sin tocar WhatsApp"*.
-  3. **Auditoría real de la Línea Viva Sūtra (`scrollPorPasos`):** En `main.js` existe un sistema personalizado de captura de rueda (`wheel` con `ev.preventDefault()`). Clarity detecta automáticamente **Rage Clicks**, **Dead Clicks** y **Excessive Scrolling**, permitiendo verificar empíricamente si el scroll guiado resulta placentero o frustra a ciertos usuarios en trackpads Windows/macOS.
-  4. **Carga diferida desde GTM:** Se inyecta mediante plantilla oficial en GTM disparada en el evento `Window Loaded` para impacto cero en LCP.
+  3. **Carga diferida desde GTM:** Se inyecta mediante plantilla oficial en GTM disparada en el evento `Window Loaded` para impacto cero en LCP.
 
 #### 2. Monitoreo de Errores de Cliente (RUM / Error Tracking): **Sentry Browser JS (Loader Ultraligero)**
 * **Por qué elegir Sentry para ASTAU:**
-  1. Aunque es un sitio estático, características críticas dependen de JS: la carga de `clases.json` (`fetch`), la apertura de biografías (`HTMLDialogElement.showModal()` + `commandfor`), la reproducción de videos y los cálculos geométricos SVG (`getPointAtLength`). Si falla en un navegador in-app (como el **WebView interno de Instagram**, de donde vendrá gran parte del tráfico social de `@astau.yogastudio`), el estudio perderá reservas en silencio.
+  1. Aunque es un sitio estático, características críticas dependen de JS: la carga de `clases.json` (`fetch`), la apertura de biografías (`HTMLDialogElement.showModal()` + `commandfor`) y la reproducción de videos. Si falla en un navegador in-app (como el **WebView interno de Instagram**, de donde vendrá gran parte del tráfico social de `@astau.yogastudio`), el estudio perderá reservas en silencio.
   2. **Plan Developer gratuito** (5.000 errores/mes, sobrado para un estudio local) y **Loader Script asíncrono de ~2.5 KB** que solo descarga el SDK completo si ocurre una excepción real (`onerror` / `unhandledrejection`).
   3. **Integración con captura de fallo de `clases.json`:**
      ```javascript
@@ -776,7 +755,7 @@ La hoja de ruta está estructurada en **3 fases ordenadas por impacto en ingreso
 
 | ID | Tarea Técnica | Archivos Afectados | Esfuerzo Estimado | Criterio de Aceptación (Definition of Done) |
 | :--- | :--- | :--- | :--- | :--- |
-| **P3-01** | **Desacoplamiento modular JS (`ES Modules` + `scheduler.yield()`) y optimización del listener `wheel` + `content-visibility: auto`.** | `assets/js/*.js`, `assets/css/main.css` | **6 h** (Alto) | **INP < 100 ms** en Chrome DevTools Performance (con CPU throttling 4x) tanto al hacer scroll en la Línea Sūtra como al filtrar horarios repetidamente. Cero tareas largas (*Long Tasks* > 50 ms) en la interacción. |
+| **P3-01** | **Desacoplamiento modular JS (`ES Modules` + `scheduler.yield()`) y `content-visibility: auto`.** | `assets/js/*.js`, `assets/css/main.css` | **6 h** (Alto) | **INP < 100 ms** en Chrome DevTools Performance (con CPU throttling 4x) al filtrar horarios repetidamente. Cero tareas largas (*Long Tasks* > 50 ms) en la interacción. |
 | **P3-02** | **Pipeline CI/CD en GitHub Actions** (`build-seo.mjs` + `esbuild` + `LightningCSS` + Critical CSS inline + sincronización automática de `clases.json` a HTML). | `.github/workflows/deploy.yml`, `package.json` (solo devDependencies de CI) | **5 h** (Medio) | Cada `push` a `main` pre-renderiza `clases.json` en `clases/index.html`, minifica CSS/JS con reducción de peso > 55% y despliega automáticamente en GitHub Pages en < 60 segundos. |
 | **P3-03** | **Generación SSG de 7 Landing Pages Transaccionales por Práctica** (`/clases/ashtanga/`, `/clases/yoga-embarazo/`, `/clases/yin-yoga/`, etc.). | `scripts/build-seo.mjs`, `sitemap.xml`, enlaces en `index.html` y `clases/index.html` | **8 h** (Alto) | Se generan e indexan 7 nuevas URLs estáticas con contenido único, horarios filtrados pre-renderizados, testimonios/guía asociada, `Course`/`SportsEvent` Schema propio y enlace directo en `sitemap.xml`. |
 | **P3-04** | **Tablero Ejecutivo en Looker Studio** conectado a GA4 + Google Search Console. | Externo (Looker Studio) | **3 h** (Bajo) | Dashboard mensual automatizado mostrando: Impresiones/Clics por keyword en Recoleta, Tasa de Conversión a WhatsApp por práctica, Demanda por día/franja horaria y Estado de Core Web Vitals. |
