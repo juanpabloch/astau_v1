@@ -413,51 +413,58 @@
 
   /* 4. Apariciones ------------------------------------------------------- */
 
-  function initManifesto() {
-    var manifesto = $('[aria-labelledby="manifiesto-titulo"]');
-    if (!manifesto || reduceMotion) return;
+  function initReadingScene() {
+    var scene = $(".reading-scene");
+    if (!scene || reduceMotion) return;
 
-    var lines = $$(".manifesto__world, .manifesto__practice, .manifesto__statement", manifesto);
-    var cta = $(".manifesto__cta", manifesto);
-    if (!lines.length) return;
+    var items = $$("[data-reading-item]", scene);
+    var activeItem = null;
+    var frame = null;
 
-    var delay = 40;      /* Espera inicial antes de la 1ª frase (ms) */
-    var step = 900;       /* Tiempo entre el inicio de una frase y la siguiente (ms) */
-    var duration = 1800;  /* Duración del recorrido/desenfoque de cada frase (ms) */
+    function updateFocus() {
+      frame = null;
+      var viewportHeight = window.innerHeight;
+      var focusY = viewportHeight * 0.5;
+      var distance = viewportHeight * 0.18;
+      var bounds = scene.getBoundingClientRect();
+      var closest = null;
 
-    manifesto.style.setProperty("--line-duration", duration + "ms");
+      if (bounds.top < viewportHeight && bounds.bottom > 0) {
+        var offsets = items.map(function (item) {
+          var rect = item.getBoundingClientRect();
+          return Math.abs(rect.top + rect.height / 2 - focusY);
+        });
 
-    lines.forEach(function (line, index) {
-      if (index > 0) {
-        delay += step;
-      }
-      line.style.setProperty("--line-delay", delay + "ms");
-    });
+        items.forEach(function (item, i) {
+          var offset = offsets[i];
+          var falloff = Math.min(Math.max((offset / viewportHeight - 0.05) / 0.37, 0), 1);
+          var fade = falloff * falloff * (3 - 2 * falloff);
+          item.style.setProperty("--reading-opacity", (1 - 0.28 * fade).toFixed(3));
 
-    if (cta) {
-      cta.style.setProperty("--cta-delay", delay + step + "ms");
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      manifesto.classList.add("is-visible");
-      return;
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            window.requestAnimationFrame(function () {
-              manifesto.classList.add("is-visible");
-            });
-            observer.unobserve(manifesto);
+          if (offset < distance) {
+            closest = item;
+            distance = offset;
           }
         });
-      },
-      { rootMargin: "0px 0px -22% 0px", threshold: 0.15 }
-    );
+      }
 
-    observer.observe(manifesto);
+      if (closest === activeItem) return;
+      if (activeItem) activeItem.classList.remove("is-in-focus");
+      if (closest) {
+        closest.classList.add("is-in-focus");
+        scene.classList.add("has-reading-focus");
+      }
+      activeItem = closest;
+    }
+
+    function scheduleFocus() {
+      if (frame === null) frame = window.requestAnimationFrame(updateFocus);
+    }
+
+    scheduleFocus();
+    window.addEventListener("scroll", scheduleFocus, { passive: true });
+    window.addEventListener("resize", scheduleFocus, { passive: true });
+    window.addEventListener("pageshow", scheduleFocus);
   }
 
   function initReveal() {
@@ -1135,21 +1142,36 @@
     if (desktop.matches || !motion.matches) return;
 
     var inputEvents = new AbortController();
+    var visibleThreshold = 0.24;
     var frame = null;
+    var hintTimer = null;
     var observer = new IntersectionObserver(function (entries) {
-      if (entries[entries.length - 1].intersectionRatio < 0.15) {
-        if (frame !== null) stop();
+      if (entries[entries.length - 1].intersectionRatio < visibleThreshold) {
+        if (frame !== null || hintTimer !== null) stop();
         return;
       }
-      if (frame !== null) return;
+      if (frame !== null || hintTimer !== null) return;
 
+      scheduleBounce(300, 15, 1320, function () {
+        scheduleBounce(850, 9, 1120, stop);
+      });
+    }, { threshold: visibleThreshold });
+
+    function scheduleBounce(delay, distance, duration, onComplete) {
+      hintTimer = window.setTimeout(function () {
+        hintTimer = null;
+        bounce(distance, duration, onComplete);
+      }, delay);
+    }
+
+    function bounce(maxDistance, duration, onComplete) {
       var maxScroll = sched.scrollWidth - sched.clientWidth;
       if (!canAnimate() || maxScroll <= 2 || sched.scrollLeft !== 0) {
         stop();
         return;
       }
 
-      var distance = Math.min(20, maxScroll);
+      var distance = Math.min(maxDistance, maxScroll);
       var start;
 
       function step(now) {
@@ -1159,18 +1181,23 @@
         }
 
         if (start === undefined) start = now;
-        var progress = Math.min((now - start) / 700, 1);
-        sched.scrollLeft = distance * (1 - Math.cos(progress * 2 * Math.PI)) / 2;
+        var progress = Math.min((now - start) / duration, 1);
+        var peak = 0.43;
+        var phase = progress < peak ? progress / peak : (1 - progress) / (1 - peak);
+        /* Aceleración gradual y regreso más largo, sin un giro brusco. */
+        var eased = phase * phase * phase * (phase * (phase * 6 - 15) + 10);
+        sched.scrollLeft = distance * eased;
 
         if (progress < 1) {
           frame = window.requestAnimationFrame(step);
         } else {
-          stop();
+          frame = null;
+          onComplete();
         }
       }
 
       frame = window.requestAnimationFrame(step);
-    }, { threshold: 0.15 });
+    }
 
     function canAnimate() {
       return !desktop.matches && motion.matches &&
@@ -1180,6 +1207,10 @@
     function stop() {
       observer.disconnect();
       inputEvents.abort();
+      if (hintTimer !== null) {
+        window.clearTimeout(hintTimer);
+        hintTimer = null;
+      }
       if (frame !== null) {
         window.cancelAnimationFrame(frame);
         frame = null;
@@ -1766,171 +1797,18 @@
     window.addEventListener("hashchange", openFromHash);
   }
 
-  /* 9. Escena Fija "Inhalar / Exhalar" (Inicio y Astau) ------------------ */
-
-  function initStickyScene() {
-    var track = $("[data-sticky-scene]");
-    if (!track) return;
-
-    var stage = $(".sticky-scene__stage", track);
-    var slides = $$("[data-sticky-slide]", track);
-    var siteHeader = $(".header");
-
-    if (!stage || !slides.length || reduceMotion) return;
-
-    var n = slides.length;
-
-    var isAstauPage =
-      (document.body && document.body.dataset.page === "astau") || n === 3;
-
-    var wmStops = isAstauPage
-      ? [
-          [130, 117, 103],
-          [82, 112, 79],
-          [91, 46, 68]
-        ]
-      : [
-          [130, 117, 103],
-          [82, 112, 79],
-          [148, 72, 102],
-          [91, 46, 68]
-        ];
-
-    var hdrStops = isAstauPage
-      ? [
-          [138, 130, 120],
-          [108, 124, 102],
-          [91, 46, 68]
-        ]
-      : [
-          [138, 130, 120],
-          [108, 124, 102],
-          [136, 86, 108],
-          [91, 46, 68]
-        ];
-
-    function clampVal(v, min, max) {
-      return Math.max(min, Math.min(max, v));
-    }
-
-    function smoothstepVal(edge0, edge1, x) {
-      var t = clampVal((x - edge0) / Math.max(0.0001, edge1 - edge0), 0, 1);
-      return t * t * (3 - 2 * t);
-    }
-
-    function interpolateStops(stops, t) {
-      if (!stops || !stops.length) return "rgb(91, 46, 68)";
-      if (stops.length === 1) return "rgb(" + stops[0].join(", ") + ")";
-      var scaled = clampVal(t, 0, 1) * (stops.length - 1);
-      var idx = Math.min(stops.length - 2, Math.floor(scaled));
-      var frac = smoothstepVal(0, 1, scaled - idx);
-      var a = stops[idx];
-      var b = stops[idx + 1];
-      var r = Math.round(a[0] + (b[0] - a[0]) * frac);
-      var g = Math.round(a[1] + (b[1] - a[1]) * frac);
-      var bl = Math.round(a[2] + (b[2] - a[2]) * frac);
-      return "rgb(" + r + ", " + g + ", " + bl + ")";
-    }
-
-    var smoothedP = null;
-    var smoothedRotP = null;
-    var settleRaf = null;
-
-    function render(rect, p) {
-      var wmColor = interpolateStops(wmStops, p);
-      var hdrColor = interpolateStops(hdrStops, p);
-      var rotProgress = smoothedRotP !== null ? smoothedRotP : p;
-
-      stage.style.setProperty("--mark-color", wmColor);
-      stage.style.setProperty("--mark-rot", (rotProgress * 5.5).toFixed(2) + "deg");
-
-      if (siteHeader) {
-        var inBand = rect.top <= 88 && rect.bottom >= 88;
-        if (inBand) {
-          siteHeader.style.setProperty("--header-logo-color", hdrColor);
-        } else {
-          siteHeader.style.removeProperty("--header-logo-color");
-        }
-      }
-
-      slides.forEach(function (slide, i) {
-        var localStart = i / n;
-        var localEnd = (i + 1) / n;
-        var center = (localStart + localEnd) * 0.5;
-        var halfSpan = (localEnd - localStart) * 0.5;
-        var normDist = (p - center) / Math.max(0.001, halfSpan);
-
-        var alpha = 0;
-        var ty = 0;
-
-        if (i === 0 && p < center) {
-          alpha = 1;
-          ty = 0;
-        } else if (i === n - 1 && p > center) {
-          alpha = 1;
-          ty = 0;
-        } else if (Math.abs(normDist) <= 1.12) {
-          alpha = 1 - smoothstepVal(0.48, 1.04, Math.abs(normDist));
-          ty = -normDist * 20;
-        }
-
-        slide.style.opacity = alpha.toFixed(3);
-        slide.style.transform = "translateY(" + ty.toFixed(1) + "px)";
-        slide.style.pointerEvents = alpha > 0.6 ? "auto" : "none";
-      });
-    }
-
-    function stepSmooth() {
-      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      var rect = track.getBoundingClientRect();
-      var scrollable = Math.max(1, rect.height - vh);
-      var targetP = clampVal(-rect.top / scrollable, 0, 1);
-
-      if (smoothedP === null) {
-        smoothedP = targetP;
-        smoothedRotP = targetP;
-      }
-
-      var diff = targetP - smoothedP;
-      var rotDiff = targetP - smoothedRotP;
-
-      if (Math.abs(diff) > 0.0004 || Math.abs(rotDiff) > 0.0004) {
-        smoothedP += diff * 0.075;
-        smoothedRotP += rotDiff * 0.035;
-        render(rect, smoothedP);
-        settleRaf = window.requestAnimationFrame(stepSmooth);
-      } else {
-        smoothedP = targetP;
-        smoothedRotP = targetP;
-        render(rect, smoothedP);
-        settleRaf = null;
-      }
-    }
-
-    function onScrollOrResize() {
-      if (!settleRaf) {
-        settleRaf = window.requestAnimationFrame(stepSmooth);
-      }
-    }
-
-    stepSmooth();
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize, { passive: true });
-  }
-
   initSharedLayout();
   initAnalytics();
   initTracking();
   initHeader();
   initMenu();
   initMobileCta();
-  initManifesto();
+  initReadingScene();
   initReveal();
   initIndexPreview();
   initIndexCarousel();
   initSchedule();
   initFaq();
   initGuideModals();
-  initStickyScene();
   initHeroVideo();
 })();
