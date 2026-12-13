@@ -418,43 +418,25 @@
     if (!scene || reduceMotion) return;
 
     var items = $$("[data-reading-item]", scene);
-    var activeItem = null;
     var frame = null;
 
     function updateFocus() {
       frame = null;
       var viewportHeight = window.innerHeight;
-      var focusY = viewportHeight * 0.5;
-      var distance = viewportHeight * 0.18;
       var bounds = scene.getBoundingClientRect();
-      var closest = null;
+      if (bounds.top >= viewportHeight || bounds.bottom <= 0) return;
 
-      if (bounds.top < viewportHeight && bounds.bottom > 0) {
-        var offsets = items.map(function (item) {
-          var rect = item.getBoundingClientRect();
-          return Math.abs(rect.top + rect.height / 2 - focusY);
-        });
+      var focusY = viewportHeight * 0.5;
+      var offsets = items.map(function (item) {
+        var rect = item.getBoundingClientRect();
+        return Math.abs(rect.top + rect.height / 2 - focusY) / viewportHeight;
+      });
 
-        items.forEach(function (item, i) {
-          var offset = offsets[i];
-          var falloff = Math.min(Math.max((offset / viewportHeight - 0.05) / 0.37, 0), 1);
-          var fade = falloff * falloff * (3 - 2 * falloff);
-          item.style.setProperty("--reading-opacity", (1 - 0.28 * fade).toFixed(3));
-
-          if (offset < distance) {
-            closest = item;
-            distance = offset;
-          }
-        });
-      }
-
-      if (closest === activeItem) return;
-      if (activeItem) activeItem.classList.remove("is-in-focus");
-      if (closest) {
-        closest.classList.add("is-in-focus");
-        scene.classList.add("has-reading-focus");
-      }
-      activeItem = closest;
+      items.forEach(function (item, i) {
+        var falloff = Math.min(Math.max((offsets[i] - 0.025) / 0.16, 0), 1);
+        var focus = 1 - falloff * falloff * (3 - 2 * falloff);
+        item.style.setProperty("--reading-focus", focus.toFixed(3));
+      });
     }
 
     function scheduleFocus() {
