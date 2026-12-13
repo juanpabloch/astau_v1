@@ -28,7 +28,7 @@ window.ASTAU_CONFIG = {
    * video definitivo tiene ese audio.
    */
   heroVideo: {
-    webm: "assets/video/hero-astau_v6.webm",
+    webm: "assets/video/hero-astau_v7.webm",
     // mp4: "assets/video/hero-astau_v6.mp4",
     sound: true
   }
