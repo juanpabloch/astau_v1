@@ -494,6 +494,10 @@
     if (!scene || reduceMotion) return;
 
     var items = $$("[data-reading-item]", scene);
+    var isAbout = scene.classList.contains("reading-scene--about");
+    var focusCenter = isAbout ? 0.48 : 0.5;
+    var focusStart = isAbout ? 0.08 : 0.025;
+    var focusRange = isAbout ? 0.38 : 0.16;
     var frame = null;
 
     function updateFocus() {
@@ -502,16 +506,17 @@
       var bounds = scene.getBoundingClientRect();
       if (bounds.top >= viewportHeight || bounds.bottom <= 0) return;
 
-      var focusY = viewportHeight * 0.5;
+      var focusY = viewportHeight * focusCenter;
       var offsets = items.map(function (item) {
         var rect = item.getBoundingClientRect();
         return Math.abs(rect.top + rect.height / 2 - focusY) / viewportHeight;
       });
 
       items.forEach(function (item, i) {
-        var falloff = Math.min(Math.max((offsets[i] - 0.025) / 0.16, 0), 1);
+        var falloff = Math.min(Math.max((offsets[i] - focusStart) / focusRange, 0), 1);
         var focus = 1 - falloff * falloff * (3 - 2 * falloff);
         item.style.setProperty("--reading-focus", focus.toFixed(3));
+        if (isAbout) item.classList.toggle("is-focused", focus > 0.62);
       });
     }
 

@@ -2015,14 +2015,33 @@ html:not(.js) .sched__scrollbar {
   margin-block-start: var(--s-3);
 }
 
+.reading-scene--about {
+  padding-block: clamp(8rem, 15vw, 13rem);
+}
+
 .reading-scene--about .reading-scene__content {
-  max-width: 46rem;
+  max-width: var(--maxw);
+  row-gap: clamp(4.5rem, 9vw, 7.5rem);
+  text-align: start;
+}
+
+.reading-scene--about [data-reading-item] {
+  max-inline-size: calc(56rem - 2 * var(--gutter));
+  justify-self: start;
+  margin-inline: 0;
+  padding-inline-start: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 
 .reading-scene--about .reading-scene__text {
+  border-inline-start: 2px solid var(--c-accent);
+  color: var(--c-accent);
   font-size: clamp(1.125rem, 2.95vw, 1.8rem);
   font-weight: 260;
   line-height: 1.55;
+}
+
+.reading-scene--about .reading-scene__text em {
+  color: inherit;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2041,6 +2060,18 @@ html:not(.js) .sched__scrollbar {
 
   .reading-scene__text em {
     color: color-mix(in srgb, #331928, var(--c-accent) calc(100% * var(--reading-focus, 0)));
+  }
+
+  .reading-scene--about .reading-scene__text {
+    border-inline-start-color: rgb(91 46 68 / 0.14);
+    color: var(--c-accent);
+    opacity: calc(0.18 + 0.82 * var(--reading-focus, 1));
+    translate: calc(10px * var(--reading-focus, 0)) 0;
+    transition: border-inline-start-color 400ms var(--ease);
+  }
+
+  .reading-scene--about .reading-scene__text.is-focused {
+    border-inline-start-color: var(--c-accent);
   }
 }
 
