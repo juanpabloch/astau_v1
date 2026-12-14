@@ -783,10 +783,10 @@
     return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
   }
 
-  function assignBandSlotRows(yogaItems) {
+  function assignBandSlotRows(scheduleItems) {
     var bandRowCounts = {};
     BANDAS_META.forEach(function (banda) {
-      var items = yogaItems
+      var items = scheduleItems
         .filter(function (item) {
           return getBandForTime(item.inicio, item.banda) === banda.id;
         })
@@ -1032,9 +1032,44 @@
       var updatedNote = notes.find(function (t) {
         return /actualizados/i.test(t);
       });
+
+      function slotText(slot, selector) {
+        var node = $(selector, slot);
+        return node ? node.textContent.trim() : "";
+      }
+
+      function readCard(slot, day, band) {
+        return {
+          dia: day,
+          banda: band,
+          inicio: slot.getAttribute("data-hora"),
+          time: slotText(slot, ".slot__time"),
+          name: slotText(slot, ".slot__name"),
+          info: slotText(slot, ".slot__info"),
+          note: slotText(slot, ".slot__note")
+        };
+      }
+
+      /* Reúne las dos pestañas para exportar una sola grilla, incluso desde el HTML de respaldo. */
+      var cards = [];
+      $$(".sched .day", ui).forEach(function (dayEl) {
+        BANDAS_META.forEach(function (band) {
+          $$('.band[data-banda="' + band.id + '"] .slot', dayEl).forEach(function (slot) {
+            cards.push(readCard(slot, dayEl.getAttribute("data-dia"), band.id));
+          });
+        });
+      });
+      var medSlots = $$(".med__slots .slot", ui);
+      medSlots.forEach(function (slot) {
+        var label = slotText(slot, ".med__day").toLowerCase();
+        var day = DIAS_META.find(function (meta) {
+          return meta.lower === label;
+        });
+        if (day) cards.push(readCard(slot, day.id));
+      });
+
       /* Grilla de 6 días alineada por fila horaria */
-      var dayEls = $$(".sched .day", ui);
-      var cols = Math.max(dayEls.length, 1);
+      var cols = DIAS_META.length;
       var colGap = 18;
       var gridTop = padY + 116;
       var colW = (width - padX * 2 - colGap * (cols - 1)) / cols;
@@ -1042,17 +1077,7 @@
       var rowGapPx = 12;
       var bandGapPx = 18;
 
-      var bandMaxRows = { manana: 1, tarde: 1, noche: 1 };
-      dayEls.forEach(function (dayEl) {
-        BANDAS_META.forEach(function (b) {
-          var bandEl = $('.band[data-banda="' + b.id + '"]', dayEl);
-          if (!bandEl) return;
-          $$(".slot", bandEl).forEach(function (s, idx) {
-            var r = parseInt(s.style.getPropertyValue("--slot-row"), 10) || idx + 1;
-            if (r > bandMaxRows[b.id]) bandMaxRows[b.id] = r;
-          });
-        });
-      });
+      var bandMaxRows = assignBandSlotRows(cards);
 
       var bandTopOffsets = {};
       var runningY = gridTop + 44;
@@ -1084,19 +1109,10 @@
         footerY += gapAfter;
       }
 
-      var medSlots = $$(".med__slots .slot", ui);
-      if (medSlots.length) {
-        var medLine = medSlots.map(function (slot) {
-          var day = $(".med__day", slot);
-          var time = $(".slot__time", slot);
-          var info = $(".slot__info", slot);
-          return [day && day.textContent.trim(), time && time.textContent.trim(),
-            info && "(" + info.textContent.trim() + ")"].filter(Boolean).join(" ");
-        }).join(" · ");
-
-        addFooterText("MEDITACIÓN · DOS VECES AL MES", "500 15px", "#5b2e44", 23, 34);
-        addFooterText(medLine, "400 19px", "#383838", 28, 50);
-      }
+      // if (medSlots.length) {
+      //   addFooterText("Meditación: dos veces al mes. Consultá las fechas programadas.",
+      //     "400 15px", "#7d776f", 23, 26);
+      // }
 
       notes.filter(function (note) {
         return !/actualizados/i.test(note);
@@ -1131,9 +1147,9 @@
         ctx.textAlign = "left";
       }
 
-      dayEls.forEach(function (dayEl, idx) {
+      DIAS_META.forEach(function (day, idx) {
         var x = padX + idx * (colW + colGap);
-        var dayTitle = ($(".day__name", dayEl) ? $(".day__name", dayEl).textContent : "").trim().toUpperCase();
+        var dayTitle = day.label.toUpperCase();
 
         ctx.fillStyle = "#383838";
         ctx.font = "500 15px " + font;
@@ -1146,44 +1162,37 @@
         ctx.lineTo(x + colW, gridTop + 28);
         ctx.stroke();
 
-        BANDAS_META.forEach(function (b) {
-          var bandEl = $('.band[data-banda="' + b.id + '"]', dayEl);
-          if (!bandEl) return;
-          $$(".slot", bandEl).forEach(function (slotEl, sIdx) {
-            var r = parseInt(slotEl.style.getPropertyValue("--slot-row"), 10) || sIdx + 1;
-            var y = bandTopOffsets[b.id] + (r - 1) * (rowH + rowGapPx);
-            var timeTxt = ($(".slot__time", slotEl) ? $(".slot__time", slotEl).textContent : "").trim();
-            var nameTxt = ($(".slot__name", slotEl) ? $(".slot__name", slotEl).textContent : "").trim();
-            var infoTxt = ($(".slot__info", slotEl) ? $(".slot__info", slotEl).textContent : "").trim();
-            var noteTxt = ($(".slot__note", slotEl) ? $(".slot__note", slotEl).textContent : "").trim();
-            var cardH = rowH;
+        cards.filter(function (card) {
+          return card.dia === day.id;
+        }).forEach(function (card) {
+          var band = getBandForTime(card.inicio, card.banda);
+          var y = bandTopOffsets[band] + (card._slotRow - 1) * (rowH + rowGapPx);
 
-            ctx.fillStyle = "#f7f4ef";
-            ctx.fillRect(x, y, colW, cardH);
-            ctx.strokeStyle = "#d4cdc4";
-            ctx.lineWidth = 1;
-            ctx.strokeRect(x + 0.5, y + 0.5, colW - 1, cardH - 1);
+          ctx.fillStyle = "#f7f4ef";
+          ctx.fillRect(x, y, colW, rowH);
+          ctx.strokeStyle = "#d4cdc4";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, colW - 1, rowH - 1);
 
+          ctx.fillStyle = "#7d776f";
+          ctx.font = "500 15px " + font;
+          ctx.fillText(card.time, x + 14, y + 26);
+
+          ctx.fillStyle = "#383838";
+          ctx.font = "500 18px " + font;
+          ctx.fillText(card.name, x + 14, y + 54);
+
+          if (card.info) {
+            ctx.fillStyle = "#5b2e44";
+            ctx.font = "400 15px " + font;
+            ctx.fillText(card.info, x + 14, y + 80);
+          }
+
+          if (card.note) {
             ctx.fillStyle = "#7d776f";
-            ctx.font = "500 15px " + font;
-            ctx.fillText(timeTxt, x + 14, y + 26);
-
-            ctx.fillStyle = "#383838";
-            ctx.font = "500 18px " + font;
-            ctx.fillText(nameTxt, x + 14, y + 54);
-
-            if (infoTxt) {
-              ctx.fillStyle = "#5b2e44";
-              ctx.font = "400 15px " + font;
-              ctx.fillText(infoTxt, x + 14, y + 80);
-            }
-
-            if (noteTxt) {
-              ctx.fillStyle = "#7d776f";
-              ctx.font = "400 13px " + font;
-              ctx.fillText(noteTxt, x + 14, y + 103);
-            }
-          });
+            ctx.font = "400 13px " + font;
+            ctx.fillText(card.note, x + 14, y + 103);
+          }
         });
       });
 
