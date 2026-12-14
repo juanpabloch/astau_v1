@@ -494,7 +494,7 @@
             <button class="chip" type="button" data-filter="yoga-embarazo" aria-pressed="false">Yoga & Embarazo</button>
             <button class="chip" type="button" data-filter="yoga-maternidad" aria-pressed="false">Yoga & Maternidad</button>
           </div>
-          <div class="sched" tabindex="0" role="region" aria-labelledby="horarios-titulo">
+          <div class="sched" tabindex="0" role="region" aria-labelledby="horarios-titulo" style="--row-noche: 6 / span 2">
           <section class="day" data-dia="lunes" aria-labelledby="dia-lunes">
             <h4 class="day__name" id="dia-lunes">Lunes</h4>
             <div class="band" data-banda="manana">
@@ -534,6 +534,14 @@
                     <span class="slot__info">Constanza</span>
                     <span class="slot__note">Ingreso hasta las 19:00</span>
                     <span class="slot__cta">Consultar<span class="sr-only"> por WhatsApp, lunes 18:15</span></span>
+                  </a>
+                </li>
+                <li class="slot" data-practica="yoga-terapia" data-hora="20:30" style="--slot-row: 2">
+                  <a class="slot__link" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20consultar%20por%20Yoga%20Terapia%2C%20lunes%2020%3A30." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="horarios" data-practica="yoga-terapia">
+                    <span class="slot__time"><time>20:30</time>–<time>21:30</time></span>
+                    <span class="slot__name">Yoga Terapia</span>
+                    <span class="slot__info">Melisa</span>
+                    <span class="slot__cta">Consultar<span class="sr-only"> por WhatsApp, lunes 20:30</span></span>
                   </a>
                 </li>
               </ul>
@@ -721,12 +729,12 @@
                     <span class="slot__cta">Consultar<span class="sr-only"> por WhatsApp, viernes 14:30</span></span>
                   </a>
                 </li>
-                <li class="slot" data-practica="yin-yoga" data-hora="17:45" style="--slot-row: 2">
-                  <a class="slot__link" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20consultar%20por%20Yin%20Yoga%2C%20viernes%2017%3A45." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="horarios" data-practica="yin-yoga">
-                    <span class="slot__time"><time>17:45</time>–<time>18:45</time></span>
+                <li class="slot" data-practica="yin-yoga" data-hora="17:00" style="--slot-row: 2">
+                  <a class="slot__link" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20consultar%20por%20Yin%20Yoga%2C%20viernes%2017%3A00." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="horarios" data-practica="yin-yoga">
+                    <span class="slot__time"><time>17:00</time>–<time>18:00</time></span>
                     <span class="slot__name">Yin Yoga</span>
                     <span class="slot__info">Lucía</span>
-                    <span class="slot__cta">Consultar<span class="sr-only"> por WhatsApp, viernes 17:45</span></span>
+                    <span class="slot__cta">Consultar<span class="sr-only"> por WhatsApp, viernes 17:00</span></span>
                   </a>
                 </li>
               </ul>
@@ -756,8 +764,8 @@
             <div class="sched__scrollbar-thumb"></div>
           </div>
           <div class="sched__notes">
-            <p>Los días que hay meditación, la clase de Ashtanga Yoga finaliza a las 20 h.</p>
-            <p>Horarios actualizados: noviembre de 2026.</p>
+            <p>Los días que hay meditación, la clase de Ashtanga Yoga finaliza a las 20:00 hs.</p>
+            <p>Horarios actualizados: Enero de 2027.</p>
           </div>
         </div>
 
@@ -765,9 +773,9 @@
           <h3 class="h3 panel__title">Meditación</h3>
           <div class="med">
             <ul class="med__slots">
-              <li class="slot" data-practica="meditacion" data-hora="20:30">
+              <li class="slot" data-practica="meditacion" data-hora="20:00">
                 <span class="med__day">Miércoles</span>
-                <span class="slot__time"><time>20:30</time> a <time>21:00</time></span>
+                <span class="slot__time"><time>20:00</time> a <time>20:30</time></span>
                 <span class="slot__name">Meditación</span>
                 <span class="slot__info">Constanza</span>
               </li>
@@ -822,16 +830,16 @@
             <dl class="prices">
               <div><dt>1 clase</dt><dd>$15.000</dd></div>
             </dl>
-            <p class="prices__note">Bonificada para todos los practicantes de ASTAU con abono mensual.</p>
-            <p class="prices__note">Precios actualizados: noviembre de 2026.</p>
-            <p class="prices__note">Consultá los horarios de verano para el mes de Enero 2027.</p>
+            <p class="prices__note" style="margin-bottom: 1.2rem;">Las prácticas de meditación están bonificadas para quienes tengan abono&nbsp;mensual.</p>
+            <p class="prices__note">Precios actualizados: Enero de 2027.</p>
+            <!-- <p class="prices__note">Consultá los horarios de verano para el mes de Enero 2027.</p> -->
           </div>
           <div class="terms-col reveal">
             <h3 class="label prices__title">Condiciones</h3>
             <ul class="terms">
               <li>Las clases se abonan entre el 1 y el 10 de cada mes.</li>
-              <li>Los abonos tienen vigencia mensual y las clases deben realizarse dentro del mes calendario correspondiente. No son acumulables ni transferibles al mes siguiente.</li>
-              <li>La cancelación y modificación de clases se realiza únicamente desde la plataforma SigueFit.</li>
+              <li>Los abonos tienen vigencia mensual y las clases deben tomarse dentro del mes calendario correspondiente. No son acumulables ni transferibles al mes siguiente.</li>
+              <li>La cancelación y modificación de clases se realiza desde la plataforma SigueFit.</li>
               <li>Formas de pago: transferencia y efectivo.</li>
             </ul>
           </div>

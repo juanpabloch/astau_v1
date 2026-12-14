@@ -238,14 +238,18 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Guías">
-      <div class="wrap">
+    <section class="section" aria-labelledby="guides-title">
+      <div class="wrap" data-guides-carousel>
         <div class="section-head guides-head">
-          <h2 class="h2 reveal">Guías</h2>
+          <h2 class="h2 reveal" id="guides-title">Guías</h2>
+          <div class="guides-controls" role="group" aria-label="Navegación de guías" hidden>
+            <button class="guides-control" type="button" data-guides-prev aria-label="Desplazar hacia la guía anterior" aria-controls="guides-track" aria-disabled="true">‹</button>
+            <button class="guides-control" type="button" data-guides-next aria-label="Desplazar hacia la guía siguiente" aria-controls="guides-track">›</button>
+          </div>
         </div>
 
-        <ul class="guides-grid" role="list">
-          <li class="guide-card reveal" id="constanza-iselli">
+        <ul class="guides-grid reveal" id="guides-track" role="list" tabindex="0" aria-label="Tarjetas de guías">
+          <li class="guide-card" id="constanza-iselli">
             <button class="guide-card__btn" type="button" command="show-modal" commandfor="modal-constanza-iselli" data-guide-open="modal-constanza-iselli">
               <figure class="media media--4x5 guide-card__media">
                 <img src="../assets/img/guias/equipo-constanza-iselli.png" alt="Constanza Iselli, guía de ASTAU" width="1000" height="1250" loading="lazy" decoding="async">
@@ -257,7 +261,7 @@
             </button>
           </li>
 
-          <li class="guide-card reveal" id="jesica-doldan">
+          <li class="guide-card" id="jesica-doldan">
             <button class="guide-card__btn" type="button" command="show-modal" commandfor="modal-jesica-doldan" data-guide-open="modal-jesica-doldan">
               <figure class="media media--4x5 guide-card__media">
                 <img src="../assets/img/guias/equipo-jesica-doldan.png" alt="Jesica Doldan, guía de ASTAU" width="1000" height="1250" loading="lazy" decoding="async">
@@ -269,7 +273,7 @@
             </button>
           </li>
 
-          <li class="guide-card reveal" id="lucia-larroude">
+          <li class="guide-card" id="lucia-larroude">
             <button class="guide-card__btn" type="button" command="show-modal" commandfor="modal-lucia-larroude" data-guide-open="modal-lucia-larroude">
               <figure class="media media--4x5 guide-card__media">
                 <img src="../assets/img/guias/equipo-lucia-larroude.png" alt="Lucía Larroudé, guía de ASTAU" width="1000" height="1250" loading="lazy" decoding="async">
@@ -281,7 +285,7 @@
             </button>
           </li>
 
-          <li class="guide-card reveal" id="paz-rufino">
+          <li class="guide-card" id="paz-rufino">
             <button class="guide-card__btn" type="button" command="show-modal" commandfor="modal-paz-rufino" data-guide-open="modal-paz-rufino">
               <figure class="media media--4x5 guide-card__media">
                 <img src="../assets/img/guias/equipo-paz-rufino.jpg" alt="Paz Rufino, guía de ASTAU" width="1000" height="1250" loading="lazy" decoding="async">
@@ -293,7 +297,7 @@
             </button>
           </li>
 
-          <li class="guide-card reveal" id="melisa-larsen">
+          <li class="guide-card" id="melisa-larsen">
             <button class="guide-card__btn" type="button" command="show-modal" commandfor="modal-melisa-larsen" data-guide-open="modal-melisa-larsen">
               <figure class="media media--4x5 guide-card__media">
                 <img src="../assets/img/guias/equipo-melisa-larsen.jpg" alt="Melisa Larsen, guía de ASTAU" width="1000" height="1250" loading="lazy" decoding="async">

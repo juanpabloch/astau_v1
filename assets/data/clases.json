@@ -1,9 +1,9 @@
 {
   "whatsapp": "5491137042408",
   "horarios": {
-    "actualizado": "noviembre de 2026",
+    "actualizado": "Enero de 2027",
     "notas": [
-      "Los días que hay meditación, la clase de Ashtanga Yoga finaliza a las 20 h."
+      "Los días que hay meditación, la clase de Ashtanga Yoga finaliza a las 20:00 hs."
     ],
     "yoga": [
       {
@@ -22,6 +22,14 @@
         "inicio": "17:00",
         "fin": "18:00",
         "guia": "Jesica"
+      },
+      {
+        "dia": "lunes",
+        "practica": "yoga-terapia",
+        "nombre": "Yoga Terapia",
+        "inicio": "20:30",
+        "fin": "21:30",
+        "guia": "Melisa"
       },
       {
         "dia": "lunes",
@@ -154,8 +162,8 @@
         "dia": "viernes",
         "practica": "yin-yoga",
         "nombre": "Yin Yoga",
-        "inicio": "17:45",
-        "fin": "18:45",
+        "inicio": "17:00",
+        "fin": "18:00",
         "guia": "Lucía"
       },
       {
@@ -171,8 +179,8 @@
       "clases": [
         {
           "dia": "Miércoles",
-          "inicio": "20:30",
-          "fin": "21:00",
+          "inicio": "20:00",
+          "fin": "20:30",
           "nombre": "Meditación",
           "info": "Constanza"
         },

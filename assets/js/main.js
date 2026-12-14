@@ -273,6 +273,82 @@
 
   /* 2. Header ------------------------------------------------------------ */
 
+  function initAnchorScroll() {
+    if (!window.history.pushState) return;
+
+    var motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    var frame = null;
+
+    function cancelScroll() {
+      if (frame === null) return;
+      window.cancelAnimationFrame(frame);
+      frame = null;
+    }
+
+    document.addEventListener("click", function (event) {
+      if (event.defaultPrevented || !motion.matches || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      var link = event.target.closest("a[href]");
+      if (!link || link.classList.contains("skip") || link.hasAttribute("target") ||
+          link.hasAttribute("download") || !link.hash || link.origin !== window.location.origin ||
+          link.pathname !== window.location.pathname || link.search !== window.location.search) return;
+
+      var id;
+      try {
+        id = decodeURIComponent(link.hash.slice(1));
+      } catch (error) {
+        return;
+      }
+      var target = document.getElementById(id);
+      var root = document.scrollingElement;
+      if (!target || !root || !target.getClientRects().length || target.closest("dialog")) return;
+
+      var from = window.scrollY;
+      var padding = parseFloat(window.getComputedStyle(root).scrollPaddingTop) || 0;
+      var margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+      var maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+      var to = Math.max(0, Math.min(from + target.getBoundingClientRect().top - padding - margin, maxScroll));
+      var distance = to - from;
+      if (Math.abs(distance) < 1) return;
+
+      event.preventDefault();
+      cancelScroll();
+      if (window.location.hash !== link.hash) window.history.pushState(null, "", link.hash);
+
+      var duration = Math.min(1050, 450 + Math.sqrt(Math.abs(distance)) * 8);
+      var start = null;
+
+      function step(now) {
+        if (start === null) start = now;
+        var progress = Math.min((now - start) / duration, 1);
+        var eased = progress * progress * (3 - 2 * progress);
+        window.scrollTo({ top: from + distance * eased, behavior: "instant" });
+
+        if (progress < 1) {
+          frame = window.requestAnimationFrame(step);
+          return;
+        }
+
+        frame = null;
+        if (!target.hasAttribute("tabindex") && target.tabIndex < 0) {
+          target.setAttribute("tabindex", "-1");
+          target.addEventListener("blur", function () {
+            target.removeAttribute("tabindex");
+          }, { once: true });
+        }
+        target.focus({ preventScroll: true });
+      }
+
+      frame = window.requestAnimationFrame(step);
+    });
+
+    ["wheel", "pointerdown", "keydown", "popstate"].forEach(function (eventName) {
+      window.addEventListener(eventName, cancelScroll, { passive: true });
+    });
+    motion.addEventListener("change", cancelScroll);
+  }
+
   function initHeader() {
     var header = $(".header");
     if (!header) return;
@@ -934,9 +1010,7 @@
     try {
       var canvas = document.createElement("canvas");
       var width = 1600;
-      var height = 1180;
       canvas.width = width;
-      canvas.height = height;
       var ctx = canvas.getContext("2d");
       if (!ctx) {
         window.print();
@@ -947,40 +1021,18 @@
       var padX = 72;
       var padY = 64;
 
-      /* Fondo cálido ASTAU */
-      ctx.fillStyle = "#eeeae4";
-      ctx.fillRect(0, 0, width, height);
-
-      /* Encabezado */
-      ctx.fillStyle = "#5b2e44";
-      ctx.font = "500 18px " + font;
-      ctx.fillText("ASTAU · YOGA & MEDITACIÓN", padX, padY + 18);
-
-      ctx.fillStyle = "#383838";
-      ctx.font = "400 44px " + font;
-      ctx.fillText("Horarios", padX, padY + 72);
-
       var notes = $$(".sched__notes p", ui).map(function (p) {
         return p.textContent.trim();
-      });
+      }).filter(Boolean);
       var updatedNote = notes.find(function (t) {
         return /actualizados/i.test(t);
       });
-      if (updatedNote) {
-        ctx.fillStyle = "#7d776f";
-        ctx.font = "400 18px " + font;
-        ctx.textAlign = "right";
-        ctx.fillText(updatedNote, width - padX, padY + 70);
-        ctx.textAlign = "left";
-      }
-
       /* Grilla de 6 días alineada por fila horaria */
       var dayEls = $$(".sched .day", ui);
       var cols = Math.max(dayEls.length, 1);
       var colGap = 18;
       var gridTop = padY + 116;
       var colW = (width - padX * 2 - colGap * (cols - 1)) / cols;
-      var maxY = gridTop;
       var rowH = 118;
       var rowGapPx = 12;
       var bandGapPx = 18;
@@ -1004,7 +1056,75 @@
         bandTopOffsets[b.id] = runningY;
         runningY += bandMaxRows[b.id] * (rowH + rowGapPx) - rowGapPx;
       });
-      maxY = runningY;
+      /* Ubica el pie después de la grilla y calcula la altura antes de dibujar. */
+      var footerTop = Math.max(runningY + 28, 940);
+      var footerY = footerTop + 34;
+      var footerWidth = width - padX * 2;
+      var footerRows = [];
+
+      function addFooterText(text, textFont, color, lineHeight, gapAfter) {
+        ctx.font = textFont + " " + font;
+        var line = "";
+        text.split(/\s+/).forEach(function (word) {
+          var next = line ? line + " " + word : word;
+          if (line && ctx.measureText(next).width > footerWidth) {
+            footerRows.push({ text: line, y: footerY, font: ctx.font, color: color });
+            footerY += lineHeight;
+            line = word;
+          } else {
+            line = next;
+          }
+        });
+        footerRows.push({ text: line, y: footerY, font: ctx.font, color: color });
+        footerY += gapAfter;
+      }
+
+      var medSlots = $$(".med__slots .slot", ui);
+      if (medSlots.length) {
+        var medLine = medSlots.map(function (slot) {
+          var day = $(".med__day", slot);
+          var time = $(".slot__time", slot);
+          var info = $(".slot__info", slot);
+          return [day && day.textContent.trim(), time && time.textContent.trim(),
+            info && "(" + info.textContent.trim() + ")"].filter(Boolean).join(" ");
+        }).join(" · ");
+
+        addFooterText("MEDITACIÓN · DOS VECES AL MES", "500 15px", "#5b2e44", 23, 34);
+        addFooterText(medLine, "400 19px", "#383838", 28, 50);
+      }
+
+      notes.filter(function (note) {
+        return !/actualizados/i.test(note);
+      }).forEach(function (note) {
+        addFooterText(note, "400 15px", "#7d776f", 23, 26);
+      });
+
+      footerY += 13;
+      let contactY = footerY;
+
+      addFooterText("Austria 2272, 1° A, Recoleta, CABA · +54 9 11 3704 2408 · @astau.yogastudio",
+        "400 15px", "#7d776f", 23, 0);
+
+      var height = Math.max(1180, footerY + 52);
+      canvas.height = height;
+      ctx.fillStyle = "#eeeae4";
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = "#5b2e44";
+      ctx.font = "500 18px " + font;
+      ctx.fillText("ASTAU · YOGA & MEDITACIÓN", padX, padY + 18);
+
+      ctx.fillStyle = "#383838";
+      ctx.font = "400 44px " + font;
+      ctx.fillText("Horarios", padX, padY + 72);
+
+      if (updatedNote) {
+        ctx.fillStyle = "#7d776f";
+        ctx.font = "400 18px " + font;
+        ctx.textAlign = "right";
+        ctx.fillText(updatedNote, width - padX, padY + 70);
+        ctx.textAlign = "left";
+      }
 
       dayEls.forEach(function (dayEl, idx) {
         var x = padX + idx * (colW + colGap);
@@ -1062,48 +1182,21 @@
         });
       });
 
-      /* Meditación */
-      var medY = Math.max(maxY + 28, height - 240);
-      var medSlots = $$(".med__slots .slot", ui);
-      if (medSlots.length) {
-        ctx.strokeStyle = "#c0b8b1";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(padX, medY);
-        ctx.lineTo(width - padX, medY);
-        ctx.stroke();
+      ctx.strokeStyle = "#c0b8b1";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX, footerTop);
+      ctx.lineTo(width - padX, footerTop);
+      ctx.stroke();
 
-        ctx.fillStyle = "#5b2e44";
-        ctx.font = "500 15px " + font;
-        ctx.fillText("MEDITACIÓN · DOS VECES AL MES", padX, medY + 34);
-
-        var medLine = medSlots
-          .map(function (s) {
-            var d = ($(".med__day", s) ? $(".med__day", s).textContent : "").trim();
-            var t = ($(".slot__time", s) ? $(".slot__time", s).textContent : "").trim();
-            var i = ($(".slot__info", s) ? $(".slot__info", s).textContent : "").trim();
-            return d + " " + t + (i ? " (" + i + ")" : "");
-          })
-          .join("   ·   ");
-
-        ctx.fillStyle = "#383838";
-        ctx.font = "400 19px " + font;
-        ctx.fillText(medLine, padX, medY + 68);
-      }
-
-      /* Notas y pie */
-      var generalNotes = notes.filter(function (t) {
-        return !/actualizados/i.test(t);
+      footerRows.forEach(function (row) {
+        ctx.fillStyle = row.color;
+        ctx.font = row.font;
+        // ctx.fillText(row.text, padX, row.y, footerWidth);
+        var isContact = row.y >= contactY;
+        ctx.textAlign = isContact ? "right" : "left";
+        ctx.fillText(row.text, isContact ? width - padX : padX, row.y, footerWidth);
       });
-      if (generalNotes.length) {
-        ctx.fillStyle = "#7d776f";
-        ctx.font = "400 15px " + font;
-        ctx.fillText(generalNotes[0], padX, height - 88);
-      }
-
-      ctx.fillStyle = "#7d776f";
-      ctx.font = "400 15px " + font;
-      ctx.fillText("Austria 2272, 1° A, Recoleta, CABA · +54 9 11 3704 2408 · @astau.yogastudio", padX, height - 52);
 
       var url = canvas.toDataURL("image/png");
       var link = document.createElement("a");
@@ -1606,6 +1699,59 @@
     });
   }
 
+  function initGuidesCarousel() {
+    var root = $("[data-guides-carousel]");
+    if (!root) return;
+
+    var track = $(".guides-grid", root);
+    var cards = $$(".guide-card", track);
+    var controls = $(".guides-controls", root);
+    var prev = $("[data-guides-prev]", controls);
+    var next = $("[data-guides-next]", controls);
+    var edgeTolerance = 2;
+
+    function maxScroll() {
+      return track.scrollWidth - track.clientWidth;
+    }
+
+    function syncControls() {
+      prev.setAttribute("aria-disabled", String(track.scrollLeft <= edgeTolerance));
+      next.setAttribute("aria-disabled", String(track.scrollLeft >= maxScroll() - edgeTolerance));
+    }
+
+    function move(direction) {
+      var current = track.scrollLeft;
+      var limit = maxScroll();
+      if (direction < 0 && current <= edgeTolerance) return;
+      if (direction > 0 && current >= limit - edgeTolerance) return;
+
+      var target = direction > 0 ? limit : 0;
+      cards.forEach(function (card) {
+        var position = card.offsetLeft;
+        if (direction > 0 && position > current + edgeTolerance) {
+          target = Math.min(target, position);
+        } else if (direction < 0 && position < current - edgeTolerance) {
+          target = Math.max(target, position);
+        }
+      });
+      track.scrollTo({ left: target, behavior: reduceMotion ? "instant" : "smooth" });
+    }
+
+    prev.addEventListener("click", function () { move(-1); });
+    next.addEventListener("click", function () { move(1); });
+    track.addEventListener("keydown", function (event) {
+      if (event.target !== track) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    track.addEventListener("scroll", syncControls, { passive: true });
+    window.addEventListener("resize", syncControls);
+    syncControls();
+    controls.hidden = false;
+  }
+
   function initGuideModals() {
     var RETURN_KEY = "astau_return_practicas";
 
@@ -1769,6 +1915,9 @@
           if (other !== modal && other.open) other.close();
         });
         if (!modal.open) {
+          var card = document.getElementById(hash);
+          var track = card && card.closest(".guides-grid");
+          if (track) track.scrollLeft = card.offsetLeft;
           modal.removeAttribute("data-closing");
           modal.showModal();
         }
@@ -1784,6 +1933,7 @@
   initTracking();
   initHeader();
   initMenu();
+  initAnchorScroll();
   initMobileCta();
   initReadingScene();
   initReveal();
@@ -1791,6 +1941,7 @@
   initIndexCarousel();
   initSchedule();
   initFaq();
+  initGuidesCarousel();
   initGuideModals();
   initHeroVideo();
 })();
