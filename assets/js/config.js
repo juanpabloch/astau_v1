@@ -28,8 +28,8 @@ window.ASTAU_CONFIG = {
    * video definitivo tiene ese audio.
    */
   heroVideo: {
-    webm: "assets/video/hero_index.webm",
-    mp4: "assets/video/hero_index.mp4",
+    webm: "assets/video/hero_index_v2.webm",
+    mp4: "assets/video/hero_index_v2.mp4",
     sound: true
   }
 };

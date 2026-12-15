@@ -1261,7 +1261,7 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 
 #practicas-titulo {
   font-size: 1.3rem;
-  font-weight: 260;
+  font-weight: 240;
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -2136,21 +2136,36 @@ html:not(.js) .sched__scrollbar {
   margin-bottom: clamp(2.25rem, 5vw, 4rem);
 }
 
+.guides-carousel {
+  --guides-control-size: 2.75rem;
+  --guides-control-width: min(var(--gutter), var(--guides-control-size));
+  position: relative;
+}
+
 .guides-controls:not([hidden]) {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--guides-control-width));
+  z-index: 1;
   display: flex;
-  gap: var(--s-2);
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
 .guides-control {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--c-line);
-  border-radius: 50%;
+  width: var(--guides-control-width);
+  height: var(--guides-control-size);
   color: var(--c-text);
-  font-size: 1.5rem;
+  font-size: 2rem;
   line-height: 1;
+  pointer-events: auto;
+}
+
+.guides-control:focus-visible {
+  outline-offset: -3px;
 }
 
 .guides-control[aria-disabled="true"] {
@@ -2159,17 +2174,12 @@ html:not(.js) .sched__scrollbar {
 }
 
 .guides-control:not([aria-disabled="true"]):hover {
-  border-color: var(--c-accent);
   color: var(--c-accent);
 }
 
-.guides-head,
 .guides-grid {
-  max-width: 24rem;
-  margin-inline: auto;
-}
-
-.guides-grid {
+  --guides-visible: 1;
+  --guides-peek: clamp(1.5rem, 5vw, 4rem);
   position: relative;
   display: flex;
   gap: var(--gap);
@@ -2184,7 +2194,7 @@ html:not(.js) .sched__scrollbar {
 }
 
 .guides-grid > .guide-card {
-  flex: 0 0 87%;
+  flex: 0 0 calc((100% - var(--guides-visible) * var(--gap) - var(--guides-peek)) / var(--guides-visible));
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -2253,13 +2263,8 @@ html:not(.js) .sched__scrollbar {
 }
 
 @media (min-width: 36rem) {
-  .guides-head,
   .guides-grid {
-    max-width: 48rem;
-  }
-
-  .guides-grid > .guide-card {
-    flex-basis: calc((100% - var(--gap)) / 2);
+    --guides-visible: 2;
   }
 }
 
@@ -3087,7 +3092,7 @@ body[data-page="astau"] .footer .site-footer__bottom {
     overflow: visible;
     scroll-snap-type: none;
     padding-bottom: 0;
-    border-top: 1px solid var(--c-line);
+    /* border-top: 1px solid var(--c-line); */
   }
 
   .index__item {
@@ -3341,13 +3346,8 @@ body[data-page="astau"] .footer .site-footer__bottom {
     grid-column: 6 / span 7;
   }
 
-  .guides-head,
   .guides-grid {
-    max-width: 72rem;
-  }
-
-  .guides-grid > .guide-card {
-    flex-basis: calc((100% - 2 * var(--gap)) / 3);
+    --guides-visible: 3;
   }
 
   .closing__inner {
