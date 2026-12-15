@@ -2030,7 +2030,8 @@ html:not(.js) .sched__scrollbar {
 }
 
 .reading-scene--about [data-reading-item] {
-  max-inline-size: calc(56rem - 2 * var(--gutter));
+  inline-size: 100%;
+  max-inline-size: 52rem;
   justify-self: start;
   margin-inline: 0;
   padding-inline-start: clamp(0.75rem, 1.5vw, 1.5rem);
@@ -2042,6 +2043,7 @@ html:not(.js) .sched__scrollbar {
   font-size: clamp(1.125rem, 2.95vw, 1.8rem);
   font-weight: 260;
   line-height: 1.55;
+  text-wrap: wrap;
 }
 
 .reading-scene--about .reading-scene__text em {
