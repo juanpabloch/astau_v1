@@ -1257,6 +1257,7 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 
 .index-head {
   margin-bottom: var(--s-1);
+  border-bottom: 1px solid var(--c-line);
 }
 
 #practicas-titulo {
@@ -1265,6 +1266,7 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
+  padding: 0 0 10px 0;
 }
 
 .index__controls {
@@ -2016,16 +2018,16 @@ html:not(.js) .sched__scrollbar {
 }
 
 .reading-scene__cta {
-  margin-block-start: var(--s-3);
+  margin-block-start: var(--s-5);
 }
 
 .reading-scene--about {
-  padding-block: clamp(8rem, 15vw, 13rem);
+  /* padding-block: clamp(8rem, 15vw, 13rem); */
 }
 
 .reading-scene--about .reading-scene__content {
   max-width: var(--maxw);
-  row-gap: clamp(4.5rem, 9vw, 7.5rem);
+  row-gap: clamp(4.5rem, 9vw, 7rem);
   text-align: start;
 }
 
@@ -3068,7 +3070,7 @@ body[data-page="astau"] .footer .site-footer__bottom {
   }
 
   .index-head {
-    grid-column: 1 / span 7;
+    grid-column: 1 / -1;
     grid-row: 1;
     margin-bottom: clamp(2.75rem, 5.5svh, 4.25rem);
   }

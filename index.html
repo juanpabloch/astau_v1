@@ -25,7 +25,7 @@
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/poster-inicio.webp?v=2" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/img/poster-inicio.webp?v=3" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="expect" href="#hero-inicio" blocking="render">
@@ -195,8 +195,8 @@
     <section class="hero" id="hero-inicio" aria-labelledby="hero-titulo">
       <div class="hero__media" data-hero-video>
         <picture>
-          <source srcset="assets/img/poster-inicio.webp?v=2" type="image/webp">
-          <img src="assets/img/poster-inicio.jpg?v=2" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
+          <source srcset="assets/img/poster-inicio.webp?v=3" type="image/webp">
+          <img src="assets/img/poster-inicio.jpg?v=3" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
         </picture>
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
@@ -319,31 +319,36 @@
     </section>
 
 
-    <section class="reading-scene" aria-labelledby="manifiesto-titulo">
+    <section class="reading-scene reading-scene--about" aria-labelledby="manifiesto-titulo">
       <h2 class="sr-only" id="manifiesto-titulo">La práctica</h2>
       <img class="reading-scene__watermark" src="assets/brand/isotipo-color.svg" alt="" width="680" height="680" loading="lazy" decoding="async">
 
       <div class="wrap reading-scene__content">
-        <div data-reading-item>
-          <p class="reading-scene__prompt">El mundo pide velocidad</p>
-          <p class="reading-scene__text">La práctica&nbsp;pide <em>presencia</em></p>
-        </div>
+        <p class="reading-scene__text" data-reading-item>
+          El mundo pide velocidad
+          <br>
+          <em>La práctica&nbsp;pide presencia</em>
+        </p>
 
-        <div data-reading-item>
-          <p class="reading-scene__prompt">El mundo pide rendimiento</p>
-          <p class="reading-scene__text">La práctica propone <em>observación</em></p>
-        </div>
+        <p class="reading-scene__text" data-reading-item>
+          El mundo pide rendimiento
+          <br>
+          <em>La práctica propone observación</em>
+        </p>
 
-        <div data-reading-item>
-          <p class="reading-scene__prompt">El mundo busca resultados</p>
-          <p class="reading-scene__text">La práctica trabaja sobre el <em>proceso</em></p>
-        </div>
+        <p class="reading-scene__text" data-reading-item>
+          El mundo busca resultados
+          <br>
+          <em>La práctica trabaja sobre el proceso</em>
+        </p>
 
-        <div class="reading-scene__closing">
-          <div data-reading-item>
-            <p class="reading-scene__prompt">El mundo está lleno de estímulos</p>
-            <p class="reading-scene__text">En ASTAU creamos un espacio para que vuelvas a&nbsp;<em>conectar con vos</em></p>
-          </div>
+        <div>
+          <p class="reading-scene__text" data-reading-item>
+            El mundo está lleno de estímulos
+            <br>
+            <em>En ASTAU creamos un espacio para que vuelvas a&nbsp;conectar con vos</em>
+          </p>
+
           <a class="link reading-scene__cta" href="astau/">Conocé más</a>
         </div>
       </div>
@@ -507,7 +512,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=3" defer></script>
+  <script src="assets/js/config.js?v=4" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
