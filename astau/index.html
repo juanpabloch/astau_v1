@@ -25,9 +25,10 @@
   <link rel="manifest" href="../site.webmanifest">
 
   <link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/img/poster-astau.webp?v=2" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="../assets/img/poster-astau-mobile.webp?v=1" as="image" type="image/webp" fetchpriority="high" media="(max-width: 63.99rem) and (orientation: portrait)">
+  <link rel="preload" href="../assets/img/poster-astau.webp?v=2" as="image" type="image/webp" fetchpriority="high" media="not all and (max-width: 63.99rem) and (orientation: portrait)">
   <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/main.css?v=foco-suave-8">
+  <link rel="stylesheet" href="../assets/css/main.css?v=foco-suave-13">
   <link rel="expect" href="#hero-astau" blocking="render">
   <script>document.documentElement.classList.add("js");</script>
 
@@ -206,10 +207,16 @@
     <section class="page-head" id="hero-astau">
       <div class="page-head__media" aria-hidden="true">
         <picture>
+          <!-- Mobile vertical: recorte 9:16 centrado en la mano -->
+          <source srcset="../assets/img/poster-astau-mobile.webp?v=1" type="image/webp" media="(max-width: 63.99rem) and (orientation: portrait)" width="720" height="1280">
+          <source srcset="../assets/img/poster-astau-mobile.jpg?v=1" type="image/jpeg" media="(max-width: 63.99rem) and (orientation: portrait)" width="720" height="1280">
           <source srcset="../assets/img/poster-astau.webp?v=2" type="image/webp">
           <img src="../assets/img/poster-astau.jpg?v=2" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
         </picture>
-        <video poster="../assets/img/poster-astau.webp?v=2" autoplay muted loop playsinline preload="metadata">
+        <!-- Sin atributo poster: la <picture> de atrás hace de poster y elige la versión según pantalla -->
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="../assets/video/hero-equipo-astau-mobile.webm" type="video/webm" media="(max-width: 63.99rem) and (orientation: portrait)">
+          <source src="../assets/video/hero-equipo-astau-mobile.mp4" type="video/mp4" media="(max-width: 63.99rem) and (orientation: portrait)">
           <source src="../assets/video/hero-equipo-astau-v2.webm" type="video/webm">
           <source src="../assets/video/hero-equipo-astau-v2.mp4" type="video/mp4">
         </video>
