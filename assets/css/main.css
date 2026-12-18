@@ -925,12 +925,12 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 }
 
 @keyframes heroTextFade1 {
-  0%, 36% {
+  0%, 38% {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
-  50%, 86% {
+  46%, 92% {
     opacity: 0;
     transform: translateY(-2px);
     pointer-events: none;
@@ -943,17 +943,17 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 }
 
 @keyframes heroTextFade2 {
-  0%, 36% {
+  0%, 50% {
     opacity: 0;
     transform: translateY(2px);
     pointer-events: none;
   }
-  50%, 86% {
+  58%, 84% {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
-  100% {
+  92%, 100% {
     opacity: 0;
     transform: translateY(-2px);
     pointer-events: none;
