@@ -25,7 +25,8 @@
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/poster-inicio.webp?v=3" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/img/poster-index-mobile.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 63.99rem) and (orientation: portrait)">
+  <link rel="preload" href="assets/img/poster-index.webp" as="image" type="image/webp" fetchpriority="high" media="not ((max-width: 63.99rem) and (orientation: portrait))">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="expect" href="#hero-inicio" blocking="render">
@@ -190,14 +191,22 @@
 
 
   <main id="contenido">
-    <!-- HERO. Video de fondo: rutas en assets/js/config.js. La imagen es el póster
-         y lo que se ve sin JavaScript o con "reducir movimiento". -->
+    <!-- HERO. Video de fondo inline (versión vertical en mobile). La imagen es el póster
+         y lo que se ve con "reducir movimiento" o ahorro de datos. -->
     <section class="hero" id="hero-inicio" aria-labelledby="hero-titulo">
       <div class="hero__media" data-hero-video>
         <picture>
-          <source srcset="assets/img/poster-inicio.webp?v=3" type="image/webp">
-          <img src="assets/img/poster-inicio.jpg?v=3" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
+          <source srcset="assets/img/poster-index-mobile.webp" type="image/webp" media="(max-width: 63.99rem) and (orientation: portrait)" width="720" height="1280">
+          <source srcset="assets/img/poster-index-mobile.jpg" type="image/jpeg" media="(max-width: 63.99rem) and (orientation: portrait)" width="720" height="1280">
+          <source srcset="assets/img/poster-index.webp" type="image/webp">
+          <img src="assets/img/poster-index.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
         </picture>
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="assets/video/hero_index_v5-mobile.webm" type="video/webm" media="(max-width: 63.99rem) and (orientation: portrait)">
+          <source src="assets/video/hero_index_v5-mobile.mp4" type="video/mp4" media="(max-width: 63.99rem) and (orientation: portrait)">
+          <source src="assets/video/hero_index_v5.webm" type="video/webm">
+          <source src="assets/video/hero_index_v5.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
 
@@ -512,7 +521,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=4" defer></script>
+  <script src="assets/js/config.js?v=5" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1542,31 +1542,42 @@
     var controls = $("[data-hero-controls]");
     var settings = config.heroVideo || {};
     var heroVideoEl = null;
+    /* Si el HTML ya trae el <video> (con sus <source> por media query), se usa ése;
+       si no, se crea a partir de config.heroVideo. */
+    var inlineVideo = media ? $("video", media) : null;
 
-    if (media && (settings.mp4 || settings.webm) && !reduceMotion && !saveData) {
-      var poster = $("img", media);
-      var prefix = media.getAttribute("data-hero-video") || "";
-      var video = document.createElement("video");
+    if (inlineVideo && (reduceMotion || saveData)) {
+      inlineVideo.removeAttribute("autoplay");
+      inlineVideo.pause();
+    }
+
+    if (media && (inlineVideo || settings.mp4 || settings.webm) && !reduceMotion && !saveData) {
+      var video = inlineVideo || document.createElement("video");
       heroVideoEl = video;
-      video.muted = true;
-      video.loop = true;
-      video.autoplay = true;
-      video.playsInline = true;
-      video.width = 1280;
-      video.height = 720;
-      video.setAttribute("playsinline", "");
-      video.setAttribute("muted", "");
-      video.setAttribute("preload", "metadata");
-      video.setAttribute("aria-hidden", "true");
-      if (poster) video.poster = poster.currentSrc || poster.src;
 
-      [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (pair) {
-        if (!settings[pair[0]]) return;
-        var source = document.createElement("source");
-        source.src = prefix + settings[pair[0]];
-        source.type = pair[1];
-        video.appendChild(source);
-      });
+      if (!inlineVideo) {
+        var poster = $("img", media);
+        var prefix = media.getAttribute("data-hero-video") || "";
+        video.muted = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.width = 1280;
+        video.height = 720;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("muted", "");
+        video.setAttribute("preload", "metadata");
+        video.setAttribute("aria-hidden", "true");
+        if (poster) video.poster = poster.currentSrc || poster.src;
+
+        [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (pair) {
+          if (!settings[pair[0]]) return;
+          var source = document.createElement("source");
+          source.src = prefix + settings[pair[0]];
+          source.type = pair[1];
+          video.appendChild(source);
+        });
+      }
 
       function button(label, onClick) {
         var b = document.createElement("button");
@@ -1619,9 +1630,14 @@
         true
       );
 
-      media.appendChild(video);
-      var attempt = video.play();
-      if (attempt && attempt.catch) attempt.catch(function () {});
+      if (!inlineVideo) media.appendChild(video);
+      if (!video.paused && video.readyState >= 2) {
+        /* Ya arrancó por autoplay antes de que corriera este script */
+        video.dispatchEvent(new Event("playing"));
+      } else {
+        var attempt = video.play();
+        if (attempt && attempt.catch) attempt.catch(function () {});
+      }
     }
 
     if (!reduceMotion && !saveData) {

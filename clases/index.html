@@ -25,7 +25,8 @@
   <link rel="manifest" href="../site.webmanifest">
 
   <link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/img/poster-clases.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="../assets/img/poster-clases-mobile.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 63.99rem) and (orientation: portrait)">
+  <link rel="preload" href="../assets/img/poster-clases.webp?v=2" as="image" type="image/webp" fetchpriority="high" media="not ((max-width: 63.99rem) and (orientation: portrait))">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="expect" href="#hero-clases" blocking="render">
@@ -310,12 +311,12 @@
     <section class="page-head" id="hero-clases">
       <div class="page-head__media" aria-hidden="true">
         <picture>
-          <source srcset="../assets/img/poster-clases.webp" type="image/webp">
-          <img src="../assets/img/poster-clases.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
+          <source srcset="../assets/img/poster-clases.webp?v=2" type="image/webp">
+          <img src="../assets/img/poster-clases.jpg?v=2" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
         </picture>
-        <video class="video-hero_clases" poster="../assets/img/poster-clases.webp" autoplay muted loop playsinline preload="metadata">
-          <source src="../assets/video/hero_clases.webm" type="video/webm">
-          <source src="../assets/video/hero_clases.mp4" type="video/mp4">
+        <video class="video-hero_clases" poster="../assets/img/poster-clases.webp?v=2" autoplay muted loop playsinline preload="metadata">
+          <source src="../assets/video/hero_clases_v1.webm" type="video/webm">
+          <source src="../assets/video/hero_clases_v1.mp4" type="video/mp4">
         </video>
       </div>
       <div class="page-head__overlay" aria-hidden="true"></div>
@@ -323,9 +324,9 @@
         <div class="page-head__title">
           <h1 class="display reveal"><span>Un camino</span> <span>Diferentes prácticas</span></h1>
         </div>
-        <div class="page-head__lead lead reveal">
-          <p style="margin-bottom: 1.10rem;">Prácticas adaptadas para todos <br>los niveles y edades.</p>
-          <p>Grupos reducidos y acompañamiento personalizado.</p>
+        <div class="page-head__lead lead reveal page-head__lead--fade-loop" aria-live="off">
+          <p class="fade-item">Prácticas adaptadas para todos <br>los niveles y edades.</p>
+          <p class="fade-item">Grupos reducidos y acompañamiento <br>personalizado.</p>
         </div>
       </div>
     </section>
@@ -354,11 +355,23 @@
               <p>En las clases estilo Mysore se practica en silencio y al propio ritmo, con una guía personalizada.</p>
               <p>Es ideal para quienes buscan cultivar el autoconocimiento, con autonomía y compromiso.</p>
             </div>
-            <dl class="meta reveal">
+            <dl class="meta practice__meta--desk reveal">
               <div><dt>Duración</dt><dd>120’ · Completar la primera serie suele llevar 90’ · Principiantes 45’ a 60’</dd></div>
               <div><dt>Guías</dt><dd><a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#paz-rufino">Paz Rufino</a></dd></div>
             </dl>
-            <p class="practice__more reveal"><a class="link" href="#horarios" data-goto-filter="ashtanga">Ver horarios de Ashtanga</a></p>
+            <p class="practice__more practice__more--desk reveal"><a class="link" href="#horarios" data-goto-filter="ashtanga">Ver horarios de Ashtanga</a></p>
+            <div class="practice__footer practice__footer--mob reveal">
+              <dl class="practice__meta">
+                <div class="practice__meta-item"><dt>Duración</dt><dd>120’</dd></div>
+                <div class="practice__meta-item"><dt>Guías</dt><dd><a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#paz-rufino">Paz Rufino</a></dd></div>
+              </dl>
+              <div class="practice__action">
+                <a class="practice__cta" href="#horarios" data-goto-filter="ashtanga" aria-label="Ver horarios de Ashtanga">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -372,11 +385,23 @@
               <p>Práctica de ritmo suave, que combina principios del yoga con saberes y métodos de la medicina china. Se trabaja sobre los tejidos yin del cuerpo (fascia, huesos, articulaciones y ligamentos) permitiendo así abrir espacios corporales.</p>
               <p>Se utilizan elementos de sostén como bolsters, bloques y cintos. Las asanas son de suelo y se mantienen por tiempos prolongados buscando un estiramiento y relajación profunda.</p>
             </div>
-            <dl class="meta reveal">
+            <dl class="meta practice__meta--desk reveal">
               <div><dt>Duración</dt><dd>60’</dd></div>
               <div><dt>Guía</dt><dd><a href="../astau/#lucia-larroude">Lucía Larroudé</a></dd></div>
             </dl>
-            <p class="practice__more reveal"><a class="link" href="#horarios" data-goto-filter="yin-yoga">Ver horarios de Yin Yoga</a></p>
+            <p class="practice__more practice__more--desk reveal"><a class="link" href="#horarios" data-goto-filter="yin-yoga">Ver horarios de Yin Yoga</a></p>
+            <div class="practice__footer practice__footer--mob reveal">
+              <dl class="practice__meta">
+                <div class="practice__meta-item"><dt>Duración</dt><dd>60’</dd></div>
+                <div class="practice__meta-item"><dt>Guía</dt><dd><a href="../astau/#lucia-larroude">Lucía Larroudé</a></dd></div>
+              </dl>
+              <div class="practice__action">
+                <a class="practice__cta" href="#horarios" data-goto-filter="yin-yoga" aria-label="Ver horarios de Yin Yoga">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -389,11 +414,23 @@
             <div class="prose practice__text reveal">
               <p>Práctica lenta y profunda para despertar la auto observación, la sensibilidad corporal y restaurar el equilibrio interno. A través de posturas combinadas con respiración consciente y atención plena, se fortalece y tonifica el cuerpo, se alinea la energía y se calma el sistema nervioso.</p>
             </div>
-            <dl class="meta reveal">
+            <dl class="meta practice__meta--desk reveal">
               <div><dt>Duración</dt><dd>60’</dd></div>
               <div><dt>Guía</dt><dd><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></dd></div>
             </dl>
-            <p class="practice__more reveal"><a class="link" href="#horarios" data-goto-filter="hatha-yoga">Ver horarios de Hatha Yoga</a></p>
+            <p class="practice__more practice__more--desk reveal"><a class="link" href="#horarios" data-goto-filter="hatha-yoga">Ver horarios de Hatha Yoga</a></p>
+            <div class="practice__footer practice__footer--mob reveal">
+              <dl class="practice__meta">
+                <div class="practice__meta-item"><dt>Duración</dt><dd>60’</dd></div>
+                <div class="practice__meta-item"><dt>Guía</dt><dd><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></dd></div>
+              </dl>
+              <div class="practice__action">
+                <a class="practice__cta" href="#horarios" data-goto-filter="hatha-yoga" aria-label="Ver horarios de Hatha Yoga">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -406,11 +443,23 @@
             <div class="prose practice__text reveal">
               <p>Una práctica que combina movimientos suaves, respiración consciente y el uso de elementos de apoyo para acompañar procesos de sanación. Trabaja la estabilidad, la movilidad y la relajación. Es ideal para quienes atraviesan lesiones o patologías, o buscan un ritmo más pausado como complemento de prácticas dinámicas.</p>
             </div>
-            <dl class="meta reveal">
+            <dl class="meta practice__meta--desk reveal">
               <div><dt>Duración</dt><dd>60’</dd></div>
               <div><dt>Guía</dt><dd><a href="../astau/#melisa-larsen">Melisa Larsen</a></dd></div>
             </dl>
-            <p class="practice__more reveal"><a class="link" href="#horarios" data-goto-filter="yoga-terapia">Ver horarios de Yoga Terapia</a></p>
+            <p class="practice__more practice__more--desk reveal"><a class="link" href="#horarios" data-goto-filter="yoga-terapia">Ver horarios de Yoga Terapia</a></p>
+            <div class="practice__footer practice__footer--mob reveal">
+              <dl class="practice__meta">
+                <div class="practice__meta-item"><dt>Duración</dt><dd>60’</dd></div>
+                <div class="practice__meta-item"><dt>Guía</dt><dd><a href="../astau/#melisa-larsen">Melisa Larsen</a></dd></div>
+              </dl>
+              <div class="practice__action">
+                <a class="practice__cta" href="#horarios" data-goto-filter="yoga-terapia" aria-label="Ver horarios de Yoga Terapia">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -423,11 +472,23 @@
             <div class="prose practice__text reveal">
               <p>Prácticas adaptadas a cada trimestre, que fortalecen, relajan y conectan con tu bebé a través de las posturas con respiración consciente y suave. Clases semipersonalizadas, con cupos reducidos, para acompañarte durante todo el embarazo en un espacio de conexión con otras mamás. El embarazo es un viaje, el yoga tu guía.</p>
             </div>
-            <dl class="meta reveal">
+            <dl class="meta practice__meta--desk reveal">
               <div><dt>Duración</dt><dd>60’</dd></div>
               <div><dt>Guía</dt><dd><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></dd></div>
             </dl>
-            <p class="practice__more reveal"><a class="link" href="#horarios" data-goto-filter="yoga-embarazo">Ver horarios de Yoga & Embarazo</a></p>
+            <p class="practice__more practice__more--desk reveal"><a class="link" href="#horarios" data-goto-filter="yoga-embarazo">Ver horarios de Yoga & Embarazo</a></p>
+            <div class="practice__footer practice__footer--mob reveal">
+              <dl class="practice__meta">
+                <div class="practice__meta-item"><dt>Duración</dt><dd>60’</dd></div>
+                <div class="practice__meta-item"><dt>Guía</dt><dd><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></dd></div>
+              </dl>
+              <div class="practice__action">
+                <a class="practice__cta" href="#horarios" data-goto-filter="yoga-embarazo" aria-label="Ver horarios de Yoga & Embarazo">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -441,11 +502,23 @@
               <p>Una práctica para transitar las distintas etapas de la maternidad después del nacimiento, desde el puerperio hasta la crianza temprana. A través del movimiento, la respiración y el encuentro con otras mujeres, te acompañamos en el proceso de reencontrarte con tu cuerpo, reconocer sus nuevas posibilidades y recuperar progresivamente fuerza, movilidad y conciencia del suelo pélvico.</p>
               <p>Un espacio para compartir emociones, experiencias y descubrimientos sobre el rol de maternar. En esta clase los bebés son bienvenidos.</p>
             </div>
-            <dl class="meta reveal">
+            <dl class="meta practice__meta--desk reveal">
               <div><dt>Duración</dt><dd>60’</dd></div>
               <div><dt>Guía</dt><dd><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></dd></div>
             </dl>
-            <p class="practice__more reveal"><a class="link" href="#horarios" data-goto-filter="yoga-maternidad">Ver horarios de Yoga & Maternidad</a></p>
+            <p class="practice__more practice__more--desk reveal"><a class="link" href="#horarios" data-goto-filter="yoga-maternidad">Ver horarios de Yoga & Maternidad</a></p>
+            <div class="practice__footer practice__footer--mob reveal">
+              <dl class="practice__meta">
+                <div class="practice__meta-item"><dt>Duración</dt><dd>60’</dd></div>
+                <div class="practice__meta-item"><dt>Guía</dt><dd><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></dd></div>
+              </dl>
+              <div class="practice__action">
+                <a class="practice__cta" href="#horarios" data-goto-filter="yoga-maternidad" aria-label="Ver horarios de Yoga & Maternidad">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -459,11 +532,23 @@
               <p>Un momento para cultivar la atención y la presencia, con la guía de la intuición, la sensibilidad y la respiración. Buscamos habitar la quietud y el silencio como un portal hacia la observación interna.</p>
               <p>En cada encuentro performamos un ritual para generar el hábito de una práctica individual y cotidiana, con el impulso y el sostén del grupo.</p>
             </div>
-            <dl class="meta reveal">
+            <dl class="meta practice__meta--desk reveal">
               <div><dt>Duración</dt><dd>30’</dd></div>
               <div><dt>Guías</dt><dd><a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#lucia-larroude">Lucía Larroudé</a></dd></div>
             </dl>
-            <p class="practice__more reveal"><a class="link" href="#horarios" data-goto-filter="meditacion">Ver fechas y horarios de&nbsp;Meditación</a></p>
+            <p class="practice__more practice__more--desk reveal"><a class="link" href="#horarios" data-goto-filter="meditacion">Ver fechas y horarios de&nbsp;Meditación</a></p>
+            <div class="practice__footer practice__footer--mob reveal">
+              <dl class="practice__meta">
+                <div class="practice__meta-item"><dt>Duración</dt><dd>30’</dd></div>
+                <div class="practice__meta-item"><dt>Guías</dt><dd><a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#lucia-larroude">Lucía Larroudé</a></dd></div>
+              </dl>
+              <div class="practice__action">
+                <a class="practice__cta" href="#horarios" data-goto-filter="meditacion" aria-label="Ver fechas y horarios de Meditación">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
       </div>

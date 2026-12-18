@@ -39,6 +39,21 @@
       tag: "Prácticas Mobile · P5 · Grilla de Postales en Calma",
       desc: "Grilla editorial de 2 columnas con aire generoso y cierre contemplativo ancho en Meditación. Equilibra protagonismo visual y recorrido corto."
     },
+    "c1": {
+      short: "C1 · Clases: Cierre 2 Col.",
+      tag: "Página Clases · C1 · Cierre Compacto en 2 Columnas",
+      desc: "Mantiene el formato editorial idéntico de clases/index.html. Reorganiza Duración + Guía a la izquierda y el CTA a la derecha en una misma franja bajo la línea divisoria, ahorrando ~770px de scroll."
+    },
+    "c2": {
+      short: "C2 · Clases: Fila Única",
+      tag: "Página Clases · C2 · Barra Divisoria Activa (Fila Única Inline)",
+      desc: "Mantiene el formato editorial actual. Condensa Duración, Guía y CTA en un único renglón horizontal continuo y equilibrado bajo la línea, ahorrando ~910px de scroll."
+    },
+    "c3": {
+      short: "C3 · Clases: Metas en Cabecera",
+      tag: "Página Clases · C3 · Metadatos en Cabecera + CTA al Pie",
+      desc: "Mantiene el formato actual. Reubica Duración y Guía como subtítulo junto al H2 y remata con la línea y el botón de horarios, ahorrando ~840px de scroll."
+    },
     "1": {
       short: "01 · Editorial",
       tag: "Propuesta 01 · Tu idea + Neue Montreal",

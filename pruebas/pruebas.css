@@ -1309,6 +1309,13 @@ body[data-context="astau"] .opt-sticky-track {
    ========================================================================== */
 
 .opt-aura {
+  /* ==========================================================================
+     AJUSTES FÁCILES · MODIFICÁ ESTOS 3 VALORES PARA CONTROLAR LAS TARJETAS:
+     ========================================================================== */
+  --aura-card-width: 44rem;       /* ANCHO: Subí a 46rem-50rem para más ancho, bajá a 38rem-40rem para más angosto */
+  --aura-card-height: 25rem;      /* ALTO: Subí a 27rem-30rem para más alto, bajá a 21rem-23rem para más petiso */
+  --aura-card-radius: 1.25rem;    /* ESQUINAS: 0.8rem más cuadradas, 1.5rem más redondeadas */
+
   position: relative;
   overflow: clip;
   background: #ebe6de;
@@ -1365,7 +1372,7 @@ body[data-context="astau"] .opt-sticky-track {
 }
 
 .aura-wrap {
-  max-width: 58rem;
+  max-width: clamp(24rem, 88vw, var(--aura-card-width, 44rem));
   text-align: center;
 }
 
@@ -1391,8 +1398,14 @@ body[data-context="astau"] .opt-sticky-track {
 }
 
 .aura-sheet {
-  padding: clamp(2.25rem, 4.5vw, 3.75rem) clamp(1.5rem, 4vw, 3.5rem);
-  border-radius: 1.5rem;
+  min-height: clamp(20rem, 44vh, var(--aura-card-height, 25rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--aura-card-radius, 1.25rem);
   background: rgb(238 234 228 / 0.62);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -1402,29 +1415,31 @@ body[data-context="astau"] .opt-sticky-track {
 
 .aura-pre {
   font-size: var(--fs-label);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--c-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .aura-statement {
-  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-size: clamp(1.25rem, 2.1vw, 1.4rem);
   font-weight: 360;
-  line-height: 1.14;
-  letter-spacing: -0.02em;
+  line-height: 1.46;
+  letter-spacing: 0.2em;
   color: var(--c-text);
   text-wrap: balance;
+  max-width: 26ch;
+  margin-inline: auto;
 }
 
 .aura-statement em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   color: var(--c-accent);
 }
 
 .aura-cta {
-  margin-top: 2.25rem;
+  margin-top: 1.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2316,4 +2331,295 @@ body[data-mode="practicas-mobile"] .context-bridge {
 
 .pm-tile--wide .pm-tile__media {
   aspect-ratio: 16 / 10;
+}
+
+/* ==========================================================================
+   PROPUESTAS MOBILE · PÁGINA CLASES (WRAP PRACTICES) (C1 a C3)
+   Soluciones al scroll vertical excesivo de clases/index.html
+   ========================================================================== */
+
+.pm-switcher__section {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.pm-switcher__section--clases {
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgb(84 34 56 / 0.2);
+}
+
+.pm-switcher__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.pm-switch-btn--clases {
+  border-color: rgb(84 34 56 / 0.3);
+  background: rgb(255 255 255 / 0.75);
+}
+
+.pm-switch-btn--clases.is-active,
+.pm-switch-btn--clases[aria-pressed="true"] {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-bg);
+}
+
+/* ==========================================================================
+   REORGANIZACIÓN DE METAS (DURACIÓN, GUÍA, CTA, LÍNEA) EN CLASES
+   Mantienen el formato editorial 100% intacto (foto 4:5, h2, prosa),
+   reorganizando únicamente el bloque de cierre para compactar el scroll.
+   ========================================================================== */
+
+.clases-opt-intro {
+  margin-bottom: var(--s-4);
+  padding: 1rem 1.15rem;
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(84 34 56 / 0.15);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.clases-opt-intro strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--c-accent);
+  margin-bottom: 0.25rem;
+}
+
+.clases-opt-intro p {
+  color: var(--c-text);
+  margin: 0;
+}
+
+.clases-opt-intro__badge {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  background: rgb(84 34 56 / 0.08);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   PROPUESTA C1 · Cierre Compacto en 2 Columnas
+   (Línea divisoria + Metas a la izquierda + CTA a la derecha en 1 sola franja)
+   -------------------------------------------------------------------------- */
+.practices--opt-c1 .practice {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.practices--opt-c1 .c1-footer {
+  margin-top: var(--s-3);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--c-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.practices--opt-c1 .c1-meta {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.practices--opt-c1 .c1-meta__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.practices--opt-c1 .c1-meta__label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  min-width: 4.8rem;
+}
+
+.practices--opt-c1 .c1-meta__val {
+  color: var(--c-text);
+}
+
+.practices--opt-c1 .c1-meta__val a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.practices--opt-c1 .c1-meta__val a:hover {
+  color: var(--c-accent);
+}
+
+.practices--opt-c1 .c1-cta-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  background: rgb(84 34 56 / 0.07);
+  border: 1px solid rgb(84 34 56 / 0.22);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--c-accent);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all var(--t-fast) var(--ease);
+}
+
+.practices--opt-c1 .c1-cta-link:hover,
+.practices--opt-c1 .c1-cta-link:focus-visible {
+  background: var(--c-accent);
+  color: var(--c-bg);
+  border-color: var(--c-accent);
+}
+
+/* --------------------------------------------------------------------------
+   PROPUESTA C2 · Barra Divisoria Activa (Fila Única Inline)
+   (Línea divisoria + Metas y CTA en un solo renglón continuo)
+   -------------------------------------------------------------------------- */
+.practices--opt-c2 .practice {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.practices--opt-c2 .c2-bar {
+  margin-top: var(--s-3);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--c-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.practices--opt-c2 .c2-bar__data {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--c-text);
+}
+
+.practices--opt-c2 .c2-time {
+  font-weight: 600;
+  color: var(--c-accent);
+}
+
+.practices--opt-c2 .c2-sep {
+  color: var(--c-muted);
+}
+
+.practices--opt-c2 .c2-guides a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.practices--opt-c2 .c2-guides a:hover {
+  color: var(--c-accent);
+}
+
+.practices--opt-c2 .c2-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.practices--opt-c2 .c2-link:hover {
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   PROPUESTA C3 · Metadatos en Cabecera + CTA Integrado con Línea al Pie
+   (Duración y Guías como subtítulo bajo el H2; pie libre con línea y link)
+   -------------------------------------------------------------------------- */
+.practices--opt-c3 .practice {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.practices--opt-c3 .c3-byline {
+  margin-top: 0.4rem;
+  margin-bottom: 0.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--c-muted);
+}
+
+.practices--opt-c3 .c3-byline__badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: rgb(84 34 56 / 0.08);
+  border: 1px solid rgb(84 34 56 / 0.18);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--c-accent);
+}
+
+.practices--opt-c3 .c3-byline__guides a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.practices--opt-c3 .c3-foot {
+  margin-top: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.practices--opt-c3 .c3-foot__line {
+  flex: 1;
+  height: 1px;
+  background: var(--c-line);
+}
+
+.practices--opt-c3 .c3-foot__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--c-accent);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.practices--opt-c3 .c3-foot__link:hover {
+  opacity: 0.75;
 }

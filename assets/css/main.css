@@ -74,6 +74,13 @@ svg {
 img,
 video {
   height: auto;
+  border-radius: calc(var(--radius) * 0.5);
+}
+
+:is(.hero__media, .page-head__media, .header__logo, .footer__logo) :is(img, video),
+.reading-scene__watermark,
+.closing__mark {
+  border-radius: 0;
 }
 
 a {
@@ -764,7 +771,8 @@ body[data-page="clases"] .mobile-cta__btn {
 .media {
   position: relative;
   overflow: hidden;
-  background: var(--c-surface);
+  /* background: var(--c-surface); */
+  border-radius: calc(var(--radius) * 0.5);
 }
 
 .media img,
@@ -772,6 +780,7 @@ body[data-page="clases"] .mobile-cta__btn {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: calc(var(--radius) * 0.5);
   transition: transform var(--t-slow) var(--ease);
 }
 
@@ -891,6 +900,64 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 
 .page-head__lead > p + p {
   margin-top: 0.25rem;
+}
+
+.page-head__lead--fade-loop {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.page-head__lead--fade-loop .fade-item {
+  grid-area: 1 / 1;
+  margin: 0;
+  will-change: opacity, transform;
+}
+
+.page-head__lead--fade-loop .fade-item:nth-child(1) {
+  opacity: 1;
+  animation: heroTextFade1 10s ease-in-out infinite;
+}
+
+.page-head__lead--fade-loop .fade-item:nth-child(2) {
+  opacity: 0;
+  animation: heroTextFade2 10s ease-in-out infinite;
+}
+
+@keyframes heroTextFade1 {
+  0%, 36% {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  50%, 86% {
+    opacity: 0;
+    transform: translateY(-2px);
+    pointer-events: none;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+@keyframes heroTextFade2 {
+  0%, 36% {
+    opacity: 0;
+    transform: translateY(2px);
+    pointer-events: none;
+  }
+  50%, 86% {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2px);
+    pointer-events: none;
+  }
 }
 
 .page-head__text {
@@ -1343,7 +1410,7 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 .index__thumb {
   display: block;
   aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) * 0.5);
   overflow: hidden;
   background: var(--c-surface);
 }
@@ -1352,6 +1419,7 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: calc(var(--radius) * 0.5);
   transition: transform var(--t-slow) var(--ease);
 }
 
@@ -1515,6 +1583,107 @@ html:not(.js) .index__markers {
 
 .practice__more {
   margin-top: var(--s-3);
+}
+
+/* Cierre de práctica: Responsive (Opción C1 en Mobile, formato clásico original en Desktop) */
+.practice__footer--mob {
+  display: none !important;
+}
+
+@media (max-width: 47.99rem) {
+  .practice__meta--desk,
+  .practice__more--desk {
+    display: none !important;
+  }
+
+  .practice__footer--mob {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: var(--s-3);
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .practice__footer--mob .practice__meta {
+    display: grid;
+    gap: 0.25rem;
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .practice__footer--mob .practice__meta > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .practice__footer--mob .practice__meta dt {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    min-width: 4.8rem;
+    flex-shrink: 0;
+  }
+
+  .practice__footer--mob .practice__meta dd {
+    color: var(--c-text);
+    margin: 0;
+  }
+
+  .practice__footer--mob .practice__meta dd a {
+    color: var(--c-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--t-fast) var(--ease);
+  }
+
+  .practice__footer--mob .practice__meta dd a:hover,
+  .practice__footer--mob .practice__meta dd a:focus-visible {
+    color: var(--c-accent);
+  }
+
+  .practice__footer--mob .practice__action {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .practice__footer--mob .practice__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.95rem;
+    background: rgb(84 34 56 / 0.07);
+    border: 1px solid rgb(84 34 56 / 0.22);
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--c-accent);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all var(--t-fast) var(--ease);
+    width: auto;
+  }
+
+  .practice__footer--mob .practice__cta:hover,
+  .practice__footer--mob .practice__cta:focus-visible {
+    background: var(--c-accent);
+    color: var(--c-bg);
+    border-color: var(--c-accent);
+  }
+}
+
+@media (max-width: 24em) {
+  .practice__footer--mob {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
 }
 
 /* Horarios */
@@ -3158,6 +3327,7 @@ body[data-page="astau"] .footer .site-footer__bottom {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: calc(var(--radius) * 0.5);
     transition: opacity var(--t-fast) var(--ease);
   }
 
@@ -3486,6 +3656,18 @@ body[data-page="astau"] .footer .site-footer__bottom {
   .guide-card__btn:focus-visible .guide-card__media img,
   .index__link:hover .index__name {
     transform: none;
+  }
+
+  .page-head__lead--fade-loop {
+    display: block !important;
+  }
+
+  .page-head__lead--fade-loop .fade-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    grid-area: auto !important;
   }
 }
 

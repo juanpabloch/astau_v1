@@ -82,6 +82,15 @@
           <button type="button" role="tab" id="tab-opt-p5" data-opt="p5" aria-selected="false" tabindex="-1">
             P5 · Grilla Postales
           </button>
+          <button type="button" role="tab" id="tab-opt-c1" data-opt="c1" aria-selected="false" tabindex="-1">
+            C1 · Clases: Cierre 2 Col.
+          </button>
+          <button type="button" role="tab" id="tab-opt-c2" data-opt="c2" aria-selected="false" tabindex="-1">
+            C2 · Clases: Fila Única
+          </button>
+          <button type="button" role="tab" id="tab-opt-c3" data-opt="c3" aria-selected="false" tabindex="-1">
+            C3 · Clases: Metas Cabecera
+          </button>
           <button type="button" role="tab" id="tab-opt-1" data-opt="1" aria-selected="false" tabindex="-1">
             01 · Editorial Monumental
           </button>
@@ -231,19 +240,34 @@
          3) Registrar su título y descripción en OPCIONES_META dentro de pruebas.js.
          ====================================================================== -->
     <div id="escenario-pruebas" class="proposals-stage">
-      <!-- Selector directo y visible para las 5 propuestas mobile de Prácticas -->
-      <div class="pm-switcher" role="region" aria-label="Propuestas mobile para la sección Prácticas">
+      <!-- Selector directo y visible para propuestas mobile de Prácticas y Clases -->
+      <div class="pm-switcher" role="region" aria-label="Propuestas mobile de Prácticas y Clases">
         <div class="wrap pm-switcher__inner">
           <div class="pm-switcher__head">
-            <span class="eyebrow eyebrow--accent">Sección Prácticas · Propuestas Mobile</span>
+            <span class="eyebrow eyebrow--accent">Laboratorio Mobile · Prácticas &amp; Clases</span>
             <p class="pm-switcher__desc" id="pmSwitcherDesc">Tarjetas 4:5 con asomo de la siguiente práctica (peek) y scroll-snap suave.</p>
           </div>
-          <div class="pm-switcher__pills" role="group" aria-label="Elegir propuesta de Prácticas mobile">
-            <button type="button" class="pm-switch-btn is-active" data-quick-opt="p1" aria-pressed="true">P1 · Carrusel</button>
-            <button type="button" class="pm-switch-btn" data-quick-opt="p2" aria-pressed="false">P2 · Visor + Índice</button>
-            <button type="button" class="pm-switch-btn" data-quick-opt="p3" aria-pressed="false">P3 · Acordeón</button>
-            <button type="button" class="pm-switch-btn" data-quick-opt="p4" aria-pressed="false">P4 · Miniaturas</button>
-            <button type="button" class="pm-switch-btn" data-quick-opt="p5" aria-pressed="false">P5 · Postales</button>
+
+          <!-- Fila 1: Opciones previas en Inicio (P1 a P5) -->
+          <div class="pm-switcher__section">
+            <span class="pm-switcher__label">Prácticas en Inicio (P1–P5):</span>
+            <div class="pm-switcher__pills" role="group" aria-label="Elegir propuesta de Prácticas en Inicio">
+              <button type="button" class="pm-switch-btn is-active" data-quick-opt="p1" aria-pressed="true">P1 · Carrusel</button>
+              <button type="button" class="pm-switch-btn" data-quick-opt="p2" aria-pressed="false">P2 · Visor + Índice</button>
+              <button type="button" class="pm-switch-btn" data-quick-opt="p3" aria-pressed="false">P3 · Acordeón</button>
+              <button type="button" class="pm-switch-btn" data-quick-opt="p4" aria-pressed="false">P4 · Miniaturas</button>
+              <button type="button" class="pm-switch-btn" data-quick-opt="p5" aria-pressed="false">P5 · Postales</button>
+            </div>
+          </div>
+
+          <!-- Fila 2: Soluciones para Página Clases (C1 a C3) -->
+          <div class="pm-switcher__section pm-switcher__section--clases">
+            <span class="pm-switcher__label">Página Clases — Solución Scroll Mobile (C1–C3):</span>
+            <div class="pm-switcher__pills" role="group" aria-label="Elegir propuesta para página Clases">
+              <button type="button" class="pm-switch-btn pm-switch-btn--clases" data-quick-opt="c1" aria-pressed="false">C1 · Cierre 2 Col.</button>
+              <button type="button" class="pm-switch-btn pm-switch-btn--clases" data-quick-opt="c2" aria-pressed="false">C2 · Fila Única</button>
+              <button type="button" class="pm-switch-btn pm-switch-btn--clases" data-quick-opt="c3" aria-pressed="false">C3 · Metas Cabecera</button>
+            </div>
           </div>
         </div>
       </div>
@@ -703,6 +727,612 @@
       </div>
 
       <!-- ====================================================================
+           PROPUESTAS MOBILE · PÁGINA CLASES (WRAP PRACTICES) (C1 a C3)
+           Soluciones al scroll vertical extenso en clases/index.html
+           ==================================================================== -->
+
+            <!-- C1 · CIERRE COMPACTO EN 2 COLUMNAS (Metas a la Izq + CTA a la Der sobre la Línea) -->
+      <div role="tabpanel" id="panel-opt-c1" aria-labelledby="tab-opt-c1" hidden>
+        <section class="pm-stage" aria-labelledby="pm-c1-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Página Clases · Propuesta C1 · Cierre en 2 Columnas</p>
+            <h2 class="sr-only" id="pm-c1-title">Página Clases — Propuesta C1: Cierre Compacto en 2 Columnas</h2>
+
+            <div class="clases-opt-intro">
+              <strong>Propuesta C1: Cierre en 2 Columnas bajo la Línea</strong>
+              <p>Mantiene intacto el formato actual (foto 4:5, título y prosa). En lugar de apilar Duración, Guías y el botón de horarios en 3 pisos verticales separados, los unifica en una sola franja horizontal con línea divisoria.</p>
+              <span class="clases-opt-intro__badge">Ahorro estimado: ~770 px de scroll total (~110 px por práctica)</span>
+            </div>
+
+            <div class="wrap practices practices--opt-c1">
+        <article class="grid practice" id="c1-ashtanga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-ashtanga.png" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Ashtanga</h2>
+            <div class="prose practice__text">
+              <p>Práctica dinámica que enlaza movimiento y respiración en secuencias progresivas de posturas (vinyasa), generando calor interno, desintoxicación y enfoque mental.</p>
+              <p>En las clases estilo Mysore se practica en silencio y al propio ritmo, con una guía personalizada.</p>
+              <p>Es ideal para quienes buscan cultivar el autoconocimiento, con autonomía y compromiso.</p>
+            </div>
+            <div class="c1-footer">
+              <div class="c1-meta">
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Duración</span>
+                  <span class="c1-meta__val">120’</span>
+                </div>
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Guías</span>
+                  <span class="c1-meta__val"><a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#paz-rufino">Paz Rufino</a></span>
+                </div>
+              </div>
+              <div class="c1-action">
+                <a class="c1-cta-link" href="#horarios" data-goto-filter="ashtanga">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c1-yin-yoga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yin-yoga.png" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yin Yoga</h2>
+            <div class="prose practice__text">
+              <p>Práctica de ritmo suave, que combina principios del yoga con saberes y métodos de la medicina china. Se trabaja sobre los tejidos yin del cuerpo (fascia, huesos, articulaciones y ligamentos) permitiendo así abrir espacios corporales.</p>
+              <p>Se utilizan elementos de sostén como bolsters, bloques y cintos. Las asanas son de suelo y se mantienen por tiempos prolongados buscando un estiramiento y relajación profunda.</p>
+            </div>
+            <div class="c1-footer">
+              <div class="c1-meta">
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Duración</span>
+                  <span class="c1-meta__val">60’</span>
+                </div>
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Guía</span>
+                  <span class="c1-meta__val"><a href="../astau/#lucia-larroude">Lucía Larroudé</a></span>
+                </div>
+              </div>
+              <div class="c1-action">
+                <a class="c1-cta-link" href="#horarios" data-goto-filter="yin-yoga">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c1-hatha-yoga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-hatha-yoga.png" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Hatha Yoga</h2>
+            <div class="prose practice__text">
+              <p>Práctica lenta y profunda para despertar la auto observación, la sensibilidad corporal y restaurar el equilibrio interno. A través de posturas combinadas con respiración consciente y atención plena, se fortalece y tonifica el cuerpo, se alinea la energía y se calma el sistema nervioso.</p>
+            </div>
+            <div class="c1-footer">
+              <div class="c1-meta">
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Duración</span>
+                  <span class="c1-meta__val">60’</span>
+                </div>
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Guía</span>
+                  <span class="c1-meta__val"><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+                </div>
+              </div>
+              <div class="c1-action">
+                <a class="c1-cta-link" href="#horarios" data-goto-filter="hatha-yoga">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c1-yoga-terapia">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-terapia.png" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga Terapia</h2>
+            <div class="prose practice__text">
+              <p>Una práctica que combina movimientos suaves, respiración consciente y el uso de elementos de apoyo para acompañar procesos de sanación. Trabaja la estabilidad, la movilidad y la relajación. Es ideal para quienes atraviesan lesiones o patologías, o buscan un ritmo más pausado como complemento de prácticas dinámicas.</p>
+            </div>
+            <div class="c1-footer">
+              <div class="c1-meta">
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Duración</span>
+                  <span class="c1-meta__val">60’</span>
+                </div>
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Guía</span>
+                  <span class="c1-meta__val"><a href="../astau/#melisa-larsen">Melisa Larsen</a></span>
+                </div>
+              </div>
+              <div class="c1-action">
+                <a class="c1-cta-link" href="#horarios" data-goto-filter="yoga-terapia">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c1-yoga-embarazo">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-embarazo.png" alt="Práctica de yoga & embarazo en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga & Embarazo</h2>
+            <div class="prose practice__text">
+              <p>Prácticas adaptadas a cada trimestre, que fortalecen, relajan y conectan con tu bebé a través de las posturas con respiración consciente y suave. Clases semipersonalizadas, con cupos reducidos, para acompañarte durante todo el embarazo en un espacio de conexión con otras mamás. El embarazo es un viaje, el yoga tu guía.</p>
+            </div>
+            <div class="c1-footer">
+              <div class="c1-meta">
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Duración</span>
+                  <span class="c1-meta__val">60’</span>
+                </div>
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Guía</span>
+                  <span class="c1-meta__val"><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+                </div>
+              </div>
+              <div class="c1-action">
+                <a class="c1-cta-link" href="#horarios" data-goto-filter="yoga-embarazo">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c1-yoga-maternidad">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-maternidad.png" alt="Práctica de yoga & maternidad con bebés en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga & Maternidad</h2>
+            <div class="prose practice__text">
+              <p>Una práctica para transitar las distintas etapas de la maternidad después del nacimiento, desde el puerperio hasta la crianza temprana. A través del movimiento, la respiración y el encuentro con otras mujeres, te acompañamos en el proceso de reencontrarte con tu cuerpo, reconocer sus nuevas posibilidades y recuperar progresivamente fuerza, movilidad y conciencia del suelo pélvico.</p>
+              <p>Un espacio para compartir emociones, experiencias y descubrimientos sobre el rol de maternar. En esta clase los bebés son bienvenidos.</p>
+            </div>
+            <div class="c1-footer">
+              <div class="c1-meta">
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Duración</span>
+                  <span class="c1-meta__val">60’</span>
+                </div>
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Guía</span>
+                  <span class="c1-meta__val"><a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+                </div>
+              </div>
+              <div class="c1-action">
+                <a class="c1-cta-link" href="#horarios" data-goto-filter="yoga-maternidad">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c1-meditacion">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-meditacion.png" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Meditación</h2>
+            <div class="prose practice__text">
+              <p>Un momento para cultivar la atención y la presencia, con la guía de la intuición, la sensibilidad y la respiración. Buscamos habitar la quietud y el silencio como un portal hacia la observación interna.</p>
+              <p>En cada encuentro performamos un ritual para generar el hábito de una práctica individual y cotidiana, con el impulso y el sostén del grupo.</p>
+            </div>
+            <div class="c1-footer">
+              <div class="c1-meta">
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Duración</span>
+                  <span class="c1-meta__val">30’</span>
+                </div>
+                <div class="c1-meta__item">
+                  <span class="c1-meta__label">Guías</span>
+                  <span class="c1-meta__val"><a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#lucia-larroude">Lucía Larroudé</a></span>
+                </div>
+              </div>
+              <div class="c1-action">
+                <a class="c1-cta-link" href="#horarios" data-goto-filter="meditacion">
+                  <span>Horarios</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- C2 · BARRA DIVISORIA ACTIVA (Fila Única Inline) -->
+      <div role="tabpanel" id="panel-opt-c2" aria-labelledby="tab-opt-c2" hidden>
+        <section class="pm-stage" aria-labelledby="pm-c2-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Página Clases · Propuesta C2 · Fila Única Inline</p>
+            <h2 class="sr-only" id="pm-c2-title">Página Clases — Propuesta C2: Fila Única Inline bajo la Línea</h2>
+
+            <div class="clases-opt-intro">
+              <strong>Propuesta C2: Barra Divisoria Activa en Fila Única</strong>
+              <p>Mantiene el formato editorial intacto. Inmediatamente bajo la línea divisoria, condensa Duración, Guía y el enlace de horarios en un único renglón continuo y equilibrado con separador de punto medio.</p>
+              <span class="clases-opt-intro__badge">Ahorro estimado: ~910 px de scroll total (~130 px por práctica)</span>
+            </div>
+
+            <div class="wrap practices practices--opt-c2">
+        <article class="grid practice" id="c2-ashtanga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-ashtanga.png" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Ashtanga</h2>
+            <div class="prose practice__text">
+              <p>Práctica dinámica que enlaza movimiento y respiración en secuencias progresivas de posturas (vinyasa), generando calor interno, desintoxicación y enfoque mental.</p>
+              <p>En las clases estilo Mysore se practica en silencio y al propio ritmo, con una guía personalizada.</p>
+              <p>Es ideal para quienes buscan cultivar el autoconocimiento, con autonomía y compromiso.</p>
+            </div>
+            <div class="c2-bar">
+              <div class="c2-bar__data">
+                <span class="c2-time">120’</span>
+                <span class="c2-sep">·</span>
+                <span class="c2-guides">Guías: <a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#paz-rufino">Paz Rufino</a></span>
+              </div>
+              <a class="c2-link" href="#horarios" data-goto-filter="ashtanga">
+                <span>Ver horarios</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c2-yin-yoga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yin-yoga.png" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yin Yoga</h2>
+            <div class="prose practice__text">
+              <p>Práctica de ritmo suave, que combina principios del yoga con saberes y métodos de la medicina china. Se trabaja sobre los tejidos yin del cuerpo (fascia, huesos, articulaciones y ligamentos) permitiendo así abrir espacios corporales.</p>
+              <p>Se utilizan elementos de sostén como bolsters, bloques y cintos. Las asanas son de suelo y se mantienen por tiempos prolongados buscando un estiramiento y relajación profunda.</p>
+            </div>
+            <div class="c2-bar">
+              <div class="c2-bar__data">
+                <span class="c2-time">60’</span>
+                <span class="c2-sep">·</span>
+                <span class="c2-guides">Guía: <a href="../astau/#lucia-larroude">Lucía Larroudé</a></span>
+              </div>
+              <a class="c2-link" href="#horarios" data-goto-filter="yin-yoga">
+                <span>Ver horarios</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c2-hatha-yoga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-hatha-yoga.png" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Hatha Yoga</h2>
+            <div class="prose practice__text">
+              <p>Práctica lenta y profunda para despertar la auto observación, la sensibilidad corporal y restaurar el equilibrio interno. A través de posturas combinadas con respiración consciente y atención plena, se fortalece y tonifica el cuerpo, se alinea la energía y se calma el sistema nervioso.</p>
+            </div>
+            <div class="c2-bar">
+              <div class="c2-bar__data">
+                <span class="c2-time">60’</span>
+                <span class="c2-sep">·</span>
+                <span class="c2-guides">Guía: <a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+              </div>
+              <a class="c2-link" href="#horarios" data-goto-filter="hatha-yoga">
+                <span>Ver horarios</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c2-yoga-terapia">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-terapia.png" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga Terapia</h2>
+            <div class="prose practice__text">
+              <p>Una práctica que combina movimientos suaves, respiración consciente y el uso de elementos de apoyo para acompañar procesos de sanación. Trabaja la estabilidad, la movilidad y la relajación. Es ideal para quienes atraviesan lesiones o patologías, o buscan un ritmo más pausado como complemento de prácticas dinámicas.</p>
+            </div>
+            <div class="c2-bar">
+              <div class="c2-bar__data">
+                <span class="c2-time">60’</span>
+                <span class="c2-sep">·</span>
+                <span class="c2-guides">Guía: <a href="../astau/#melisa-larsen">Melisa Larsen</a></span>
+              </div>
+              <a class="c2-link" href="#horarios" data-goto-filter="yoga-terapia">
+                <span>Ver horarios</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c2-yoga-embarazo">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-embarazo.png" alt="Práctica de yoga & embarazo en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga & Embarazo</h2>
+            <div class="prose practice__text">
+              <p>Prácticas adaptadas a cada trimestre, que fortalecen, relajan y conectan con tu bebé a través de las posturas con respiración consciente y suave. Clases semipersonalizadas, con cupos reducidos, para acompañarte durante todo el embarazo en un espacio de conexión con otras mamás. El embarazo es un viaje, el yoga tu guía.</p>
+            </div>
+            <div class="c2-bar">
+              <div class="c2-bar__data">
+                <span class="c2-time">60’</span>
+                <span class="c2-sep">·</span>
+                <span class="c2-guides">Guía: <a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+              </div>
+              <a class="c2-link" href="#horarios" data-goto-filter="yoga-embarazo">
+                <span>Ver horarios</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c2-yoga-maternidad">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-maternidad.png" alt="Práctica de yoga & maternidad con bebés en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga & Maternidad</h2>
+            <div class="prose practice__text">
+              <p>Una práctica para transitar las distintas etapas de la maternidad después del nacimiento, desde el puerperio hasta la crianza temprana. A través del movimiento, la respiración y el encuentro con otras mujeres, te acompañamos en el proceso de reencontrarte con tu cuerpo, reconocer sus nuevas posibilidades y recuperar progresivamente fuerza, movilidad y conciencia del suelo pélvico.</p>
+              <p>Un espacio para compartir emociones, experiencias y descubrimientos sobre el rol de maternar. En esta clase los bebés son bienvenidos.</p>
+            </div>
+            <div class="c2-bar">
+              <div class="c2-bar__data">
+                <span class="c2-time">60’</span>
+                <span class="c2-sep">·</span>
+                <span class="c2-guides">Guía: <a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+              </div>
+              <a class="c2-link" href="#horarios" data-goto-filter="yoga-maternidad">
+                <span>Ver horarios</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c2-meditacion">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-meditacion.png" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Meditación</h2>
+            <div class="prose practice__text">
+              <p>Un momento para cultivar la atención y la presencia, con la guía de la intuición, la sensibilidad y la respiración. Buscamos habitar la quietud y el silencio como un portal hacia la observación interna.</p>
+              <p>En cada encuentro performamos un ritual para generar el hábito de una práctica individual y cotidiana, con el impulso y el sostén del grupo.</p>
+            </div>
+            <div class="c2-bar">
+              <div class="c2-bar__data">
+                <span class="c2-time">30’</span>
+                <span class="c2-sep">·</span>
+                <span class="c2-guides">Guías: <a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#lucia-larroude">Lucía Larroudé</a></span>
+              </div>
+              <a class="c2-link" href="#horarios" data-goto-filter="meditacion">
+                <span>Ver horarios</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- C3 · METADATOS EN CABECERA + CTA AL PIE INTEGRADO CON LÍNEA -->
+      <div role="tabpanel" id="panel-opt-c3" aria-labelledby="tab-opt-c3" hidden>
+        <section class="pm-stage" aria-labelledby="pm-c3-title">
+          <div class="pm-phone">
+            <p class="pm-badge" aria-hidden="true">Página Clases · Propuesta C3 · Metadatos en Cabecera</p>
+            <h2 class="sr-only" id="pm-c3-title">Página Clases — Propuesta C3: Metadatos en Cabecera + CTA al Pie</h2>
+
+            <div class="clases-opt-intro">
+              <strong>Propuesta C3: Metas en Cabecera + Línea con CTA al Pie</strong>
+              <p>Mantiene el formato actual pero reubica Duración y Guías como subtítulo editorial junto al título H2. El pie queda libre de tablas pesadas: remata en la línea divisoria y el enlace directo a horarios.</p>
+              <span class="clases-opt-intro__badge">Ahorro estimado: ~840 px de scroll total (~120 px por práctica)</span>
+            </div>
+
+            <div class="wrap practices practices--opt-c3">
+        <article class="grid practice" id="c3-ashtanga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-ashtanga.png" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Ashtanga</h2>
+            <p class="c3-byline">
+              <span class="c3-byline__badge">120’</span>
+              <span class="c3-byline__guides">Guías: <a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#paz-rufino">Paz Rufino</a></span>
+            </p>
+            <div class="prose practice__text">
+              <p>Práctica dinámica que enlaza movimiento y respiración en secuencias progresivas de posturas (vinyasa), generando calor interno, desintoxicación y enfoque mental.</p>
+              <p>En las clases estilo Mysore se practica en silencio y al propio ritmo, con una guía personalizada.</p>
+              <p>Es ideal para quienes buscan cultivar el autoconocimiento, con autonomía y compromiso.</p>
+            </div>
+            <div class="c3-foot">
+              <div class="c3-foot__line" aria-hidden="true"></div>
+              <a class="c3-foot__link" href="#horarios" data-goto-filter="ashtanga">
+                <span>Ver horarios de Ashtanga</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c3-yin-yoga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yin-yoga.png" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yin Yoga</h2>
+            <p class="c3-byline">
+              <span class="c3-byline__badge">60’</span>
+              <span class="c3-byline__guides">Guía: <a href="../astau/#lucia-larroude">Lucía Larroudé</a></span>
+            </p>
+            <div class="prose practice__text">
+              <p>Práctica de ritmo suave, que combina principios del yoga con saberes y métodos de la medicina china. Se trabaja sobre los tejidos yin del cuerpo (fascia, huesos, articulaciones y ligamentos) permitiendo así abrir espacios corporales.</p>
+              <p>Se utilizan elementos de sostén como bolsters, bloques y cintos. Las asanas son de suelo y se mantienen por tiempos prolongados buscando un estiramiento y relajación profunda.</p>
+            </div>
+            <div class="c3-foot">
+              <div class="c3-foot__line" aria-hidden="true"></div>
+              <a class="c3-foot__link" href="#horarios" data-goto-filter="yin-yoga">
+                <span>Ver horarios de Yin Yoga</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c3-hatha-yoga">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-hatha-yoga.png" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Hatha Yoga</h2>
+            <p class="c3-byline">
+              <span class="c3-byline__badge">60’</span>
+              <span class="c3-byline__guides">Guía: <a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+            </p>
+            <div class="prose practice__text">
+              <p>Práctica lenta y profunda para despertar la auto observación, la sensibilidad corporal y restaurar el equilibrio interno. A través de posturas combinadas con respiración consciente y atención plena, se fortalece y tonifica el cuerpo, se alinea la energía y se calma el sistema nervioso.</p>
+            </div>
+            <div class="c3-foot">
+              <div class="c3-foot__line" aria-hidden="true"></div>
+              <a class="c3-foot__link" href="#horarios" data-goto-filter="hatha-yoga">
+                <span>Ver horarios de Hatha Yoga</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c3-yoga-terapia">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-terapia.png" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga Terapia</h2>
+            <p class="c3-byline">
+              <span class="c3-byline__badge">60’</span>
+              <span class="c3-byline__guides">Guía: <a href="../astau/#melisa-larsen">Melisa Larsen</a></span>
+            </p>
+            <div class="prose practice__text">
+              <p>Una práctica que combina movimientos suaves, respiración consciente y el uso de elementos de apoyo para acompañar procesos de sanación. Trabaja la estabilidad, la movilidad y la relajación. Es ideal para quienes atraviesan lesiones o patologías, o buscan un ritmo más pausado como complemento de prácticas dinámicas.</p>
+            </div>
+            <div class="c3-foot">
+              <div class="c3-foot__line" aria-hidden="true"></div>
+              <a class="c3-foot__link" href="#horarios" data-goto-filter="yoga-terapia">
+                <span>Ver horarios de Yoga Terapia</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c3-yoga-embarazo">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-embarazo.png" alt="Práctica de yoga & embarazo en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga & Embarazo</h2>
+            <p class="c3-byline">
+              <span class="c3-byline__badge">60’</span>
+              <span class="c3-byline__guides">Guía: <a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+            </p>
+            <div class="prose practice__text">
+              <p>Prácticas adaptadas a cada trimestre, que fortalecen, relajan y conectan con tu bebé a través de las posturas con respiración consciente y suave. Clases semipersonalizadas, con cupos reducidos, para acompañarte durante todo el embarazo en un espacio de conexión con otras mamás. El embarazo es un viaje, el yoga tu guía.</p>
+            </div>
+            <div class="c3-foot">
+              <div class="c3-foot__line" aria-hidden="true"></div>
+              <a class="c3-foot__link" href="#horarios" data-goto-filter="yoga-embarazo">
+                <span>Ver horarios de Yoga & Embarazo</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c3-yoga-maternidad">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-yoga-maternidad.png" alt="Práctica de yoga & maternidad con bebés en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Yoga & Maternidad</h2>
+            <p class="c3-byline">
+              <span class="c3-byline__badge">60’</span>
+              <span class="c3-byline__guides">Guía: <a href="../astau/#jesica-doldan">Jesica Anabella Doldan</a></span>
+            </p>
+            <div class="prose practice__text">
+              <p>Una práctica para transitar las distintas etapas de la maternidad después del nacimiento, desde el puerperio hasta la crianza temprana. A través del movimiento, la respiración y el encuentro con otras mujeres, te acompañamos en el proceso de reencontrarte con tu cuerpo, reconocer sus nuevas posibilidades y recuperar progresivamente fuerza, movilidad y conciencia del suelo pélvico.</p>
+              <p>Un espacio para compartir emociones, experiencias y descubrimientos sobre el rol de maternar. En esta clase los bebés son bienvenidos.</p>
+            </div>
+            <div class="c3-foot">
+              <div class="c3-foot__line" aria-hidden="true"></div>
+              <a class="c3-foot__link" href="#horarios" data-goto-filter="yoga-maternidad">
+                <span>Ver horarios de Yoga & Maternidad</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid practice" id="c3-meditacion">
+          <figure class="media media--4x5 practice__media">
+            <img src="../assets/img/practica-meditacion.png" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+          </figure>
+          <div class="practice__copy">
+            <h2 class="h2">Meditación</h2>
+            <p class="c3-byline">
+              <span class="c3-byline__badge">30’</span>
+              <span class="c3-byline__guides">Guías: <a href="../astau/#constanza-iselli">Constanza Iselli</a> &amp; <a href="../astau/#lucia-larroude">Lucía Larroudé</a></span>
+            </p>
+            <div class="prose practice__text">
+              <p>Un momento para cultivar la atención y la presencia, con la guía de la intuición, la sensibilidad y la respiración. Buscamos habitar la quietud y el silencio como un portal hacia la observación interna.</p>
+              <p>En cada encuentro performamos un ritual para generar el hábito de una práctica individual y cotidiana, con el impulso y el sostén del grupo.</p>
+            </div>
+            <div class="c3-foot">
+              <div class="c3-foot__line" aria-hidden="true"></div>
+              <a class="c3-foot__link" href="#horarios" data-goto-filter="meditacion">
+                <span>Ver horarios de Meditación</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ====================================================================
            OPCIÓN 01 · EDITORIAL MONUMENTAL (Tu idea + Neue Montreal + Zajno)
            ==================================================================== -->
       <div role="tabpanel" id="panel-opt-1" aria-labelledby="tab-opt-1" hidden>
@@ -855,16 +1485,13 @@
               <!-- Slides ASTAU -->
               <div class="sticky-viewport" data-context-only="astau" hidden>
                 <article class="sticky-slide is-active" data-slide-index="0">
-                  <p class="sticky-world">01 · El propósito</p>
                   <h2 class="sticky-practice sticky-practice--closing">ASTAU acompaña procesos de <em>exploración, dedicación y transformación personal.</em></h2>
                 </article>
                 <article class="sticky-slide" data-slide-index="1">
-                  <p class="sticky-world">02 · El espacio</p>
                   <h2 class="sticky-practice sticky-practice--closing">Un espacio íntimo para conectar con <em>el cuerpo, la respiración y el momento presente.</em></h2>
                 </article>
                 <article class="sticky-slide" data-slide-index="2">
-                  <p class="sticky-world">03 · El acompañamiento</p>
-                  <h2 class="sticky-practice sticky-practice--closing">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                  <h2 class="sticky-practice sticky-practice--closing">Nuestro equipo guía cada&nbsp;recorrido con <em>atención, cuidado y respeto.</em></h2>
                 </article>
               </div>
 
@@ -924,16 +1551,13 @@
 
               <div class="window-steps" data-context-only="astau" hidden>
                 <article class="win-step" data-win-step="0">
-                  <p class="win-pre">01 · El propósito</p>
                   <h2 class="win-heading">Acompañar procesos de <em>exploración, dedicación y transformación personal.</em></h2>
                 </article>
                 <article class="win-step" data-win-step="1">
-                  <p class="win-pre">02 · El espacio</p>
                   <h2 class="win-heading">Un espacio íntimo para conectar con <em>el cuerpo, la respiración y el momento presente.</em></h2>
                 </article>
                 <article class="win-step" data-win-step="2">
-                  <p class="win-pre">03 · El acompañamiento</p>
-                  <h2 class="win-heading">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                  <h2 class="win-heading">Nuestro equipo guía cada&nbsp;recorrido con <em>atención, cuidado y respeto.</em></h2>
                 </article>
               </div>
             </div>
@@ -1031,16 +1655,13 @@
 
             <div class="aura-stack" data-context-only="astau" hidden>
               <article class="aura-sheet js-aura-sheet">
-                <p class="aura-pre">01 · El propósito</p>
                 <h2 class="aura-statement">Acompañar procesos de <em>exploración, dedicación y transformación personal.</em></h2>
               </article>
               <article class="aura-sheet js-aura-sheet">
-                <p class="aura-pre">02 · El espacio</p>
                 <h2 class="aura-statement">Un espacio íntimo para conectar con <em>el cuerpo, la respiración y el presente.</em></h2>
               </article>
               <article class="aura-sheet aura-sheet--final js-aura-sheet">
-                <p class="aura-pre">03 · El acompañamiento</p>
-                <h2 class="aura-statement">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                <h2 class="aura-statement">Nuestro equipo guía cada&nbsp;recorrido con <em>atención, cuidado y respeto.</em></h2>
               </article>
             </div>
           </div>
@@ -1218,7 +1839,7 @@
               </article>
               <article class="gal-stanza gal-stanza--final js-gal-stanza">
                 <p class="gal-pre">El acompañamiento</p>
-                <h2 class="gal-title">Nuestro equipo guía cada recorrido con <em>atención, cuidado y respeto.</em></h2>
+                <h2 class="gal-title">Nuestro equipo guía cada&nbsp;recorrido con <em>atención, cuidado y respeto.</em></h2>
               </article>
             </div>
           </div>
