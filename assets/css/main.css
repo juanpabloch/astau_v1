@@ -1669,7 +1669,7 @@ html:not(.js) .index__markers {
     background: transparent;
     border: 1px solid var(--c-accent);
     border-radius: var(--radius);
-    font-size: 0.8rem;
+    font-size: var(--fs-label);
     font-weight: 500;
     color: var(--c-accent);
     white-space: nowrap;
