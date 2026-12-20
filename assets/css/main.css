@@ -1192,14 +1192,45 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 
 .hero__mantra {
   margin-top: var(--s-1);
-  font-size: clamp(1.5rem, 2.6vw, 2.75rem);
-  font-style: italic;
-  letter-spacing: 0.01em;
-  line-height: 1.3;
+  /* font-size: clamp(1.5rem, 2.6vw, 2.75rem); */
+  font-size: 1rem;
+
+  font-weight: 200;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .hero__mantra span {
-  display: block;
+  /* display: block; */
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+/* Mantra: las palabras aparecen de a una en su lugar (opacidad + blur leve).
+   El contenedor no se mueve; la animación la hacen los span. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__mantra.reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .hero__mantra span {
+    opacity: 0;
+    filter: blur(4px);
+    transition:
+      opacity 1900ms var(--ease),
+      filter 1900ms var(--ease);
+  }
+
+  .js .hero__mantra.is-visible span {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  .js .hero__mantra.is-visible span:nth-child(1) { transition-delay: 500ms; }
+  .js .hero__mantra.is-visible span:nth-child(2) { transition-delay: 2000ms; }
+  .js .hero__mantra.is-visible span:nth-child(3) { transition-delay: 4000ms; }
 }
 
 .hero .actions {
@@ -3064,6 +3095,12 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .video-hero_clases{
     transform: scale(1);
+  }
+
+  .hero__mantra{
+    font-size: 0.82rem;
+    font-size: clamp(0.7rem, 1.5vw, 0.82rem);
+    letter-spacing: 0.16em;
   }
 
   .hero__content h1,
