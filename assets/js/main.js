@@ -999,7 +999,7 @@
     }
   }
 
-  function downloadScheduleImage(ui, data) {
+  async function downloadScheduleImage(ui, data) {
     if (data && data.horarios && data.horarios.archivoDescarga) {
       var directLink = document.createElement("a");
       directLink.href = data.horarios.archivoDescarga;
@@ -1087,46 +1087,53 @@
         runningY += bandMaxRows[b.id] * (rowH + rowGapPx) - rowGapPx;
       });
       /* Ubica el pie después de la grilla y calcula la altura antes de dibujar. */
-      var footerTop = Math.max(runningY + 28, 940);
-      var footerY = footerTop + 34;
-      var footerWidth = width - padX * 2;
-      var footerRows = [];
+      var markWidth = 340;
+      var markHeight = 172;
+      var mark = new Image();
+      mark.src = (document.body.dataset.root || ".") + "/assets/brand/logo-color.svg";
+      await mark.decode();
 
-      function addFooterText(text, textFont, color, lineHeight, gapAfter) {
-        ctx.font = textFont + " " + font;
+      // Alinea la tinta del logo con la grilla, descontando el aire lateral del SVG.
+      var markCanvas = document.createElement("canvas");
+      markCanvas.width = markWidth;
+      markCanvas.height = markHeight;
+      var markCtx = markCanvas.getContext("2d");
+      markCtx.drawImage(mark, 0, 0, markWidth, markHeight);
+      var pixels = markCtx.getImageData(0, 0, markWidth, markHeight).data;
+      var left = markWidth;
+      var right = -1;
+      for (var i = 3; i < pixels.length; i += 4) {
+        if (pixels[i]) {
+          var x = ((i - 3) / 4) % markWidth;
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+        }
+      }
+
+      var noteLines = [];
+      var noteFont = "400 16px " + font;
+      ctx.font = noteFont;
+      notes.filter(function (note) {
+        return !/actualizados/i.test(note);
+      }).forEach(function (note) {
         var line = "";
-        text.split(/\s+/).forEach(function (word) {
+        note.split(/\s+/).forEach(function (word) {
           var next = line ? line + " " + word : word;
-          if (line && ctx.measureText(next).width > footerWidth) {
-            footerRows.push({ text: line, y: footerY, font: ctx.font, color: color });
-            footerY += lineHeight;
+          if (line && ctx.measureText(next).width > width - padX * 2) {
+            noteLines.push(line);
             line = word;
           } else {
             line = next;
           }
         });
-        footerRows.push({ text: line, y: footerY, font: ctx.font, color: color });
-        footerY += gapAfter;
-      }
-
-      // if (medSlots.length) {
-      //   addFooterText("Meditación: dos veces al mes. Consultá las fechas programadas.",
-      //     "400 15px", "#7d776f", 23, 26);
-      // }
-
-      notes.filter(function (note) {
-        return !/actualizados/i.test(note);
-      }).forEach(function (note) {
-        addFooterText(note, "400 15px", "#7d776f", 23, 26);
+        noteLines.push(line);
       });
 
-      footerY += 13;
-      let contactY = footerY;
-
-      addFooterText("Austria 2272, 1° A, Recoleta, CABA · +54 9 11 3704 2408 · @astau.yogastudio",
-        "400 15px", "#7d776f", 23, 0);
-
-      var height = Math.max(1180, footerY + 52);
+      var notesTop = runningY + 24;
+      var noteLineHeight = 24;
+      var bottomMargin = 40;
+      var height = Math.max(1180, notesTop + noteLines.length * noteLineHeight + 24 + markHeight + bottomMargin);
+      var footerCenter = height - bottomMargin - markHeight / 2;
       canvas.height = height;
       ctx.fillStyle = "#eeeae4";
       ctx.fillRect(0, 0, width, height);
@@ -1196,21 +1203,36 @@
         });
       });
 
+      ctx.textBaseline = "top";
+      ctx.font = noteFont;
+      ctx.fillStyle = "#655f59";
+      noteLines.forEach(function (line, index) {
+        ctx.fillText(line, padX, notesTop + index * noteLineHeight);
+      });
+
+      var contact = "Austria 2272, 1° A, Recoleta, CABA · +54 9 11 3704 2408 · @astau.yogastudio";
+      // Coordenadas del pie en píxeles. X crece hacia la derecha e Y hacia abajo.
+      var logoRightX = width - padX;
+      var logoTopY = footerCenter - markHeight / 2 - 10;
+      var markX = logoRightX - (right + 1);
+      var logoLeftX = markX + left;
+      var lineStartX = padX;
+      var lineEndX = logoLeftX - 44;
+      var lineY = footerCenter;
+      var contactRightX = logoLeftX - 24;
+      var contactTopY = lineY + 12;
+
       ctx.strokeStyle = "#c0b8b1";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(padX, footerTop);
-      ctx.lineTo(width - padX, footerTop);
+      ctx.moveTo(lineStartX, lineY);
+      ctx.lineTo(lineEndX, lineY);
       ctx.stroke();
 
-      footerRows.forEach(function (row) {
-        ctx.fillStyle = row.color;
-        ctx.font = row.font;
-        // ctx.fillText(row.text, padX, row.y, footerWidth);
-        var isContact = row.y >= contactY;
-        ctx.textAlign = isContact ? "right" : "left";
-        ctx.fillText(row.text, isContact ? width - padX : padX, row.y, footerWidth);
-      });
+      ctx.textAlign = "right";
+      ctx.textBaseline = "top";
+      ctx.fillText(contact, contactRightX, contactTopY);
+      ctx.drawImage(markCanvas, markX, logoTopY);
 
       var url = canvas.toDataURL("image/png");
       var link = document.createElement("a");

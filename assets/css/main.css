@@ -2261,7 +2261,7 @@ html:not(.js) .sched__scrollbar {
 }
 
 [data-page="astau"] .reading-scene--about {
-  --paper-edge-space: calc(max(9rem, 30%) + 2.3rem);
+  --paper-edge-space: calc(max(9rem, 24%) + 2.3rem);
   padding-bottom: var(--paper-edge-space);
 }
 
