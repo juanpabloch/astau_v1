@@ -1354,18 +1354,14 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 }
 
 body[data-page="inicio"] {
-  --practice-reading-bg: #dfd8ce;
-  --practice-fade-half: clamp(9rem, 18vw, 18rem);
-  --practice-fade: linear-gradient(to bottom,
-    var(--c-bg),
-    color-mix(in srgb, var(--c-bg) 92%, var(--practice-reading-bg)) 20%,
-    color-mix(in srgb, var(--c-bg) 8%, var(--practice-reading-bg)) 80%,
-    var(--practice-reading-bg));
+  /* Tono del margen superior de fondo_astau_index.png. */
+  --practice-reading-bg: #f1eee7;
 }
 
 body[data-page="inicio"] .section--index {
-  background: var(--c-bg) var(--practice-fade) center bottom calc(-1 * var(--practice-fade-half))
-    / 100% calc(2 * var(--practice-fade-half)) no-repeat;
+  padding-bottom: clamp(2.5rem, 3vw, 4rem);
+  background: var(--c-bg) linear-gradient(to bottom, var(--c-bg), var(--practice-reading-bg) 95%)
+    center bottom / 100% clamp(9rem, 18vw, 18rem) no-repeat;
 }
 
 .index-head {
@@ -2245,8 +2241,11 @@ html:not(.js) .sched__scrollbar {
 }
 
 .section--index + .reading-scene--about {
-  background: var(--practice-reading-bg) var(--practice-fade) center top calc(-1 * var(--practice-fade-half))
-    / 100% calc(2 * var(--practice-fade-half)) no-repeat;
+  background:
+    linear-gradient(to bottom, var(--practice-reading-bg), transparent) center top / 100% min(8vw, 5rem) no-repeat,
+    var(--practice-reading-bg) url("../img/fondos/fondo_astau_index.jpg") center 5% / cover no-repeat;
+  /* El borde del papel llega aproximadamente a un cuarto del ancho de la imagen. */
+  padding-top: calc(max(9rem, 25%) + 1.8rem);
 }
 
 .reading-scene--about {
@@ -2260,6 +2259,15 @@ html:not(.js) .sched__scrollbar {
 .reading-scene--about [data-reading-item] {
   inline-size: 100%;
   max-inline-size: 52rem;
+}
+
+[data-page="inicio"] .reading-scene__content {
+  max-width: var(--maxw);
+  text-align: start;
+}
+
+[data-page="inicio"] .reading-scene [data-reading-item] {
+  margin-inline-start: 0;
 }
 
 .reading-scene--about .reading-scene__text {
@@ -3289,6 +3297,7 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .section--index {
     padding-block: var(--section);
+    padding-bottom: clamp(4rem, 3vw, 8rem);
   }
 
   .index-head {
