@@ -1087,18 +1087,18 @@
         runningY += bandMaxRows[b.id] * (rowH + rowGapPx) - rowGapPx;
       });
       /* Ubica el pie después de la grilla y calcula la altura antes de dibujar. */
-      var markWidth = 320;
-      var markHeight = 160;
       var mark = new Image();
-      mark.src = (document.body.dataset.root || ".") + "/assets/brand/logo-color.svg";
+      mark.src = (document.body.dataset.root || ".") + "/assets/brand/logo-horarios.png";
       await mark.decode();
+      var markWidth = mark.naturalWidth;
+      var markHeight = mark.naturalHeight;
 
-      // Alinea la tinta del logo con la grilla, descontando el aire lateral del SVG.
+      // Alinea la tinta del logo con la grilla, descontando el margen transparente.
       var markCanvas = document.createElement("canvas");
       markCanvas.width = markWidth;
       markCanvas.height = markHeight;
       var markCtx = markCanvas.getContext("2d");
-      markCtx.drawImage(mark, 0, 0, markWidth, markHeight);
+      markCtx.drawImage(mark, 0, 0);
       var pixels = markCtx.getImageData(0, 0, markWidth, markHeight).data;
       var left = markWidth;
       var right = -1;
