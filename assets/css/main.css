@@ -1360,7 +1360,7 @@ body[data-page="astau"] {
 }
 
 body[data-page="inicio"] .section--index {
-  padding-bottom: clamp(2.5rem, 3vw, 4rem);
+  padding-bottom: clamp(1.5rem, 3vw, 4rem);
   background: var(--c-bg) linear-gradient(to bottom, var(--c-bg), var(--practice-reading-bg) 95%)
     center bottom / 100% clamp(9rem, 18vw, 18rem) no-repeat;
 }
@@ -2249,13 +2249,15 @@ html:not(.js) .sched__scrollbar {
 }
 
 .reading-scene--about {
-  /* El borde del papel llega aproximadamente a un cuarto del ancho de la imagen. */
-  --paper-edge-space: calc(max(9.2rem, 30%) + 2rem);
   padding-block: var(--section);
 }
 
 .section--index + .reading-scene--about {
+  /* Mínimo en móvil, crecimiento fluido y máximo en escritorio. */
+  --paper-edge-space: clamp(14rem, calc(6rem + 18vw), 25rem);
   padding-top: var(--paper-edge-space);
+  /* Compensa el crecimiento del borde de la foto cuando el padding llega al máximo. */
+  background-position: center top, center calc(5% - max(0rem, 24vw - var(--paper-edge-space)));
 }
 
 [data-page="astau"] .reading-scene--about {
@@ -2278,7 +2280,7 @@ html:not(.js) .sched__scrollbar {
 }
 
 .reading-scene--about .reading-scene__content {
-  row-gap: clamp(1rem, 3.2rem, 3rem);
+  row-gap: 3rem;
 }
 
 .reading-scene--about [data-reading-item] {
@@ -2351,6 +2353,10 @@ html:not(.js) .sched__scrollbar {
 }
 
 @media (max-width: 47.99rem) {
+  [data-page="inicio"] .reading-scene--about .reading-scene__content {
+    row-gap: 2rem;
+  }
+
   .prose a{
     width: 100%;
   }

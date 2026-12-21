@@ -58,7 +58,7 @@
 
   /* Grilla y bordes */
   --maxw: 90rem;
-  --gutter: clamp(1.25rem, 4.4vw, 4rem);
+  --gutter: clamp(2rem, 4.4vw, 4rem);
   --gap: clamp(1rem, 2.2vw, 2rem);
   --header-h: clamp(7.75rem, 10.5vw, 10rem);
   --header-h-scrolled: 5.2rem;
