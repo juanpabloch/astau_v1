@@ -1353,8 +1353,9 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   padding-top: clamp(7.5rem, 13vw, 11rem);
 }
 
-body[data-page="inicio"] {
-  /* Tono del margen superior de fondo_astau_index.png. */
+body[data-page="inicio"],
+body[data-page="astau"] {
+  /* Tono del margen superior de fondo_astau_index.jpg. */
   --practice-reading-bg: #f1eee7;
 }
 
@@ -2223,7 +2224,7 @@ html:not(.js) .sched__scrollbar {
 .reading-scene__text em {
   color: #331928;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .reading-scene__closing {
@@ -2240,33 +2241,60 @@ html:not(.js) .sched__scrollbar {
   margin-block-start: var(--s-5);
 }
 
-.section--index + .reading-scene--about {
+.section--index + .reading-scene--about,
+[data-page="astau"] .reading-scene--about::before {
   background:
     linear-gradient(to bottom, var(--practice-reading-bg), transparent) center top / 100% min(8vw, 5rem) no-repeat,
     var(--practice-reading-bg) url("../img/fondos/fondo_astau_index.jpg") center 5% / cover no-repeat;
-  /* El borde del papel llega aproximadamente a un cuarto del ancho de la imagen. */
-  padding-top: calc(max(9rem, 25%) + 1.8rem);
 }
 
 .reading-scene--about {
+  /* El borde del papel llega aproximadamente a un cuarto del ancho de la imagen. */
+  --paper-edge-space: calc(max(9.2rem, 30%) + 2rem);
   padding-block: var(--section);
 }
 
+.section--index + .reading-scene--about {
+  padding-top: var(--paper-edge-space);
+}
+
+[data-page="astau"] .reading-scene--about {
+  --paper-edge-space: calc(max(9rem, 30%) + 2.3rem);
+  padding-bottom: var(--paper-edge-space);
+}
+
+[data-page="astau"] .reading-scene--about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+.reading-scene--about + .section--guides {
+  padding-block-start: 0;
+  background: linear-gradient(to bottom, var(--practice-reading-bg), var(--c-bg))
+    center top / 100% clamp(3.5rem, 7vw, 6rem) no-repeat;
+}
+
 .reading-scene--about .reading-scene__content {
-  row-gap: clamp(1rem, 4rem, 3.4rem);
+  row-gap: clamp(1rem, 3.2rem, 3rem);
 }
 
 .reading-scene--about [data-reading-item] {
   inline-size: 100%;
-  max-inline-size: 52rem;
+  /* max-inline-size: 52rem; */
+  max-inline-size: 34ch;
 }
 
-[data-page="inicio"] .reading-scene__content {
+[data-page="inicio"] .reading-scene__content,
+[data-page="astau"] .reading-scene--about .reading-scene__content {
   max-width: var(--maxw);
   text-align: start;
 }
 
-[data-page="inicio"] .reading-scene [data-reading-item] {
+[data-page="inicio"] .reading-scene [data-reading-item],
+[data-page="astau"] .reading-scene--about [data-reading-item] {
   margin-inline-start: 0;
 }
 
@@ -2276,6 +2304,11 @@ html:not(.js) .sched__scrollbar {
   font-weight: 260;
   line-height: 1.55;
   text-wrap: wrap;
+}
+
+[data-page="astau"] .reading-scene--about .reading-scene__text {
+  font-size: clamp(1.0125rem, min(2.655vw, 3.6svh), 1.62rem);
+  max-inline-size: 44ch;
 }
 
 .reading-scene--about .reading-scene__text em {
