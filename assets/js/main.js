@@ -1087,8 +1087,8 @@
         runningY += bandMaxRows[b.id] * (rowH + rowGapPx) - rowGapPx;
       });
       /* Ubica el pie después de la grilla y calcula la altura antes de dibujar. */
-      var markWidth = 340;
-      var markHeight = 172;
+      var markWidth = 320;
+      var markHeight = 160;
       var mark = new Image();
       mark.src = (document.body.dataset.root || ".") + "/assets/brand/logo-color.svg";
       await mark.decode();
@@ -1110,16 +1110,24 @@
         }
       }
 
-      var noteLines = [];
-      var noteFont = "400 16px " + font;
+      // Coordenadas del pie en píxeles. X crece hacia la derecha e Y hacia abajo.
+      var logoRightX = width - padX - 8;
+      var markX = logoRightX - (right + 1);
+      var lineStartX = padX;
+      var lineEndX = markX + left - 56;
+      var contactRightX = lineEndX - 12;
+      var contact = "Austria 2272, 1° A, Recoleta, CABA · +54 9 11 3704 2408 · @astau.yogastudio";
+      var noteFont = "400 15px " + font;
       ctx.font = noteFont;
+      var noteWidth = contactRightX - ctx.measureText(contact).width - 32 - lineStartX;
+      var noteLines = [];
       notes.filter(function (note) {
         return !/actualizados/i.test(note);
       }).forEach(function (note) {
         var line = "";
         note.split(/\s+/).forEach(function (word) {
           var next = line ? line + " " + word : word;
-          if (line && ctx.measureText(next).width > width - padX * 2) {
+          if (line && ctx.measureText(next).width > noteWidth) {
             noteLines.push(line);
             line = word;
           } else {
@@ -1129,11 +1137,21 @@
         noteLines.push(line);
       });
 
-      var notesTop = runningY + 24;
-      var noteLineHeight = 24;
-      var bottomMargin = 40;
-      var height = Math.max(1180, notesTop + noteLines.length * noteLineHeight + 24 + markHeight + bottomMargin);
-      var footerCenter = height - bottomMargin - markHeight / 2;
+      // El logo puede subir junto a la grilla si la última columna está libre.
+      var lastDayBottom = gridTop + 28;
+      cards.forEach(function (card) {
+        if (card.dia !== DIAS_META[cols - 1].id) return;
+        var band = getBandForTime(card.inicio, card.banda);
+        var cardTop = bandTopOffsets[band] + (card._slotRow - 1) * (rowH + rowGapPx);
+        lastDayBottom = Math.max(lastDayBottom, cardTop + rowH);
+      });
+      var logoRise = 112;
+      var lineY = Math.max(runningY + 54, lastDayBottom + 16 + logoRise);
+      var logoTopY = lineY - logoRise;
+      var textTopY = lineY + 22;
+      var noteLineHeight = 22;
+      var footerBottom = Math.max(logoTopY + markHeight, textTopY + Math.max(1, noteLines.length) * noteLineHeight);
+      var height = Math.max(1180, footerBottom + 64);
       canvas.height = height;
       ctx.fillStyle = "#eeeae4";
       ctx.fillRect(0, 0, width, height);
@@ -1203,25 +1221,6 @@
         });
       });
 
-      ctx.textBaseline = "top";
-      ctx.font = noteFont;
-      ctx.fillStyle = "#655f59";
-      noteLines.forEach(function (line, index) {
-        ctx.fillText(line, padX, notesTop + index * noteLineHeight);
-      });
-
-      var contact = "Austria 2272, 1° A, Recoleta, CABA · +54 9 11 3704 2408 · @astau.yogastudio";
-      // Coordenadas del pie en píxeles. X crece hacia la derecha e Y hacia abajo.
-      var logoRightX = width - padX;
-      var logoTopY = footerCenter - markHeight / 2 - 10;
-      var markX = logoRightX - (right + 1);
-      var logoLeftX = markX + left;
-      var lineStartX = padX;
-      var lineEndX = logoLeftX - 44;
-      var lineY = footerCenter;
-      var contactRightX = logoLeftX - 24;
-      var contactTopY = lineY + 12;
-
       ctx.strokeStyle = "#c0b8b1";
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -1229,9 +1228,14 @@
       ctx.lineTo(lineEndX, lineY);
       ctx.stroke();
 
-      ctx.textAlign = "right";
       ctx.textBaseline = "top";
-      ctx.fillText(contact, contactRightX, contactTopY);
+      ctx.font = noteFont;
+      ctx.fillStyle = "#655f59";
+      noteLines.forEach(function (line, index) {
+        ctx.fillText(line, lineStartX, textTopY + index * noteLineHeight);
+      });
+      ctx.textAlign = "right";
+      ctx.fillText(contact, contactRightX, textTopY);
       ctx.drawImage(markCanvas, markX, logoTopY);
 
       var url = canvas.toDataURL("image/png");
