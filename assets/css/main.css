@@ -2254,7 +2254,7 @@ html:not(.js) .sched__scrollbar {
 
 .section--index + .reading-scene--about {
   /* Mínimo en móvil, crecimiento fluido y máximo en escritorio. */
-  --paper-edge-space: clamp(14rem, calc(6rem + 18vw), 25rem);
+  --paper-edge-space: clamp(14rem, calc(7rem + 20vw), 25rem);
   padding-top: var(--paper-edge-space);
   /* Compensa el crecimiento del borde de la foto cuando el padding llega al máximo. */
   background-position: center top, center calc(5% - max(0rem, 24vw - var(--paper-edge-space)));
