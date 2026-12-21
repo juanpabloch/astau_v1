@@ -1353,15 +1353,30 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   padding-top: clamp(7.5rem, 13vw, 11rem);
 }
 
+body[data-page="inicio"] {
+  --practice-reading-bg: #dfd8ce;
+  --practice-fade-half: clamp(9rem, 18vw, 18rem);
+  --practice-fade: linear-gradient(to bottom,
+    var(--c-bg),
+    color-mix(in srgb, var(--c-bg) 92%, var(--practice-reading-bg)) 20%,
+    color-mix(in srgb, var(--c-bg) 8%, var(--practice-reading-bg)) 80%,
+    var(--practice-reading-bg));
+}
+
+body[data-page="inicio"] .section--index {
+  background: var(--c-bg) var(--practice-fade) center bottom calc(-1 * var(--practice-fade-half))
+    / 100% calc(2 * var(--practice-fade-half)) no-repeat;
+}
+
 .index-head {
   margin-bottom: var(--s-1);
   border-bottom: 1px solid var(--c-line);
 }
 
 #practicas-titulo {
-  font-size: 1.3rem;
-  font-weight: 240;
-  letter-spacing: 0.14em;
+  font-size: 1rem;
+  font-weight: 200;
+  letter-spacing: 0.2em;
   line-height: 1.4;
   text-transform: uppercase;
   padding: 0 0 10px 0;
@@ -2171,7 +2186,7 @@ html:not(.js) .sched__scrollbar {
   inset-block-start: 50%;
   inset-inline-end: clamp(-24rem, -19vw, -10rem);
   width: auto;
-  height: 112%;
+  height: 98%;
   max-width: none;
   max-height: none;
   opacity: 0.035;
@@ -2183,8 +2198,8 @@ html:not(.js) .sched__scrollbar {
 .reading-scene__content {
   position: relative;
   display: grid;
-  max-width: 62rem;
-  gap: calc(clamp(2.25rem, 8.8svh, 5.25rem) * 1.1);
+  max-width: 46rem;
+  /* gap: calc(clamp(2.25rem, 8.8svh, 5.25rem) * 1.1); */
   text-align: center;
 }
 
@@ -2229,28 +2244,27 @@ html:not(.js) .sched__scrollbar {
   margin-block-start: var(--s-5);
 }
 
+.section--index + .reading-scene--about {
+  background: var(--practice-reading-bg) var(--practice-fade) center top calc(-1 * var(--practice-fade-half))
+    / 100% calc(2 * var(--practice-fade-half)) no-repeat;
+}
+
 .reading-scene--about {
-  /* padding-block: clamp(8rem, 15vw, 13rem); */
+  padding-block: var(--section);
 }
 
 .reading-scene--about .reading-scene__content {
-  max-width: var(--maxw);
-  row-gap: clamp(4.5rem, 9vw, 7rem);
-  text-align: start;
+  row-gap: clamp(1rem, 4rem, 3.4rem);
 }
 
 .reading-scene--about [data-reading-item] {
   inline-size: 100%;
   max-inline-size: 52rem;
-  justify-self: start;
-  margin-inline: 0;
-  padding-inline-start: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 
 .reading-scene--about .reading-scene__text {
-  border-inline-start: 2px solid var(--c-accent);
   color: var(--c-accent);
-  font-size: clamp(1.125rem, 2.95vw, 1.8rem);
+  font-size: clamp(1.125rem, min(2.95vw, 4svh), 1.8rem);
   font-weight: 260;
   line-height: 1.55;
   text-wrap: wrap;
@@ -2279,15 +2293,8 @@ html:not(.js) .sched__scrollbar {
   }
 
   .reading-scene--about .reading-scene__text {
-    border-inline-start-color: rgb(91 46 68 / 0.14);
     color: var(--c-accent);
     opacity: calc(0.18 + 0.82 * var(--reading-focus, 1));
-    translate: calc(10px * var(--reading-focus, 0)) 0;
-    transition: border-inline-start-color 400ms var(--ease);
-  }
-
-  .reading-scene--about .reading-scene__text.is-focused {
-    border-inline-start-color: var(--c-accent);
   }
 }
 
