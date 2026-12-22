@@ -77,9 +77,7 @@ video {
   border-radius: calc(var(--radius) * 0.5);
 }
 
-:is(.hero__media, .page-head__media, .header__logo, .footer__logo) :is(img, video),
-.reading-scene__watermark,
-.closing__mark {
+:is(.hero__media, .page-head__media, .header__logo, .footer__logo) :is(img, video) {
   border-radius: 0;
 }
 
@@ -1184,178 +1182,13 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   line-height: 1.14;
 }
 
-.hero__lead {
-  max-width: 34ch;
-  font-size: var(--fs-lead);
-  line-height: 1.45;
-}
-
-.hero__mantra {
-  margin-top: var(--s-1);
-  /* font-size: clamp(1.5rem, 2.6vw, 2.75rem); */
-  font-size: 1rem;
-
-  font-weight: 200;
-  letter-spacing: 0.2em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.hero__mantra span {
-  /* display: block; */
-  display: inline-block;
-  margin-right: 1rem;
-}
-
-/* Mantra: las palabras aparecen de a una en su lugar (opacidad + blur leve).
-   El contenedor no se mueve; la animación la hacen los span. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .hero__mantra.reveal {
-    opacity: 1;
-    transform: none;
-  }
-
-  .js .hero__mantra span {
-    opacity: 0;
-    filter: blur(4px);
-    transition:
-      opacity 1900ms var(--ease),
-      filter 1900ms var(--ease);
-  }
-
-  .js .hero__mantra.is-visible span {
-    opacity: 1;
-    filter: blur(0);
-  }
-
-  .js .hero__mantra.is-visible span:nth-child(1) { transition-delay: 500ms; }
-  .js .hero__mantra.is-visible span:nth-child(2) { transition-delay: 2000ms; }
-  .js .hero__mantra.is-visible span:nth-child(3) { transition-delay: 4000ms; }
-}
-
-.hero .actions {
-  margin-top: var(--s-2);
-}
-
-/* Controles del video: posición fija en la esquina para que, al aparecer,
-   no desplacen el texto del hero. */
-.hero__aside {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-}
-
-.hero__aside:empty {
-  display: none;
-}
-
-.hero__ctrl {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid rgb(238 234 228 / 0.5);
-  border-radius: var(--radius);
-  background: rgb(38 22 30 / 0.35);
-  color: var(--c-bg);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
-}
-
-.hero__ctrl:hover {
-  border-color: var(--c-bg);
-  background: rgb(38 22 30 / 0.6);
-}
-
-.hero__ctrl::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--c-surface);
-}
-
-.hero__ctrl[aria-pressed="true"]::before {
-  background: var(--c-sage);
-}
-
-.manifesto {
-  overflow-x: clip;
-}
-
-.manifesto__list {
-  display: grid;
-  gap: clamp(1.75rem, 3.2vw, 2.75rem);
-}
-
-.manifesto__pair {
-  display: grid;
-  gap: 0.15rem;
-  font-size: clamp(1.25rem, 2.1vw, 1.875rem);
-  line-height: 1.28;
-}
-
-.manifesto__world {
-  font-weight: 300;
-  color: var(--c-text);
-}
-
-.manifesto__practice {
-  font-weight: 600;
-  color: var(--c-text);
-}
-
-.manifesto__close {
-  margin-top: clamp(2rem, 3.6vw, 3rem);
-  display: grid;
-  gap: var(--s-3);
-  justify-items: start;
-}
-
-.manifesto__final {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.manifesto__final .manifesto__world {
-  font-size: clamp(1.25rem, 2.1vw, 1.875rem);
-  line-height: 1.28;
-}
-
-.manifesto__statement {
-  max-width: 24ch;
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.12;
-  color: var(--c-text);
-}
-
-.space__title {
-  margin-bottom: var(--s-3);
-}
-
-.space__lead {
-  margin-bottom: var(--s-4);
-  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
-  line-height: 1.25;
-  max-width: 24ch;
-}
-
 .section--index {
   padding-top: clamp(7.5rem, 13vw, 11rem);
 }
 
 body[data-page="inicio"],
 body[data-page="astau"] {
-  /* Tono del margen superior de fondo_astau_index.jpg. */
+  /* Tono del margen superior de fondo_astau_index_v1.jpg. */
   --practice-reading-bg: #f1eee7;
 }
 
@@ -1567,38 +1400,6 @@ html:not(.js) .index__markers {
   gap: var(--s-2);
   justify-items: start;
   max-width: 44ch;
-}
-
-.team-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-4) var(--s-2);
-}
-
-.team-card a {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.team-card .media {
-  margin-bottom: 0.65rem;
-}
-
-.team-card__name {
-  font-size: 1.1875rem;
-  font-weight: 500;
-  line-height: 1.25;
-  transition: color var(--t-fast) var(--ease);
-}
-
-.team-card__role {
-  font-size: var(--fs-small);
-  line-height: 1.45;
-}
-
-.team-card a:hover .team-card__name,
-.team-card a:focus-visible .team-card__name {
-  color: var(--c-accent);
 }
 
 /* 6. Clases -------------------------------------------------------------- */
@@ -2115,60 +1916,6 @@ html:not(.js) .sched__scrollbar {
   font-weight: 240;
 }
 
-/* Preguntas */
-
-.faq {
-  border-top: 1px solid var(--c-text);
-}
-
-.faq details {
-  border-bottom: 1px solid var(--c-line);
-}
-
-.faq summary {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s-3);
-  padding-block: 1.35rem;
-  font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
-  line-height: 1.3;
-  cursor: pointer;
-  list-style: none;
-  transition: color var(--t-fast) var(--ease);
-}
-
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq summary::after {
-  content: "+";
-  flex: none;
-  font-weight: 300;
-  transition: transform var(--t-fast) var(--ease);
-}
-
-.faq details[open]:not(.is-closing) summary::after {
-  transform: rotate(45deg);
-}
-
-.faq summary:hover {
-  color: var(--c-accent);
-}
-
-.faq__answer {
-  max-width: 62ch;
-  padding-bottom: 1.6rem;
-}
-
-.faq__answer a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-
 /* 7. Lectura y equipo -------------------------------------------------- */
 
 .reading-scene {
@@ -2176,20 +1923,6 @@ html:not(.js) .sched__scrollbar {
   overflow: clip;
   padding-block: clamp(4rem, 13svh, 8.5rem);
   background: #e8e3db;
-}
-
-.reading-scene__watermark {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: clamp(-24rem, -19vw, -10rem);
-  width: auto;
-  height: 98%;
-  max-width: none;
-  max-height: none;
-  opacity: 0.035;
-  translate: 0 -50%;
-  transform-origin: center;
-  pointer-events: none;
 }
 
 .reading-scene__content {
@@ -2318,11 +2051,6 @@ html:not(.js) .sched__scrollbar {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reading-scene__watermark {
-    animation: reading-scene-breathe 12s ease-in-out infinite;
-    will-change: scale;
-  }
-
   .reading-scene [data-reading-item] {
     opacity: calc(0.66 + 0.34 * var(--reading-focus, 1));
   }
@@ -2818,56 +2546,6 @@ html:not(.js) .sched__scrollbar {
 
 /* 8. Cierre y footer ----------------------------------------------------- */
 
-.closing {
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--section);
-  background: var(--c-accent);
-  color: var(--c-bg);
-}
-
-.closing :focus-visible {
-  outline-color: var(--c-bg);
-}
-
-.closing ::selection {
-  background: var(--c-bg);
-  color: var(--c-accent);
-}
-
-.closing__inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: var(--s-5);
-  justify-items: start;
-}
-
-.closing__mark,
-.js .closing__mark.reveal,
-.js .closing__mark.reveal.is-visible {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  transform: none;
-  width: clamp(14rem, 28vw, 22rem);
-  height: auto;
-  opacity: 0.1;
-  filter: blur(3px);
-  pointer-events: none;
-  user-select: none;
-  z-index: -1;
-}
-
-.closing__mark{
-  width: clamp(24rem, 60vw, 66rem);
-}
-
-.closing .quote {
-  max-width: 24ch;
-}
-
 .footer {
   padding-top: clamp(4rem, 7vw, 6rem);
   padding-bottom: var(--s-4);
@@ -3132,10 +2810,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
   opacity: 0.85;
 }
 
-.site-footer__mantra {
-  font-style: italic;
-}
-
 @media (max-width: 63.99rem) {
   .hero,
   .page-head {
@@ -3149,12 +2823,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .video-hero_clases{
     transform: scale(1);
-  }
-
-  .hero__mantra{
-    font-size: 0.82rem;
-    font-size: clamp(0.7rem, 1.5vw, 0.82rem);
-    letter-spacing: 0.16em;
   }
 
   .hero__content h1,
@@ -3261,11 +2929,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
 }
 
 @media (min-width: 48rem) {
-  .team-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-4) var(--gap);
-  }
-
   .meta div {
     grid-template-columns: 7.5rem minmax(0, 1fr);
   }
@@ -3294,44 +2957,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
   .team-teaser__intro {
     grid-column: 9 / span 4;
     align-self: end;
-  }
-
-  .team-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--gap);
-  }
-
-  .manifesto__list {
-    grid-column: 1 / span 8;
-  }
-
-  .manifesto__close {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    align-items: end;
-  }
-
-  .manifesto__final {
-    grid-column: 1 / span 8;
-  }
-
-  .manifesto__cta {
-    grid-column: 9 / span 4;
-    justify-self: start;
-    padding-bottom: 0.25rem;
-    width: 100%;
-    text-align: end;
-  }
-
-  .space__media {
-    grid-column: 1 / span 5;
-  }
-
-  .space__copy {
-    grid-column: 7 / span 6;
-    align-self: center;
   }
 
   .section--index {
@@ -3586,10 +3211,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
     grid-column: 8 / span 5;
   }
 
-  .faq-col {
-    grid-column: 4 / span 9;
-  }
-
   .concepts-col {
     grid-column: 4 / span 9;
   }
@@ -3621,23 +3242,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .guides-grid {
     --guides-visible: 3;
-  }
-
-  .closing__inner {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    align-items: end;
-  }
-
-  .closing .quote {
-    grid-column: 3 / span 6;
-    max-width: none;
-  }
-
-  .closing .actions {
-    grid-column: 10 / span 3;
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .footer__grid {
@@ -3693,42 +3297,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
   transform: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .js .manifesto :is(.manifesto__world, .manifesto__practice, .manifesto__statement) {
-    opacity: 0;
-    translate: clamp(4.5rem, 14vw, 11rem) 0;
-    filter: blur(10px);
-  }
-
-  .js .manifesto.is-visible :is(.manifesto__world, .manifesto__practice, .manifesto__statement) {
-    opacity: 1;
-    translate: 0 0;
-    filter: blur(0);
-    transition:
-      opacity var(--line-duration, 1800ms) var(--ease),
-      translate var(--line-duration, 1800ms) var(--ease),
-      filter var(--line-duration, 1800ms) var(--ease);
-    transition-delay: var(--line-delay, 0ms);
-  }
-
-  .js .manifesto .manifesto__cta {
-    opacity: 0;
-    translate: clamp(4.5rem, 14vw, 11rem) 0;
-    filter: blur(10px);
-  }
-
-  .js .manifesto.is-visible .manifesto__cta {
-    opacity: 1;
-    translate: 0 0;
-    filter: blur(0);
-    transition:
-      opacity var(--line-duration, 1800ms) var(--ease),
-      translate var(--line-duration, 1800ms) var(--ease),
-      filter var(--line-duration, 1800ms) var(--ease);
-    transition-delay: var(--cta-delay, 0ms);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
@@ -3775,7 +3343,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
   .header,
   .menu,
   .mobile-cta,
-  .closing,
   .chips,
   .sched__hint,
   .sched__scrollbar,

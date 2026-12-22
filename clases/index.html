@@ -45,7 +45,7 @@
   "logo": "https://DOMINIO-PENDIENTE.example/assets/brand/logo-color.svg",
   "telephone": "+5491137042408",
   "email": "astauyogastudio@gmail.com",
-  "priceRange": "$15.000 – $168.000",
+  "priceRange": "$20.000 – $180.000",
   "currenciesAccepted": "ARS",
   "paymentAccepted": "Transferencia, Efectivo",
   "address": {
@@ -168,43 +168,43 @@
       {
         "@type": "Offer",
         "name": "Abono mensual de yoga, 1 clase",
-        "price": "38000",
+        "price": "40000",
         "priceCurrency": "ARS"
       },
       {
         "@type": "Offer",
         "name": "Abono mensual de yoga, 2 clases",
-        "price": "65000",
+        "price": "70000",
         "priceCurrency": "ARS"
       },
       {
         "@type": "Offer",
         "name": "Abono mensual de yoga, 4 clases",
-        "price": "88000",
+        "price": "94000",
         "priceCurrency": "ARS"
       },
       {
         "@type": "Offer",
         "name": "Abono mensual de yoga, 8 clases",
-        "price": "118000",
+        "price": "126000",
         "priceCurrency": "ARS"
       },
       {
         "@type": "Offer",
         "name": "Abono mensual de yoga, 12 clases",
-        "price": "138000",
+        "price": "148000",
         "priceCurrency": "ARS"
       },
       {
         "@type": "Offer",
         "name": "Abono mensual de yoga, 16 clases",
-        "price": "168000",
+        "price": "180000",
         "priceCurrency": "ARS"
       },
       {
         "@type": "Offer",
         "name": "Meditación, 1 clase",
-        "price": "15000",
+        "price": "20000",
         "priceCurrency": "ARS"
       }
     ]
@@ -243,7 +243,6 @@
       </a>
       <nav class="nav" aria-label="Principal">
         <ul class="nav__list">
-          <!-- <li><a class="nav__link" href="../">Inicio</a></li> -->
           <li><a class="nav__link" href="../clases/" aria-current="page">Clases</a></li>
           <li><a class="nav__link" href="../astau/">Astau</a></li>
           <li><a class="nav__link" href="#contacto">Contacto</a></li>
@@ -280,7 +279,6 @@
       </button>
     </div>
     <ul class="menu__list">
-      <!-- <li><a class="menu__link" href="../">Inicio</a></li> -->
       <li><a class="menu__link" href="../clases/" aria-current="page">Clases</a></li>
       <li><a class="menu__link" href="../astau/">Astau</a></li>
       <li><a class="menu__link" href="#contacto">Contacto</a></li>
@@ -293,7 +291,6 @@
         </svg>
         <span>Agendá tu práctica</span>
       </a>
-      <!-- <p>Austria 2272, 1° A, Recoleta, CABA</p> -->
     </div>
   </div>
 
@@ -311,10 +308,11 @@
     <section class="page-head" id="hero-clases">
       <div class="page-head__media" aria-hidden="true">
         <picture>
+          <source srcset="../assets/img/poster-clases-mobile.webp" type="image/webp" media="(max-width: 63.99rem) and (orientation: portrait)">
           <source srcset="../assets/img/poster-clases.webp?v=2" type="image/webp">
           <img src="../assets/img/poster-clases.jpg?v=2" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
         </picture>
-        <video class="video-hero_clases" poster="../assets/img/poster-clases.webp?v=2" autoplay muted loop playsinline preload="metadata">
+        <video class="video-hero_clases" muted loop playsinline preload="none">
           <source src="../assets/video/hero_clases_v1.webm" type="video/webm">
           <source src="../assets/video/hero_clases_v1.mp4" type="video/mp4">
         </video>
@@ -326,8 +324,6 @@
         </div>
         <div class="page-head__lead lead reveal">
           <p>Porque cada proceso tiene su&nbsp;propio ritmo.</p>
-          <!-- <p class="fade-item">Prácticas adaptadas para todos los niveles y edades.</p>
-          <p class="fade-item">Grupos reducidos y acompañamiento personalizado.</p> -->
         </div>
       </div>
     </section>
@@ -338,7 +334,6 @@
           <li><a class="link" href="#practicas">Prácticas</a></li>
           <li><a class="link" href="#horarios">Horarios</a></li>
           <li><a class="link" href="#abonos">Abonos</a></li>
-          <!-- <li><a class="link" href="#preguntas">Preguntas</a></li> -->
         </ul>
       </div>
     </nav>
@@ -347,7 +342,7 @@
       <div class="wrap practices">
         <article class="grid practice" id="ashtanga">
           <figure class="media media--4x5 practice__media reveal">
-            <img src="../assets/img/practica-ashtanga.png" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+            <img src="../assets/img/practica-ashtanga.webp" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
           </figure>
           <div class="practice__copy">
             <h2 class="h2 reveal">Ashtanga</h2>
@@ -369,7 +364,6 @@
               <div class="practice__action">
                 <a class="practice__cta" href="#horarios" data-goto-filter="ashtanga" aria-label="Ver horarios de Ashtanga">
                   <span>HORARIOS</span>
-                  <!-- <span aria-hidden="true">&rarr;</span> -->
                 </a>
               </div>
             </div>
@@ -378,7 +372,7 @@
 
         <article class="grid practice" id="yin-yoga">
           <figure class="media media--4x5 practice__media reveal">
-            <img src="../assets/img/practica-yin-yoga.png" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy" decoding="async">
+            <img src="../assets/img/practica-yin-yoga.webp" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy" decoding="async">
           </figure>
           <div class="practice__copy">
             <h2 class="h2 reveal">Yin Yoga</h2>
@@ -399,7 +393,6 @@
               <div class="practice__action">
                 <a class="practice__cta" href="#horarios" data-goto-filter="yin-yoga" aria-label="Ver horarios de Yin Yoga">
                   <span>HORARIOS</span>
-                  <!-- <span aria-hidden="true">&rarr;</span> -->
                 </a>
               </div>
             </div>
@@ -408,7 +401,7 @@
 
         <article class="grid practice" id="hatha-yoga">
           <figure class="media media--4x5 practice__media reveal">
-            <img src="../assets/img/practica-hatha-yoga.png" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+            <img src="../assets/img/practica-hatha-yoga.webp" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
           </figure>
           <div class="practice__copy">
             <h2 class="h2 reveal">Hatha Yoga</h2>
@@ -428,7 +421,6 @@
               <div class="practice__action">
                 <a class="practice__cta" href="#horarios" data-goto-filter="hatha-yoga" aria-label="Ver horarios de Hatha Yoga">
                   <span>HORARIOS</span>
-                  <!-- <span aria-hidden="true">&rarr;</span> -->
                 </a>
               </div>
             </div>
@@ -437,7 +429,7 @@
 
         <article class="grid practice" id="yoga-terapia">
           <figure class="media media--4x5 practice__media reveal">
-            <img src="../assets/img/practica-yoga-terapia.png" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy" decoding="async">
+            <img src="../assets/img/practica-yoga-terapia.webp" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy" decoding="async">
           </figure>
           <div class="practice__copy">
             <h2 class="h2 reveal">Yoga Terapia</h2>
@@ -457,7 +449,6 @@
               <div class="practice__action">
                 <a class="practice__cta" href="#horarios" data-goto-filter="yoga-terapia" aria-label="Ver horarios de Yoga Terapia">
                   <span>HORARIOS</span>
-                  <!-- <span aria-hidden="true">&rarr;</span> -->
                 </a>
               </div>
             </div>
@@ -466,7 +457,7 @@
 
         <article class="grid practice" id="yoga-embarazo">
           <figure class="media media--4x5 practice__media reveal">
-            <img src="../assets/img/practica-yoga-embarazo.png" alt="Práctica de yoga & embarazo en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+            <img src="../assets/img/practica-yoga-embarazo.webp" alt="Práctica de yoga & embarazo en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
           </figure>
           <div class="practice__copy">
             <h2 class="h2 reveal">Yoga & Embarazo</h2>
@@ -486,7 +477,6 @@
               <div class="practice__action">
                 <a class="practice__cta" href="#horarios" data-goto-filter="yoga-embarazo" aria-label="Ver horarios de Yoga & Embarazo">
                   <span>HORARIOS</span>
-                  <!-- <span aria-hidden="true">&rarr;</span> -->
                 </a>
               </div>
             </div>
@@ -495,7 +485,7 @@
 
         <article class="grid practice" id="yoga-maternidad">
           <figure class="media media--4x5 practice__media reveal">
-            <img src="../assets/img/practica-yoga-maternidad.png" alt="Práctica de yoga & maternidad con bebés en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+            <img src="../assets/img/practica-yoga-maternidad.webp" alt="Práctica de yoga & maternidad con bebés en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
           </figure>
           <div class="practice__copy">
             <h2 class="h2 reveal">Yoga & Maternidad</h2>
@@ -516,7 +506,6 @@
               <div class="practice__action">
                 <a class="practice__cta" href="#horarios" data-goto-filter="yoga-maternidad" aria-label="Ver horarios de Yoga & Maternidad">
                   <span>HORARIOS</span>
-                  <!-- <span aria-hidden="true">&rarr;</span> -->
                 </a>
               </div>
             </div>
@@ -525,7 +514,7 @@
 
         <article class="grid practice" id="meditacion">
           <figure class="media media--4x5 practice__media reveal">
-            <img src="../assets/img/practica-meditacion.png" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+            <img src="../assets/img/practica-meditacion.webp" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
           </figure>
           <div class="practice__copy">
             <h2 class="h2 reveal">Meditación</h2>
@@ -546,7 +535,6 @@
               <div class="practice__action">
                 <a class="practice__cta" href="#horarios" data-goto-filter="meditacion" aria-label="Ver fechas y horarios de Meditación">
                   <span>HORARIOS</span>
-                  <!-- <span aria-hidden="true">&rarr;</span> -->
                 </a>
               </div>
             </div>
@@ -865,9 +853,9 @@
                 <span class="slot__name">Meditación</span>
                 <span class="slot__info">Constanza</span>
               </li>
-              <li class="slot" data-practica="meditacion" data-hora="18:45">
+              <li class="slot" data-practica="meditacion" data-hora="18:00">
                 <span class="med__day">Viernes</span>
-                <span class="slot__time"><time>18:45</time> a <time>19:15</time></span>
+                <span class="slot__time"><time>18:00</time> a <time>18:30</time></span>
                 <span class="slot__name">Meditación</span>
                 <span class="slot__info">Lucía</span>
               </li>
@@ -918,7 +906,6 @@
             </dl>
             <p class="prices__note" style="margin-bottom: 1.2rem;">Las prácticas de meditación están bonificadas para quienes tengan abono&nbsp;mensual.</p>
             <p class="prices__note">Precios actualizados: Enero de 2027.</p>
-            <!-- <p class="prices__note">Consultá los horarios de verano para el mes de Enero 2027.</p> -->
           </div>
           <div class="terms-col reveal">
             <h3 class="label prices__title">Condiciones</h3>
@@ -933,67 +920,7 @@
       </div>
     </section>
 
-    <!-- <section class="section section--surface" id="preguntas" aria-labelledby="preguntas-titulo">
-      <div class="wrap grid">
-        <div class="section-head section-head--full">
-          <p class="label reveal">Antes de venir</p>
-          <h2 class="h2 reveal" id="preguntas-titulo">Preguntas frecuentes</h2>
-        </div>
-        <div class="faq-col">
-          <div class="faq reveal">
-            <details>
-              <summary>¿Dónde queda ASTAU?</summary>
-              <p class="faq__answer">En Austria 2272, 1° A, Recoleta, Ciudad Autónoma de Buenos Aires. <a href="https://maps.app.goo.gl/wTtZTwhwu7xZctVu7" target="_blank" rel="noopener" data-track="clic_maps">Cómo llegar</a>.</p>
-            </details>
-            <details>
-              <summary>¿Para quiénes son las clases?</summary>
-              <p class="faq__answer">Las prácticas están adaptadas para todos los niveles y edades, con grupos reducidos y acompañamiento personalizado.</p>
-            </details>
-            <details>
-              <summary>¿Qué es una clase de Ashtanga estilo Mysore?</summary>
-              <p class="faq__answer">En las clases estilo Mysore se practica en silencio y al propio ritmo, con una guía personalizada. La clase dura 120’: completar la primera serie suele llevar 90’ y, para principiantes, de 45’ a 60’. El ingreso es hasta las 9:00 por la mañana y hasta las 19:00 por la tarde.</p>
-            </details>
-            <details>
-              <summary>¿Cuánto dura cada clase?</summary>
-              <p class="faq__answer">Ashtanga dura 120’. Yin Yoga, Hatha Yoga, Yoga Terapia, Yoga &amp; Embarazo y Yoga &amp; Maternidad duran 60’. Meditación dura 30’.</p>
-            </details>
-            <details>
-              <summary>¿Cuánto cuestan las clases y cómo se pagan?</summary>
-              <p class="faq__answer">Los abonos mensuales de yoga van de $38.000 (1 clase) a $168.000 (16 clases). Se abonan entre el 1 y el 10 de cada mes, por transferencia o en efectivo.</p>
-            </details>
-            <details>
-              <summary>¿Cómo cancelo o cambio una clase?</summary>
-              <p class="faq__answer">La cancelación y modificación de clases se realiza únicamente desde la plataforma SigueFit.</p>
-            </details>
-            <details>
-              <summary>¿Puedo ir con mi bebé?</summary>
-              <p class="faq__answer">Sí. En la clase de Yoga &amp; Maternidad los bebés son bienvenidos.</p>
-            </details>
-            <details>
-              <summary>¿Cuándo hay meditación?</summary>
-              <p class="faq__answer">Las clases de meditación se dictan dos veces al mes, los días miércoles (20:30) y viernes (18:45). Las fechas programadas se informan al inicio de cada mes.</p>
-            </details>
-            <details>
-              <summary>¿Cómo reservo mi lugar?</summary>
-              <p class="faq__answer">Escribinos por <a href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="preguntas">WhatsApp al +54 9 11 3704 2408</a>.</p>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section> -->
 
-    <!-- 
-    <section class="closing" aria-label="Agendá tu práctica">
-      <div class="wrap closing__inner">
-        <img class="closing__mark" src="../assets/brand/isotipo-negativo.svg" alt="" width="88" height="88" loading="lazy" aria-hidden="true">
-        <p class="quote reveal">Un espacio íntimo para encontrar tu ritmo, conectar con el cuerpo, la respiración y el momento presente.</p>
-        <div class="actions reveal">
-          <a class="btn btn--light" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="cierre">Agendá tu práctica</a>
-          <a class="link" href="../clases/#horarios">Ver horarios</a>
-        </div>
-      </div>
-    </section>
-    -->
   </main>
 
   <footer class="footer" id="contacto">
@@ -1053,7 +980,6 @@
 
       <div class="site-footer__bottom">
         <p>© 2026 ASTAU Yoga Studio · Recoleta, Buenos Aires.</p>
-        <!-- <p class="site-footer__mantra">Menos escuela, más experiencia · Menos doctrina, más exploración · Menos autoridad, más guía.</p> -->
       </div>
     </div>
   </footer>

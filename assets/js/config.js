@@ -1,6 +1,6 @@
 /* ==========================================================================
    ASTAU · Configuración
-   Único archivo a editar para activar la analítica o el video del hero.
+   Único archivo a editar para activar la analítica.
    ========================================================================== */
 
 window.ASTAU_CONFIG = {
@@ -17,19 +17,5 @@ window.ASTAU_CONFIG = {
     provider: "",
     siteId: "",
     src: ""
-  },
-
-  /*
-   * Video de fondo del hero (Inicio). Rutas relativas a la raíz del sitio.
-   * Se carga solo en navegadores sin "reducir movimiento" ni ahorro de datos;
-   * en esos casos, y sin JavaScript, se ve el póster assets/img/poster-inicio.webp.
-   *
-   * sound: true muestra el botón "Escuchar respiración". Activarlo solo si el
-   * video definitivo tiene ese audio.
-   */
-  heroVideo: {
-    webm: "assets/video/hero_index_v4.webm",
-    mp4: "assets/video/hero_index_v4.mp4",
-    sound: true
   }
 };

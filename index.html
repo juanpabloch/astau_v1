@@ -45,7 +45,7 @@
   "logo": "https://DOMINIO-PENDIENTE.example/assets/brand/logo-color.svg",
   "telephone": "+5491137042408",
   "email": "astauyogastudio@gmail.com",
-  "priceRange": "$15.000 – $168.000",
+  "priceRange": "$20.000 – $180.000",
   "currenciesAccepted": "ARS",
   "paymentAccepted": "Transferencia, Efectivo",
   "address": {
@@ -125,7 +125,6 @@
       </a>
       <nav class="nav" aria-label="Principal">
         <ul class="nav__list">
-          <!-- <li><a class="nav__link" href="./" aria-current="page">Inicio</a></li> -->
           <li><a class="nav__link" href="clases/">Clases</a></li>
           <li><a class="nav__link" href="astau/">Astau</a></li>
           <li><a class="nav__link" href="#contacto">Contacto</a></li>
@@ -162,7 +161,6 @@
       </button>
     </div>
     <ul class="menu__list">
-      <!-- <li><a class="menu__link" href="./" aria-current="page">Inicio</a></li> -->
       <li><a class="menu__link" href="clases/">Clases</a></li>
       <li><a class="menu__link" href="astau/">Astau</a></li>
       <li><a class="menu__link" href="#contacto">Contacto</a></li>
@@ -175,7 +173,6 @@
         </svg>
         <span>Agendá tu práctica</span>
       </a>
-      <!-- <p>Austria 2272, 1° A, Recoleta, CABA</p> -->
     </div>
   </div>
 
@@ -191,7 +188,7 @@
 
 
   <main id="contenido">
-    <!-- HERO. Video de fondo inline (versión vertical en mobile). La imagen es el póster
+    <!-- HERO. Video de fondo. La imagen es el póster
          y lo que se ve con "reducir movimiento" o ahorro de datos. -->
     <section class="hero" id="hero-inicio" aria-labelledby="hero-titulo">
       <div class="hero__media" data-hero-video>
@@ -201,9 +198,7 @@
           <source srcset="assets/img/poster-index.webp" type="image/webp">
           <img src="assets/img/poster-index.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="sync">
         </picture>
-        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-          <source src="assets/video/hero_index_v3.webm" type="video/webm" media="(max-width: 63.99rem) and (orientation: portrait)">
-          <source src="assets/video/hero_index_v3.mp4" type="video/mp4" media="(max-width: 63.99rem) and (orientation: portrait)">
+        <video muted loop playsinline preload="none" aria-hidden="true">
           <source src="assets/video/hero_index_v3.webm" type="video/webm">
           <source src="assets/video/hero_index_v3.mp4" type="video/mp4">
         </video>
@@ -213,18 +208,10 @@
       <div class="wrap grid hero__grid">
         <div class="hero__content">
           <p class="label reveal">Yoga &amp; Meditación</p>
-          <!-- <h1 class="display reveal" id="hero-titulo">Yoga &amp; Meditación</h1> -->
           <h1 class="reveal" id="hero-titulo">
             Una práctica personal<br>que se construye con&nbsp;guía y&nbsp;en&nbsp;comunidad.
           </h1>
-          <!-- <p class="hero__lead reveal">Una práctica personal que se construye con guía y en comunidad.</p> -->
-          <!-- <p class="hero__mantra reveal"><span>Respirar</span> <span>Observar</span> <span>Estar presente</span></p> -->
-          <!-- <div class="actions reveal">
-            <a class="btn btn--light" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="hero">Agendá tu práctica</a>
-            <a class="link" href="clases/#horarios">Ver horarios</a>
-          </div> -->
         </div>
-        <!-- <div class="hero__aside" data-hero-controls></div> -->
       </div>
     </section>
 
@@ -234,15 +221,11 @@
           <h2 class="h2 reveal" id="practicas-titulo">Nuestras prácticas</h2>
         </div>
         <div class="index-col" data-index-carousel>
-          <!-- <div class="index__controls">
-            <button type="button" class="index__ctrl" data-direction="previous" aria-label="Práctica anterior">‹</button>
-            <button type="button" class="index__ctrl" data-direction="next" aria-label="Siguiente práctica">›</button>
-          </div> -->
           <ol class="index reveal" tabindex="0" aria-label="Prácticas de ASTAU">
               <li class="index__item" data-marker-name="Ir a Ashtanga">
-                <a class="index__link" href="clases/#ashtanga" data-preview="assets/img/practica-ashtanga.png" data-preview-alt="Práctica de Ashtanga en la sala de ASTAU" data-track="ver_practica" data-practica="ashtanga">
+                <a class="index__link" href="clases/#ashtanga" data-preview="assets/img/practica-ashtanga.webp" data-preview-alt="Práctica de Ashtanga en la sala de ASTAU" data-track="ver_practica" data-practica="ashtanga">
                   <span class="index__thumb">
-                    <img src="assets/img/practica-ashtanga.png" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+                    <img src="assets/img/practica-ashtanga.webp" alt="Práctica de Ashtanga en la sala de ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
                   </span>
                   <span class="index__row">
                     <span class="index__name">Ashtanga</span>
@@ -251,9 +234,9 @@
                 </a>
               </li>
               <li class="index__item" data-marker-name="Ir a Yin Yoga">
-                <a class="index__link" href="clases/#yin-yoga" data-preview="assets/img/practica-yin-yoga.png" data-preview-alt="Práctica de Yin Yoga con elementos de sostén" data-track="ver_practica" data-practica="yin-yoga">
+                <a class="index__link" href="clases/#yin-yoga" data-preview="assets/img/practica-yin-yoga.webp" data-preview-alt="Práctica de Yin Yoga con elementos de sostén" data-track="ver_practica" data-practica="yin-yoga">
                   <span class="index__thumb">
-                    <img src="assets/img/practica-yin-yoga.png" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy" decoding="async">
+                    <img src="assets/img/practica-yin-yoga.webp" alt="Práctica de Yin Yoga con elementos de sostén" width="1200" height="1500" loading="lazy" decoding="async">
                   </span>
                   <span class="index__row">
                     <span class="index__name">Yin Yoga</span>
@@ -262,9 +245,9 @@
                 </a>
               </li>
               <li class="index__item" data-marker-name="Ir a Hatha Yoga">
-                <a class="index__link" href="clases/#hatha-yoga" data-preview="assets/img/practica-hatha-yoga.png" data-preview-alt="Práctica de Hatha Yoga en ASTAU" data-track="ver_practica" data-practica="hatha-yoga">
+                <a class="index__link" href="clases/#hatha-yoga" data-preview="assets/img/practica-hatha-yoga.webp" data-preview-alt="Práctica de Hatha Yoga en ASTAU" data-track="ver_practica" data-practica="hatha-yoga">
                   <span class="index__thumb">
-                    <img src="assets/img/practica-hatha-yoga.png" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+                    <img src="assets/img/practica-hatha-yoga.webp" alt="Práctica de Hatha Yoga en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
                   </span>
                   <span class="index__row">
                     <span class="index__name">Hatha Yoga</span>
@@ -273,9 +256,9 @@
                 </a>
               </li>
               <li class="index__item" data-marker-name="Ir a Yoga Terapia">
-                <a class="index__link" href="clases/#yoga-terapia" data-preview="assets/img/practica-yoga-terapia.png" data-preview-alt="Práctica de Yoga Terapia con elementos de apoyo" data-track="ver_practica" data-practica="yoga-terapia">
+                <a class="index__link" href="clases/#yoga-terapia" data-preview="assets/img/practica-yoga-terapia.webp" data-preview-alt="Práctica de Yoga Terapia con elementos de apoyo" data-track="ver_practica" data-practica="yoga-terapia">
                   <span class="index__thumb">
-                    <img src="assets/img/practica-yoga-terapia.png" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy" decoding="async">
+                    <img src="assets/img/practica-yoga-terapia.webp" alt="Práctica de Yoga Terapia con elementos de apoyo" width="1200" height="1500" loading="lazy" decoding="async">
                   </span>
                   <span class="index__row">
                     <span class="index__name">Yoga Terapia</span>
@@ -284,9 +267,9 @@
                 </a>
               </li>
               <li class="index__item" data-marker-name="Ir a Yoga &amp; Embarazo">
-                <a class="index__link" href="clases/#yoga-embarazo" data-preview="assets/img/practica-yoga-embarazo.png" data-preview-alt="Práctica de yoga prenatal en ASTAU" data-track="ver_practica" data-practica="yoga-embarazo">
+                <a class="index__link" href="clases/#yoga-embarazo" data-preview="assets/img/practica-yoga-embarazo.webp" data-preview-alt="Práctica de yoga prenatal en ASTAU" data-track="ver_practica" data-practica="yoga-embarazo">
                   <span class="index__thumb">
-                    <img src="assets/img/practica-yoga-embarazo.png" alt="Práctica de yoga & embarazo en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+                    <img src="assets/img/practica-yoga-embarazo.webp" alt="Práctica de yoga & embarazo en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
                   </span>
                   <span class="index__row">
                     <span class="index__name">Yoga &amp; Embarazo</span>
@@ -295,9 +278,9 @@
                 </a>
               </li>
               <li class="index__item" data-marker-name="Ir a Yoga &amp; Maternidad">
-                <a class="index__link" href="clases/#yoga-maternidad" data-preview="assets/img/practica-yoga-maternidad.png" data-preview-alt="Práctica de yoga & maternidad con bebés en ASTAU" data-track="ver_practica" data-practica="yoga-maternidad">
+                <a class="index__link" href="clases/#yoga-maternidad" data-preview="assets/img/practica-yoga-maternidad.webp" data-preview-alt="Práctica de yoga & maternidad con bebés en ASTAU" data-track="ver_practica" data-practica="yoga-maternidad">
                   <span class="index__thumb">
-                    <img src="assets/img/practica-yoga-maternidad.png" alt="Práctica de yoga & maternidad con bebés en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+                    <img src="assets/img/practica-yoga-maternidad.webp" alt="Práctica de yoga & maternidad con bebés en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
                   </span>
                   <span class="index__row">
                     <span class="index__name">Yoga &amp; Maternidad</span>
@@ -306,9 +289,9 @@
                 </a>
               </li>
               <li class="index__item" data-marker-name="Ir a Meditación">
-                <a class="index__link" href="clases/#meditacion" data-preview="assets/img/practica-meditacion.png" data-preview-alt="Encuentro de meditación en ASTAU" data-track="ver_practica" data-practica="meditacion">
+                <a class="index__link" href="clases/#meditacion" data-preview="assets/img/practica-meditacion.webp" data-preview-alt="Encuentro de meditación en ASTAU" data-track="ver_practica" data-practica="meditacion">
                   <span class="index__thumb">
-                    <img src="assets/img/practica-meditacion.png" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
+                    <img src="assets/img/practica-meditacion.webp" alt="Encuentro de meditación en ASTAU" width="1200" height="1500" loading="lazy" decoding="async">
                   </span>
                   <span class="index__row">
                     <span class="index__name">Meditación</span>
@@ -322,7 +305,7 @@
           <p class="index__foot reveal"><a class="link" href="clases/#horarios">Ver horarios</a></p>
         </div>
         <figure class="media media--4x5 index__preview" aria-hidden="true">
-          <img src="assets/img/practica-ashtanga.png" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+          <img src="assets/img/practica-ashtanga.webp" alt="" width="1200" height="1500" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
@@ -330,7 +313,6 @@
 
     <section class="reading-scene reading-scene--about" aria-labelledby="manifiesto-titulo">
       <h2 class="sr-only" id="manifiesto-titulo">La práctica</h2>
-      <!-- <img class="reading-scene__watermark" src="assets/brand/isotipo-color.svg" alt="" width="680" height="680" loading="lazy" decoding="async"> -->
 
       <div class="wrap reading-scene__content">
         <p class="reading-scene__text" data-reading-item>
@@ -364,99 +346,8 @@
     </section>
 
 
-    <!--
-    <section class="section section--surface space" aria-labelledby="espacio-titulo">
-      <div class="wrap grid">
-        <figure class="media media--4x5 space__media reveal">
-          <img src="assets/img/espacio-astau.jpg" alt="La sala de ASTAU en Recoleta" width="1200" height="1500" loading="lazy" decoding="async">
-        </figure>
-        <div class="space__copy">
-          <p class="label reveal">El espacio</p>
-          <h2 class="h2 space__title reveal" id="espacio-titulo">Un espacio de práctica.</h2>
-          <p class="space__lead reveal">Donde detenerse, observarse y construir una experiencia que permita atravesar lo que la vida presenta.</p>
-          <div class="prose reveal">
-            <p>ASTAU es un espacio creado para acompañar, a través de la práctica consciente del yoga y la meditación, procesos de exploración, dedicación y transformación personal.</p>
-            <p>Un lugar íntimo, pensado para hacer una pausa, respirar, observar y llevar la atención hacia aquello que sucede en el cuerpo y en el presente.</p>
-            <p>Porque cada persona es diferente. Cada momento también. Y una misma práctica puede ser una experiencia distinta cada vez.</p>
-            <p>En ASTAU, cada práctica es una experiencia personal.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    -->
 
-    <!-- <section class="section section--surface" aria-labelledby="equipo-titulo">
-      <div class="wrap">
-        <div class="grid team-teaser__head">
-          <div class="team-teaser__title">
-            <p class="label reveal">Somos un equipo</p>
-            <h2 class="quote quote--tight reveal" id="equipo-titulo"><span>El yoga es un camino de vida.</span> <span>Te acompañamos a recorrer el tuyo.</span></h2>
-          </div>
-          <div class="team-teaser__intro reveal">
-            <p>Nuestro equipo guía y acompaña de manera personalizada cada recorrido con atención, cuidado y respeto.</p>
-            <a class="link" href="equipo/">Conocé al equipo</a>
-          </div>
-        </div>
-        <ul class="team-list">
-          <li class="team-card reveal">
-            <a href="equipo/#constanza-iselli">
-              <figure class="media media--4x5">
-                <img src="assets/img/equipo-constanza-iselli.jpg" alt="Retrato de Constanza Iselli" width="1000" height="1250" loading="lazy" decoding="async">
-              </figure>
-              <h3 class="team-card__name">Constanza Iselli</h3>
-              <p class="team-card__role">Ashtanga · Meditación</p>
-            </a>
-          </li>
-          <li class="team-card reveal">
-            <a href="equipo/#jesica-doldan">
-              <figure class="media media--4x5">
-                <img src="assets/img/equipo-jesica-doldan.jpg" alt="Retrato de Jésica Doldan" width="1000" height="1250" loading="lazy" decoding="async">
-              </figure>
-              <h3 class="team-card__name">Jésica Doldan</h3>
-              <p class="team-card__role">Hatha Yoga · Yoga &amp; Embarazo · Yoga &amp; Maternidad</p>
-            </a>
-          </li>
-          <li class="team-card reveal">
-            <a href="equipo/#lucia-larroude">
-              <figure class="media media--4x5">
-                <img src="assets/img/equipo-lucia-larroude.jpg" alt="Retrato de Lucía Larroudé" width="1000" height="1250" loading="lazy" decoding="async">
-              </figure>
-              <h3 class="team-card__name">Lucía Larroudé</h3>
-              <p class="team-card__role">Yin Yoga · Meditación</p>
-            </a>
-          </li>
-          <li class="team-card reveal">
-            <a href="equipo/#paz-rufino">
-              <figure class="media media--4x5">
-                <img src="assets/img/equipo-paz-rufino.jpg" alt="Retrato de Paz Rufino" width="1000" height="1250" loading="lazy" decoding="async">
-              </figure>
-              <h3 class="team-card__name">Paz Rufino</h3>
-              <p class="team-card__role">Ashtanga</p>
-            </a>
-          </li>
-          <li class="team-card reveal">
-            <a href="equipo/#melisa-larsen">
-              <figure class="media media--4x5">
-                <img src="assets/img/equipo-melisa-larsen.jpg" alt="Retrato de Melisa Larsen" width="1000" height="1250" loading="lazy" decoding="async">
-              </figure>
-              <h3 class="team-card__name">Melisa Larsen</h3>
-              <p class="team-card__role">Yoga Terapia · Ashtanga</p>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section> -->
 
-    <!-- <section class="closing" aria-label="Agendá tu práctica">
-      <div class="wrap closing__inner">
-        <img class="closing__mark" src="assets/brand/isotipo-negativo.svg" alt="" width="88" height="88" loading="lazy" aria-hidden="true">
-        <p class="quote reveal">Un espacio íntimo para encontrar tu ritmo, conectar con el cuerpo, la respiración y el momento presente.</p>
-        <div class="actions reveal">
-          <a class="btn btn--light" href="https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU." target="_blank" rel="noopener" data-track="clic_whatsapp" data-ubicacion="cierre">Agendá tu práctica</a>
-          <a class="link" href="clases/#horarios">Ver horarios</a>
-        </div>
-      </div>
-    </section> -->
   </main>
 
   <footer class="footer" id="contacto">
@@ -516,7 +407,6 @@
       
       <div class="site-footer__bottom">
         <p>© 2026 ASTAU Yoga Studio · Recoleta, Buenos Aires.</p>
-        <!-- <p class="site-footer__mantra">Menos escuela, más experiencia · Menos doctrina, más exploración · Menos autoridad, más guía.</p> -->
       </div>
     </div>
   </footer>

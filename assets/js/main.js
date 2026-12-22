@@ -33,7 +33,6 @@
       "https://wa.me/5491137042408?text=Hola%2C%20quiero%20agendar%20una%20pr%C3%A1ctica%20en%20ASTAU.";
 
     var navItems = [
-      // { id: "inicio", label: "Inicio", href: homeHref },
       { id: "clases", label: "Clases", href: root + "clases/" },
       { id: "astau", label: "Astau", href: root + "astau/" },
       { id: "contacto", label: "Contacto", href: "#contacto" }
@@ -120,7 +119,6 @@
         "</svg>" +
         "<span>Agendá tu práctica</span>" +
         "</a>" +
-        //"<p>Austria 2272, 1° A, Recoleta, CABA</p>" +
         "</div>";
 
       var mobileCta = $("[data-mobile-cta]");
@@ -147,9 +145,7 @@
           ? "logo-blanco.svg"
           : page === "inicio" || page === "astau"
             ? "logo-negativo.svg"
-            // : page === "astau"
-            //   ? "logo-oscuro.svg"
-              : "logo-color.svg";
+            : "logo-color.svg";
       footer.innerHTML =
         '<div class="wrap">' +
         '<div class="grid footer__grid">' +
@@ -199,8 +195,7 @@
         "</div>" +
         "</div>" +
         '<div class="site-footer__bottom">' +
-        "<p>© 2026 ASTAU Yoga Studio · Recoleta, Buenos Aires.</p>"
-        //'<p class="site-footer__mantra">Menos escuela, más experiencia · Menos doctrina, más exploración · Menos autoridad, más guía.</p>' +
+        "<p>© 2026 ASTAU Yoga Studio · Recoleta, Buenos Aires.</p>" +
         "</div>" +
         "</div>";
     }
@@ -1524,234 +1519,36 @@
   /* 7. Video del hero ---------------------------------------------------- */
 
   function initHeroVideo() {
-    var saveData = navigator.connection && navigator.connection.saveData;
-
-    function revealVideo(v) {
-      v.classList.add("is-ready");
+    var video = $("[data-hero-video] video, .page-head__media video");
+    if (!video) return;
+    if (reduceMotion || (navigator.connection && navigator.connection.saveData)) {
+      return;
     }
 
-    var pageHeadVideo = $(".page-head__media video");
-    if (pageHeadVideo) {
-      if (reduceMotion || saveData) {
-        pageHeadVideo.removeAttribute("autoplay");
-        pageHeadVideo.pause();
-      } else {
-        if (!pageHeadVideo.paused && pageHeadVideo.readyState >= 2) {
-          revealVideo(pageHeadVideo);
-        } else {
-          pageHeadVideo.addEventListener(
-            "playing",
-            function () {
-              revealVideo(pageHeadVideo);
-            },
-            { once: true }
-          );
-          var headAttempt = pageHeadVideo.play();
-          if (headAttempt && headAttempt.catch) headAttempt.catch(function () {});
-        }
-
-        var pageHead = pageHeadVideo.closest(".page-head");
-        if (pageHead) {
-          pageHead.addEventListener("click", function (event) {
-            if (event.target.closest("a, button")) return;
-            if (pageHeadVideo.paused) {
-              pageHeadVideo.play();
-            } else {
-              pageHeadVideo.pause();
-            }
-          });
-        }
-      }
+    function playVideo() {
+      var attempt = video.play();
+      if (attempt) attempt.catch(function () {});
     }
 
-    var media = $("[data-hero-video]");
-    var controls = $("[data-hero-controls]");
-    var settings = config.heroVideo || {};
-    var heroVideoEl = null;
-    /* Si el HTML ya trae el <video> (con sus <source> por media query), se usa ése;
-       si no, se crea a partir de config.heroVideo. */
-    var inlineVideo = media ? $("video", media) : null;
-
-    if (inlineVideo && (reduceMotion || saveData)) {
-      inlineVideo.removeAttribute("autoplay");
-      inlineVideo.pause();
+    function revealVideo() {
+      video.classList.add("is-ready");
     }
 
-    if (media && (inlineVideo || settings.mp4 || settings.webm) && !reduceMotion && !saveData) {
-      var video = inlineVideo || document.createElement("video");
-      heroVideoEl = video;
+    video.addEventListener("playing", revealVideo);
+    video.addEventListener("error", function () {
+      video.classList.remove("is-ready");
+    });
+    if (!video.paused && video.readyState >= 2) revealVideo();
+    else playVideo();
 
-      if (!inlineVideo) {
-        var poster = $("img", media);
-        var prefix = media.getAttribute("data-hero-video") || "";
-        video.muted = true;
-        video.loop = true;
-        video.autoplay = true;
-        video.playsInline = true;
-        video.width = 1280;
-        video.height = 720;
-        video.setAttribute("playsinline", "");
-        video.setAttribute("muted", "");
-        video.setAttribute("preload", "metadata");
-        video.setAttribute("aria-hidden", "true");
-        if (poster) video.poster = poster.currentSrc || poster.src;
+    video.closest(".hero, .page-head").addEventListener("click", function (event) {
+      if (event.target.closest("a, button")) return;
+      if (video.paused) playVideo();
+      else video.pause();
+    });
 
-        [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (pair) {
-          if (!settings[pair[0]]) return;
-          var source = document.createElement("source");
-          source.src = prefix + settings[pair[0]];
-          source.type = pair[1];
-          video.appendChild(source);
-        });
-      }
-
-      function button(label, onClick) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "hero__ctrl";
-        b.textContent = label;
-        b.addEventListener("click", onClick);
-        return b;
-      }
-
-      var heroSection = media.closest(".hero") || media;
-      var ready = false;
-      video.addEventListener("playing", function () {
-        revealVideo(video);
-        if (ready) return;
-        ready = true;
-
-        /* Pausar/reproducir haciendo click en el fondo del hero */
-        heroSection.addEventListener("click", function (event) {
-          if (event.target.closest("a, button")) return;
-          if (video.paused) {
-            video.play();
-          } else {
-            video.pause();
-          }
-        });
-
-        if (!controls) return;
-
-        if (settings.sound) {
-          var sound = button("Escuchar respiración", function () {
-            video.muted = !video.muted;
-            sound.textContent = video.muted ? "Escuchar respiración" : "Silenciar";
-            sound.setAttribute("aria-pressed", video.muted ? "false" : "true");
-            if (!video.muted) {
-              if (video.paused) video.play();
-              track("sonido_hero", {});
-            }
-          });
-          sound.setAttribute("aria-pressed", "false");
-          controls.appendChild(sound);
-        }
-      });
-
-      video.addEventListener(
-        "error",
-        function () {
-          video.classList.remove("is-ready");
-        },
-        true
-      );
-
-      if (!inlineVideo) media.appendChild(video);
-      if (!video.paused && video.readyState >= 2) {
-        /* Ya arrancó por autoplay antes de que corriera este script */
-        video.dispatchEvent(new Event("playing"));
-      } else {
-        var attempt = video.play();
-        if (attempt && attempt.catch) attempt.catch(function () {});
-      }
-    }
-
-    if (!reduceMotion && !saveData) {
-      window.addEventListener("pageshow", function (event) {
-        if (!event.persisted) return;
-        [pageHeadVideo, heroVideoEl].forEach(function (v) {
-          if (v && v.paused) {
-            var resume = v.play();
-            if (resume && resume.catch) resume.catch(function () {});
-          }
-        });
-      });
-    }
-  }
-
-  /* Inicio --------------------------------------------------------------- */
-
-  function initFaq() {
-    var items = $$(".faq details");
-    if (!items.length || reduceMotion || !("animate" in HTMLElement.prototype)) return;
-
-    items.forEach(function (details) {
-      var summary = $("summary", details);
-      var answer = $(".faq__answer", details);
-      if (!summary || !answer) return;
-
-      var heightAnim = null;
-      var fadeAnim = null;
-
-      function cleanup() {
-        details.style.height = "";
-        details.style.overflow = "";
-        details.classList.remove("is-closing");
-        heightAnim = null;
-        fadeAnim = null;
-      }
-
-      summary.addEventListener("click", function (event) {
-        event.preventDefault();
-
-        if (heightAnim) heightAnim.cancel();
-        if (fadeAnim) fadeAnim.cancel();
-
-        var startHeight = details.offsetHeight;
-        details.style.overflow = "clip";
-
-        if (details.open) {
-          details.classList.add("is-closing");
-          var endHeight = summary.offsetHeight;
-
-          heightAnim = details.animate(
-            [{ height: startHeight + "px" }, { height: endHeight + "px" }],
-            { duration: 320, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
-          );
-          fadeAnim = answer.animate(
-            [
-              { opacity: 1, transform: "translateY(0)" },
-              { opacity: 0, transform: "translateY(-0.25rem)" }
-            ],
-            { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
-          );
-
-          heightAnim.onfinish = function () {
-            details.open = false;
-            cleanup();
-          };
-          heightAnim.oncancel = cleanup;
-        } else {
-          details.classList.remove("is-closing");
-          details.open = true;
-          var openHeight = details.offsetHeight;
-
-          heightAnim = details.animate(
-            [{ height: startHeight + "px" }, { height: openHeight + "px" }],
-            { duration: 340, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
-          );
-          fadeAnim = answer.animate(
-            [
-              { opacity: 0, transform: "translateY(-0.25rem)" },
-              { opacity: 1, transform: "translateY(0)" }
-            ],
-            { duration: 320, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
-          );
-
-          heightAnim.onfinish = cleanup;
-          heightAnim.oncancel = cleanup;
-        }
-      });
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted && video.paused) playVideo();
     });
   }
 
@@ -1996,7 +1793,6 @@
   initIndexPreview();
   initIndexCarousel();
   initSchedule();
-  initFaq();
   initGuidesCarousel();
   initGuideModals();
   initHeroVideo();
