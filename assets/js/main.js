@@ -1525,23 +1525,30 @@
       return;
     }
 
+    var hero = video.closest(".hero, .page-head");
+
     function playVideo() {
       var attempt = video.play();
-      if (attempt) attempt.catch(function () {});
+      if (attempt) attempt.catch(function () {
+        // El póster sigue visible hasta que el video emita «playing».
+      });
     }
 
     function revealVideo() {
-      video.classList.add("is-ready");
+      video.parentElement.classList.add("is-playing");
     }
 
     video.addEventListener("playing", revealVideo);
     video.addEventListener("error", function () {
-      video.classList.remove("is-ready");
+      video.parentElement.classList.remove("is-playing");
     });
+    video.muted = true;
+    video.playsInline = true;
+    video.autoplay = true;
     if (!video.paused && video.readyState >= 2) revealVideo();
     else playVideo();
 
-    video.closest(".hero, .page-head").addEventListener("click", function (event) {
+    hero.addEventListener("click", function (event) {
       if (event.target.closest("a, button")) return;
       if (video.paused) playVideo();
       else video.pause();

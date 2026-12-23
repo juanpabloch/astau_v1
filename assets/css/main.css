@@ -416,7 +416,7 @@ summary:focus:not(:focus-visible) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 4rem;
+  width: 3rem;
   height: 2.75rem;
   margin-bottom: 1rem;
   margin-inline-end: -0.5rem;
@@ -447,6 +447,11 @@ summary:focus:not(:focus-visible) {
 .menu-toggle[data-menu-open] .menu-toggle__icon {
   width: 2rem;
   height: 2rem;
+}
+
+.header.is-scrolled .menu-toggle[data-menu-open] .menu-toggle__icon {
+  width: 1.7rem;
+  height: 1.7rem;
 }
 
 .menu {
@@ -1116,13 +1121,14 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
   z-index: 1;
 }
 
-.js :is(.hero__media, .page-head__media) video {
-  opacity: 0;
+.js :is(.hero__media, .page-head__media) picture img {
+  z-index: 2;
+  pointer-events: none;
   transition: opacity 420ms var(--ease);
 }
 
-.js :is(.hero__media, .page-head__media) video.is-ready {
-  opacity: 1;
+.js :is(.hero__media, .page-head__media).is-playing picture img {
+  opacity: 0;
 }
 
 /* Velo para que el texto se lea sobre cualquier video */
@@ -1177,7 +1183,7 @@ body[data-page="astau"] .page-head:has(.page-head__media :is(img, video)) {
 }
 
 .hero__content h1 {
-  font-size: clamp(1.75rem, 5.2vw, 3.65rem);
+  font-size: clamp(1.6rem, 5.2vw, 3.65rem);
   font-weight: 540;
   line-height: 1.14;
 }
@@ -2823,11 +2829,6 @@ body[data-page="astau"] .footer .site-footer__bottom {
 
   .video-hero_clases{
     transform: scale(1);
-  }
-
-  .hero__content h1,
-  .page-head__title h1 {
-    /* padding-bottom: var(--s-1); */
   }
 
   .page-head__lead {
