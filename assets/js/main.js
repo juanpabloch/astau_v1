@@ -154,7 +154,7 @@
         "</div>" +
         '<div class="footer__col">' +
         '<h2 class="label">Sala</h2>' +
-        "<p>Nuestra sala está equipada con elementos de la más alta calidad para acompañar tu práctica.</p>" +
+        "<p>Nuestra sala está equipada con elementos de la más alta calidad para acompañar tu&nbsp;práctica.</p>" +
         "</div>" +
         '<div class="footer__col">' +
         '<h2 class="label">Ubicación</h2>' +
