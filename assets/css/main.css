@@ -2919,6 +2919,13 @@ body[data-page="astau"] .footer .site-footer__bottom {
     border-bottom: 1px solid var(--c-line);
     padding-bottom: 0.6rem;
   }
+
+  .chip {
+    min-height: 2.2rem;
+    padding: 0.2rem 0.6rem;
+    font-size: var(--fs-label);
+    line-height: 1.2;
+  }
 }
 
 /* Desktop ---------------------------------------------------------------- */
