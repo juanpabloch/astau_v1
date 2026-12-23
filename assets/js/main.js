@@ -1529,8 +1529,8 @@
 
     function playVideo() {
       var attempt = video.play();
-      if (attempt) attempt.catch(function () {
-        // El póster sigue visible hasta que el video emita «playing».
+      if (attempt) attempt.catch(function (error) {
+        console.log("[ASTAU] Falló video.play()", error.name, error.message, video.currentSrc);
       });
     }
 
