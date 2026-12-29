@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLACEHOLDER = "https://DOMINIO-PENDIENTE.example"
 PAGES = ("index.html", "clases/index.html", "astau/index.html", "404.html")
 ROOT_FILES = (
-    "site.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
+    ".htaccess", "site.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
     "favicon.ico", "favicon.svg",
 )
 

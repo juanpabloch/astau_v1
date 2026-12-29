@@ -1,3 +1,4 @@
-# Desarrollo. El paquete de producción genera su propio robots.txt.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://astauyoga.com.ar/sitemap.xml
