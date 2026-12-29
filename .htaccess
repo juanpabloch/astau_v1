@@ -1,9 +1,13 @@
-# Versión canónica única: https://astauyoga.com.ar (sin www)
+# Versión canónica única: https://astauyoga.com.ar (sin www, sin /app/)
+# En el hosting el sitio vive en la carpeta /app/ y una regla superior le
+# reenvía las peticiones; por eso se usa la ruta capturada ($1) y no
+# %{REQUEST_URI}, que incluye /app/.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} off [OR]
-  RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteRule ^ https://astauyoga.com.ar%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+  RewriteCond %{THE_REQUEST} ^\S+\s/app(/|\?|\s)
+  RewriteRule ^(.*)$ https://astauyoga.com.ar/$1 [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
