@@ -8,6 +8,12 @@
   RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
   RewriteCond %{THE_REQUEST} ^\S+\s/app(/|\?|\s)
   RewriteRule ^(.*)$ https://astauyoga.com.ar/$1 [R=301,L]
+
+  # El sitio se publica desde el repo completo: ocultar archivos de trabajo
+  # (documentación interna, scripts y videos originales sin comprimir).
+  RewriteRule ^(docs|tools|pruebas)(/|$) - [R=404,L]
+  RewriteRule ^assets/video/originales(/|$) - [R=404,L]
+  RewriteRule \.(py|md|zip)$ - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
